@@ -1,0 +1,266 @@
+{
+  "projekt": "GrafArena — Originálna inštrumentálna hudba",
+  "verzia": "1.0.0",
+  "licencia": {
+    "nazov": "CC0 1.0 Universal (Public Domain Dedication) / MIT pre zdrojový kód",
+    "zdrojZvukov": "100 % originálna matematická syntéza (Python + NumPy DSP), bez samplov tretích strán",
+    "subor": "assets/hudba/LICENCIA.md"
+  },
+  "technickeParametre": {
+    "vzorkovaciaFrekvenciaHz": 44100,
+    "kanaly": 2,
+    "cielovaHlasitostLufs": -18.0,
+    "maximalnaSpickaDbtp": -1.0,
+    "odporucanyFormatPreSlucky": "mp3",
+    "poznamkaKSluckam": "Tento pracovný balík obsahuje MP3. Plynulosť opakovania závisí aj od prehrávača v prehliadači."
+  },
+  "kategorie": [
+    {
+      "id": "cakaren",
+      "nazov": "Čakáreň",
+      "popis": "Uvoľnené, zvedavé a hravé slučky (96–108 BPM)",
+      "opakovat": true
+    },
+    {
+      "id": "sutaz",
+      "nazov": "Riešenie úloh",
+      "popis": "Sústredené slučky s miernym súťažným pulzom bez rušivých skokov (108–122 BPM)",
+      "opakovat": true
+    },
+    {
+      "id": "vyhodnotenie",
+      "nazov": "Vyhodnotenie kola",
+      "popis": "Krátke povzbudivé znelky pre zobrazenie výsledkov",
+      "opakovat": false
+    },
+    {
+      "id": "finale",
+      "nazov": "Finále súťaže",
+      "popis": "Slávnostné víťazné skladby s jasným zakončením",
+      "opakovat": false
+    }
+  ],
+  "skladby": [
+    {
+      "id": "cakaren-01",
+      "nazov": "Ranná súradnica",
+      "kategoria": "cakaren",
+      "kategoriaNazov": "Čakáreň",
+      "popis": "Uvoľnené, zvedavé, hravé (Rhodes + marimba + jemná flauta)",
+      "bpm": 96,
+      "tonina": "C dur",
+      "dlzka": 70.008,
+      "opakovat": true,
+      "lufs": -18.0,
+      "truePeakDbtp": -4.65,
+      "monoKorelacia": 0.895,
+      "subory": {
+        "mp3": "assets/hudba/cakaren-01.mp3"
+      }
+    },
+    {
+      "id": "cakaren-02",
+      "nazov": "Krivky v oblakoch",
+      "kategoria": "cakaren",
+      "kategoriaNazov": "Čakáreň",
+      "popis": "Vzdušný elektronický bossa groove, teplý pad a kalimba",
+      "bpm": 104,
+      "tonina": "Es dur (lýdický nádych)",
+      "dlzka": 73.848,
+      "opakovat": true,
+      "lufs": -18.0,
+      "truePeakDbtp": -3.74,
+      "monoKorelacia": 0.898,
+      "subory": {
+        "mp3": "assets/hudba/cakaren-02.mp3"
+      }
+    },
+    {
+      "id": "cakaren-03",
+      "nazov": "Hravý priesečník",
+      "kategoria": "cakaren",
+      "kategoriaNazov": "Čakáreň",
+      "popis": "Hravý synkopovaný rytmus, staccato klávesy a marimba",
+      "bpm": 108,
+      "tonina": "G dur (jemný swing)",
+      "dlzka": 80.0,
+      "opakovat": true,
+      "lufs": -18.0,
+      "truePeakDbtp": -3.82,
+      "monoKorelacia": 0.897,
+      "subory": {
+        "mp3": "assets/hudba/cakaren-03.mp3"
+      }
+    },
+    {
+      "id": "sutaz-01",
+      "nazov": "Lineárny pulz",
+      "kategoria": "sutaz",
+      "kategoriaNazov": "Riešenie úloh",
+      "popis": "Plynulý rytmický pulz, pokojné sústredenie a mierne napätie",
+      "bpm": 112,
+      "tonina": "D dórska",
+      "dlzka": 102.857,
+      "opakovat": true,
+      "lufs": -18.0,
+      "truePeakDbtp": -2.82,
+      "monoKorelacia": 0.937,
+      "subory": {
+        "mp3": "assets/hudba/sutaz-01.mp3"
+      }
+    },
+    {
+      "id": "sutaz-02",
+      "nazov": "Parabolický rytmus",
+      "kategoria": "sutaz",
+      "kategoriaNazov": "Riešenie úloh",
+      "popis": "Synkopovaný indie-elektronický beat a striedmy melodický motív",
+      "bpm": 118,
+      "tonina": "A mol",
+      "dlzka": 105.77,
+      "opakovat": true,
+      "lufs": -18.0,
+      "truePeakDbtp": -4.17,
+      "monoKorelacia": 0.938,
+      "subory": {
+        "mp3": "assets/hudba/sutaz-02.mp3"
+      }
+    },
+    {
+      "id": "sutaz-03",
+      "nazov": "Asymptota sústredenia",
+      "kategoria": "sutaz",
+      "kategoriaNazov": "Riešenie úloh",
+      "popis": "Hlboký chill pulz s hypnotickým Rhodes ostinatom",
+      "bpm": 108,
+      "tonina": "Fis mol",
+      "dlzka": 97.778,
+      "opakovat": true,
+      "lufs": -18.0,
+      "truePeakDbtp": -5.21,
+      "monoKorelacia": 0.928,
+      "subory": {
+        "mp3": "assets/hudba/sutaz-03.mp3"
+      }
+    },
+    {
+      "id": "sutaz-04",
+      "nazov": "Kosinus v pohybe",
+      "kategoria": "sutaz",
+      "kategoriaNazov": "Riešenie úloh",
+      "popis": "Svieži plynulý pohyb, rytmická marimba a čistá basová linka",
+      "bpm": 122,
+      "tonina": "E dórska",
+      "dlzka": 110.158,
+      "opakovat": true,
+      "lufs": -18.0,
+      "truePeakDbtp": -3.4,
+      "monoKorelacia": 0.922,
+      "subory": {
+        "mp3": "assets/hudba/sutaz-04.mp3"
+      }
+    },
+    {
+      "id": "sutaz-05",
+      "nazov": "Vektorová výzva",
+      "kategoria": "sutaz",
+      "kategoriaNazov": "Riešenie úloh",
+      "popis": "Moderný puzzle-synth pulz, vyrovnaná dynamika pre prácu na úlohách",
+      "bpm": 116,
+      "tonina": "C mol",
+      "dlzka": 107.598,
+      "opakovat": true,
+      "lufs": -18.0,
+      "truePeakDbtp": -2.84,
+      "monoKorelacia": 0.938,
+      "subory": {
+        "mp3": "assets/hudba/sutaz-05.mp3"
+      }
+    },
+    {
+      "id": "vyhodnotenie-01",
+      "nazov": "Správna súradnica",
+      "kategoria": "vyhodnotenie",
+      "kategoriaNazov": "Vyhodnotenie kola",
+      "popis": "Príjemná stúpajúca pentatonická kadencia s jemnou zvonkohrou",
+      "bpm": 112,
+      "tonina": "C dur",
+      "dlzka": 5.332,
+      "opakovat": false,
+      "lufs": -18.0,
+      "truePeakDbtp": -5.75,
+      "monoKorelacia": 0.851,
+      "subory": {
+        "mp3": "assets/hudba/vyhodnotenie-01.mp3"
+      }
+    },
+    {
+      "id": "vyhodnotenie-02",
+      "nazov": "Krok vpred",
+      "kategoria": "vyhodnotenie",
+      "kategoriaNazov": "Vyhodnotenie kola",
+      "popis": "Povzbudivý harmonický zdvih pre zobrazenie priebežných výsledkov",
+      "bpm": 118,
+      "tonina": "A dur",
+      "dlzka": 5.918,
+      "opakovat": false,
+      "lufs": -18.0,
+      "truePeakDbtp": -6.23,
+      "monoKorelacia": 0.891,
+      "subory": {
+        "mp3": "assets/hudba/vyhodnotenie-02.mp3"
+      }
+    },
+    {
+      "id": "vyhodnotenie-03",
+      "nazov": "Dobrá práca",
+      "kategoria": "vyhodnotenie",
+      "kategoriaNazov": "Vyhodnotenie kola",
+      "popis": "Teplý rozkvitajúci arpeggio akord s jemným dozvukom",
+      "bpm": 106,
+      "tonina": "Es dur",
+      "dlzka": 5.479,
+      "opakovat": false,
+      "lufs": -18.0,
+      "truePeakDbtp": -5.56,
+      "monoKorelacia": 0.863,
+      "subory": {
+        "mp3": "assets/hudba/vyhodnotenie-03.mp3"
+      }
+    },
+    {
+      "id": "finale-01",
+      "nazov": "Víťazný graf",
+      "kategoria": "finale",
+      "kategoriaNazov": "Finále súťaže",
+      "popis": "Slávnostná energická fanfára s jasným víťazným zakončením",
+      "bpm": 124,
+      "tonina": "D dur",
+      "dlzka": 20.219,
+      "opakovat": false,
+      "lufs": -18.0,
+      "truePeakDbtp": -6.01,
+      "monoKorelacia": 0.842,
+      "subory": {
+        "mp3": "assets/hudba/finale-01.mp3"
+      }
+    },
+    {
+      "id": "finale-02",
+      "nazov": "Šampióni arény",
+      "kategoria": "finale",
+      "kategoriaNazov": "Finále súťaže",
+      "popis": "Synkopovaná víťazná hymna s veľkým slávnostným záverom",
+      "bpm": 120,
+      "tonina": "F dur",
+      "dlzka": 22.6,
+      "opakovat": false,
+      "lufs": -18.0,
+      "truePeakDbtp": -5.58,
+      "monoKorelacia": 0.812,
+      "subory": {
+        "mp3": "assets/hudba/finale-02.mp3"
+      }
+    }
+  ]
+}
