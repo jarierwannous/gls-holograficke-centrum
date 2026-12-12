@@ -150,7 +150,7 @@ dialog ul{padding-left:22px}#summary{text-align:center}
 .art:before{content:'';position:absolute;inset:0;background:radial-gradient(circle,#9e98ce80 1px, transparent 1.2px) center/21px 21px;mask-image:radial-gradient(ellipse,#000 20%,transparent 73%)}
 .art svg{position:relative;width:96%;max-width:445px}
 #resume{margin-top:14px;color:var(--violet)}.formCard,.joinPanel,.rankPanel{padding:clamp(22px,3vw,38px)}.formCard{max-width:478px;margin:0 auto}
-.formCard input,.formCard select{font-size:17px;font-weight:400;border-radius:12px;border:1px solid #d5d6e5;background:#f9f9ff;display:block;width:100%;margin-top:6px;padding:12px 14px;min-height:48px}
+.formCard input,.formCard select,.formCard textarea{font-size:17px;font-weight:400;border-radius:12px;border:1px solid #d5d6e5;background:#f9f9ff;display:block;width:100%;margin-top:6px;padding:12px 14px;min-height:48px}
 .formCard label{font-size:15px;display:block;font-weight:bold;margin-top:16px}
 .formCard .primary,.finalCard .primary,.joinPanel .primary{width:100%;margin-top:22px}
 #code{font-size:30px;text-align:center;letter-spacing:.25em;font-weight:700}
@@ -213,6 +213,17 @@ dialog ul{padding-left:22px}#summary{text-align:center}
 #bigCode{font-size:clamp(32px,8dvh,82px);letter-spacing:.08em;color:#5736d0;line-height:1.1}
 @media(max-width:820px){#homeScan{margin-top:8px}}
 
+.applyLink{margin-top:22px;border-top:1px solid var(--line);padding-top:18px;text-align:center;font-size:15px;color:var(--muted)}
+#openSignup{display:flex;width:100%;margin-top:10px;border-color:#d6cdfd;background:#f8f6ff;color:#563acd}
+#backLogin{width:100%;margin-top:6px;color:#563acd}
+#signupTitle{outline:none;line-height:1.25}
+#signupForm textarea{resize:vertical;font-family:inherit;line-height:1.4}
+#signupForm small{font-size:13px;line-height:1.4;display:block;margin-top:5px;color:#565974}
+#signupForm label span{font-weight:400;color:#5a6079}
+#signupForm [aria-invalid=true]{border-color:#bb3535}
+.signupSent{margin-top:16px;padding:14px;border:1px solid #91daca;background:#effcf8;color:#075e50;font-size:15px;border-radius:12px;overflow-wrap:anywhere;outline:none}
+@media(max-width:380px){#signupForm h2{font-size:21px}}
+
 #instruction.rules{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}
 .rules strong{color:#5633c7;background:#f0ecff;padding:5px 8px;border-radius:7px;white-space:nowrap;font-size:15px}
 .rules strong+strong{color:#a8440c;background:#fff0e3}
@@ -271,9 +282,28 @@ dialog ul{padding-left:22px}#summary{text-align:center}
 <section class="wrap pane" id="teacher" hidden>
  <div id="teacherBox" class="card formCard">
  <form id="loginForm"><h2>Učiteľský účet</h2><p class="small">Použi svoje prihlasovacie údaje z Holografického centra.</p>
- <label>Meno alebo e-mail<input id="login" required autocomplete="username" autocapitalize="off"></label><label>Heslo<input id="password" type="password" required autocomplete="current-password"></label>
- <button class="primary">Prihlásiť sa</button><p class="small">O účet môžeš požiadať v <a href="./grafarena.html" target="_blank" rel="noopener">Graf aréne</a>.</p></form>
- <div id="manager" hidden><div class="space"><h2>Moje súťaže</h2><button id="logout" class="flat" data-ico="LogOut">Odhlásiť</button></div>
+ <p class="signupSent" id="signupStatus" role="status" tabindex="-1" hidden></p><label>Meno alebo e-mail<input id="login" required autocomplete="username" autocapitalize="off"></label><label>Heslo<input id="password" type="password" required autocomplete="current-password"></label>
+ <button class="primary">Prihlásiť sa</button>
+ <div class="applyLink"><span>Nemáš ešte učiteľský účet?</span><button type="button" id="openSignup">Požiadať o prístup do aplikácií</button></div></form>
+ <form id="signupForm" hidden>
+  <h2 tabindex="-1" id="signupTitle">Žiadosť o učiteľský účet</h2>
+  <p class="small">Jeden účet platí pre všetky arény. Žiaci na zapojenie do hry účet nepotrebujú.</p>
+  <label for="requestName">Meno a priezvisko</label>
+  <input id="requestName" autocomplete="name" minlength="2" maxlength="100" required>
+  <label for="requestLogin">Prihlasovacie meno</label>
+  <input id="requestLogin" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="nameHint" minlength="3" maxlength="32" required>
+  <small id="nameHint">Použi 3 až 32 znakov bez diakritiky. Začni písmenom alebo číslicou. Môžeš pridať bodku, pomlčku alebo podčiarkovník.</small>
+  <label for="requestPassword">Zvoľ si heslo</label>
+  <input id="requestPassword" type="password" autocomplete="new-password" aria-describedby="passHint" minlength="8" required>
+  <small id="passHint">Aspoň 8 znakov. Po schválení sa prihlásiš týmto heslom.</small>
+  <label for="requestNote">Poznámka pre správcu <span>(nepovinné)</span></label>
+  <textarea id="requestNote" rows="3" maxlength="1000" placeholder="Na ktorej škole učíš? Ako si sa o arénach dozvedel?" aria-describedby="noteHint"></textarea>
+  <small id="noteHint">Najviac 1 000 znakov. Poznámku si prečíta správca pri schvaľovaní.</small>
+  <p id="signupError" role="alert" class="problem" hidden></p>
+  <button class="primary" type="submit" id="signupSubmit">Odoslať žiadosť</button>
+  <button type="button" class="flat" data-ico="ArrowLeft" id="backLogin">Späť na prihlásenie</button>
+ </form>
+  <div id="manager" hidden><div class="space"><h2>Moje súťaže</h2><button id="logout" class="flat" data-ico="LogOut">Odhlásiť</button></div>
  <button class="primary" id="newGame" data-ico="Plus">Nová súťaž</button><div class="space recent"><b>Posledných 7 dní</b><button id="reloadGames" class="icon" data-ico="RefreshCw" aria-label="Obnoviť súťaže"></button></div><div id="myGames"></div>
  </div><p id="teacherError" class="problem" hidden></p>
  </div>
@@ -335,7 +365,7 @@ dialog ul{padding-left:22px}#summary{text-align:center}
 <h3>Výber útvarov</h3><p>V úlohe Nájdi dvojicu vyber dva body priamky alebo tri body roviny, ktoré neležia na jednej priamke. Môžeš sa dotknúť aj priamo hrany alebo steny. Tlačidlá s názvami bodov sú rovnocenné s výberom v kocke.</p>
 <p>Na strednej úrovni má každý útvar svoj určený vrchol. Na ťažkej úrovni prechádzajú útvary dvoma rôznymi bodmi z trojice M, N, S. Priamka nesmie obsahovať hranu kocky a rovina nesmie obsahovať celú stenu. Bod nemusí byť priamo v názve útvaru. Napríklad priamka AG prechádza stredom S.</p>
 <h3>Skóre</h3><p>Za správnu odpoveď získaš 100 bodov. Pri hľadaní všetkých možností sa za každú nesprávnu voľbu odpočíta jedna správna. Minimum je nula. Pomôcka je bez straty bodov.</p>
-<h3>Triedna súťaž</h3><p>Učiteľ sa prihlási účtom centra a založí hru. Žiaci použijú fotoaparát telefónu alebo tlačidlo Naskenovať QR kód. Môžu aj ručne zadať šesť číslic. Učiteľ môže v čakárni QR kód zväčšiť. Odpoveď sa dá odovzdať raz za kolo. Po návrate do rovnakého prehliadača použi tlačidlo Pokračovať v hre. Ďalšie kolo spúšťa učiteľ.</p><p class="small">Stereo aréna 2.2 · Tréning a triedna súťaž</p></dialog>
+<h3>Triedna súťaž</h3><p>Učiteľ sa prihlási účtom centra a založí hru. Žiaci použijú fotoaparát telefónu alebo tlačidlo Naskenovať QR kód. Môžu aj ručne zadať šesť číslic. Učiteľ môže v čakárni QR kód zväčšiť. Odpoveď sa dá odovzdať raz za kolo. Po návrate do rovnakého prehliadača použi tlačidlo Pokračovať v hre. Ďalšie kolo spúšťa učiteľ.</p><p class="small">Stereo aréna 2.3 · Tréning a triedna súťaž</p></dialog>
 <dialog id="summary"><div class="award" data-ico="Trophy"></div><h2>Tréning dokončený</h2><div id="total"></div><div class="report" id="report"></div><button class="primary" id="more">Ďalší tréning</button><button id="again" data-ico="SlidersHorizontal">Zmeniť nastavenia</button></dialog>
 <script src="./config.js"></script>
 <script>
@@ -13443,6 +13473,57 @@ const avatarSymbols={"pi": {"glyph": "π", "name": "Profesor"}, "sigma": {"glyph
 function normalizeAvatar(raw){raw=raw&&typeof raw==='object'?raw:{};const symbol=Object.hasOwn(avatarSymbols,raw.symbol)?raw.symbol:'pi';return {symbol,color:'violet',accessory:['crown','headphones','sunglasses','wizard_hat','cape'].includes(raw.accessory)?raw.accessory:'none',dance:'bounce'}}
 const musicTracks={"lobby": [{"name": "Ranná súradnica", "src": "assets/hudba/cakaren-01.mp3", "loop": true}, {"name": "Krivky v oblakoch", "src": "assets/hudba/cakaren-02.mp3", "loop": true}, {"name": "Hravý priesečník", "src": "assets/hudba/cakaren-03.mp3", "loop": true}], "active": [{"name": "Lineárny pulz", "src": "assets/hudba/sutaz-01.mp3", "loop": true}, {"name": "Parabolický rytmus", "src": "assets/hudba/sutaz-02.mp3", "loop": true}, {"name": "Asymptota sústredenia", "src": "assets/hudba/sutaz-03.mp3", "loop": true}, {"name": "Kosinus v pohybe", "src": "assets/hudba/sutaz-04.mp3", "loop": true}, {"name": "Vektorová výzva", "src": "assets/hudba/sutaz-05.mp3", "loop": true}], "reveal": [{"name": "Správna súradnica", "src": "assets/hudba/vyhodnotenie-01.mp3", "loop": false}, {"name": "Krok vpred", "src": "assets/hudba/vyhodnotenie-02.mp3", "loop": false}, {"name": "Dobrá práca", "src": "assets/hudba/vyhodnotenie-03.mp3", "loop": false}], "finished": [{"name": "Víťazný graf", "src": "assets/hudba/finale-01.mp3", "loop": false}, {"name": "Šampióni arény", "src": "assets/hudba/finale-02.mp3", "loop": false}]};
 
+function clearSignup(){
+ $('signupForm').reset();$('signupForm').hidden=true;
+ $('signupForm').querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
+ $('signupError').hidden=$('signupStatus').hidden=true;$('signupStatus').textContent='';
+}
+$('openSignup').onclick=()=>{
+ if(busy||teacher)return;
+ $('password').value='';$('teacherError').hidden=$('signupStatus').hidden=$('loginForm').hidden=true;
+ $('signupForm').hidden=false;window.scrollTo(0,0);$('signupTitle').focus({preventScroll:true})
+};
+function returnLogin(){
+ clearSignup();$('loginForm').hidden=false;window.scrollTo(0,0)
+}
+$('backLogin').onclick=()=>{returnLogin();$('login').focus({preventScroll:true})};
+function signupError(text,input){
+ const feedback=$('signupError');feedback.hidden=false;feedback.textContent=text;
+ if(input){input.setAttribute('aria-invalid','true');input.setAttribute('aria-errormessage','signupError');input.focus({preventScroll:true})}
+ feedback.scrollIntoView({block:'nearest'})
+}
+$('signupForm').addEventListener('input',e=>{
+ e.target.removeAttribute('aria-invalid');$('signupError').hidden=true
+});
+$('signupForm').onsubmit=async e=>{
+ e.preventDefault();
+ const button=$('signupSubmit'),back=$('backLogin'),gen=batch;
+ if(button.disabled||teacher||busy)return;
+ const name=$('requestName').value.trim(),login=$('requestLogin').value.trim().toLowerCase(),pass=$('requestPassword').value,note=$('requestNote').value.trim();
+ if(Array.from(name).length<2)return signupError('Zadaj meno a priezvisko.',$('requestName'));
+ if(!/^[a-z0-9][a-z0-9._-]{2,31}$/.test(login))return signupError('Skontroluj prihlasovacie meno. Použi 3 až 32 znakov bez medzier a diakritiky.',$('requestLogin'));
+ if(Array.from(pass).length<8)return signupError('Heslo musí mať aspoň 8 znakov.',$('requestPassword'));
+ if(new TextEncoder().encode(pass).length>72)return signupError('Zvoľ kratšie heslo. Limit je 72 bajtov.',$('requestPassword'));
+ if(!centerCfg)return signupError('Žiadosť môžeš odoslať na webe Holografického centra.');
+ const fields=$('signupForm').querySelectorAll('input,textarea');
+ $('signupError').hidden=true;button.disabled=back.disabled=true;button.textContent='Odosielam žiadosť…';
+ fields.forEach(x=>x.readOnly=true);
+ try{
+  await accountRpc('poziadat',{p_login:login,p_meno:name,p_heslo:pass,p_poznamka:note});
+  if(gen!==batch||screenId!=='teacher')return;
+  returnLogin();$('login').value=login;
+  const message=$('signupStatus');
+  message.textContent='Žiadosť je odoslaná a čaká na schválenie správcom. Po schválení sa prihlás menom „'+login+'“ a zvoleným heslom.';
+  message.hidden=false;message.focus({preventScroll:true})
+ }catch(err){
+  if(gen!==batch||screenId!=='teacher')return;
+  if(/obsadené/i.test(err.message))signupError('Prihlasovacie meno je už obsadené. Vyber si iné.',$('requestLogin'));
+  else signupError('Odoslanie žiadosti sa nepodarilo potvrdiť. Skontroluj pripojenie a skús to znova.')
+ }finally{
+  fields.forEach(x=>x.readOnly=false);button.disabled=back.disabled=false;button.textContent='Odoslať žiadosť'
+ }
+};
+
 // Adaptér pre spoločné zadania. Na zariadenie žiaka ide pred uzavretím iba otázka.
 const sorted=s=>[...s].sort().join('');
 function encodeTask(t,rotate){
@@ -13578,6 +13659,7 @@ function setUrl(code){
  try{const u=new URL(location.href);if(code)u.searchParams.set('hra',code);else u.searchParams.delete('hra');window.history.replaceState(null,'',u.href)}catch{}
 }
 function leave(){
+ clearSignup();$('password').value='';
  if(room)config.rotate=previousRotation;pending=offline=false;seq++;batch++;clearTimeout(pollId);room=null;live=null;isHost=false;lastKey='';task=null;notice('');setUrl('');playTrack('');expand(false);
  for(const d of document.querySelectorAll('dialog[open]'))d.close();
  screen('home');const saved=savedSeat(lastPlayer());$('resume').hidden=!saved;
@@ -13587,6 +13669,7 @@ $('homeBtn').onclick=$('homeBrand').onclick=$('endHome').onclick=leave;
 $('homeBrand').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();leave()}};
 $('trainBtn').onclick=()=>settings(false);
 function teacherView(){
+ clearSignup();
  screen('teacher');$('teacherBox').classList.toggle('ready',!!teacher);
  $('loginForm').hidden=!!teacher;$('manager').hidden=!teacher;$('teacherError').hidden=true;
  $('newGame').disabled=true;$('myGames').replaceChildren()
