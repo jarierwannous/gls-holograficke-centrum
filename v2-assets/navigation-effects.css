@@ -1,0 +1,416 @@
+/* Phase C: Animated Holographic Navigation & Panel Unfolding Styles
+   Restrained glass-like surfaces, subject-specific luminous borders, staggered
+   topic/applet reveals, responsive mobile framing, and full reduced-motion support. */
+
+:root {
+  --subject-color: #6feeff;
+  --holo-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Step back hero copy while a subject display is in focus so the 3D stage stays uncluttered */
+.copy {
+  transition: opacity 0.36s var(--holo-ease), transform 0.38s var(--holo-ease);
+}
+body.subject-active .copy {
+  opacity: 0;
+  transform: translateX(-14px);
+}
+
+/* Subject bar active glow harmony & smooth desktop centering beside open panel */
+.subjectbar {
+  transition: left 0.42s var(--holo-ease), transform 0.42s var(--holo-ease);
+}
+@media (min-width: 960px) {
+  body.subject-active .subjectbar {
+    left: calc((100vw - 461px) / 2);
+    max-width: calc(100vw - 490px);
+    overflow-x: auto;
+  }
+}
+.subbtn {
+  transition: border-color 0.24s ease, background 0.24s ease, box-shadow 0.28s ease, transform 0.22s var(--holo-ease);
+}
+.subbtn:hover {
+  transform: translateY(-1px);
+}
+.subbtn:active {
+  transform: translateY(0) scale(0.98);
+}
+.subbtn.selected {
+  box-shadow: 0 0 22px color-mix(in srgb, var(--c) 32%, transparent), inset 0 0 12px color-mix(in srgb, var(--c) 14%, transparent);
+}
+
+/* Holographic Panel: luminous glass surface & unfolding reveal */
+.panel {
+  --sc: var(--subject-color, #6feeff);
+  background: linear-gradient(158deg, rgba(9, 27, 44, 0.90) 0%, rgba(6, 19, 34, 0.94) 100%);
+  border: 1px solid color-mix(in srgb, var(--sc) 44%, rgba(160, 224, 240, 0.25));
+  box-shadow:
+    -18px 18px 64px rgba(0, 0, 0, 0.56),
+    0 0 32px color-mix(in srgb, var(--sc) 16%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--sc) 38%, rgba(255, 255, 255, 0.16));
+  backdrop-filter: blur(22px) saturate(128%);
+  -webkit-backdrop-filter: blur(22px) saturate(128%);
+  overflow: hidden;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 110px);
+  transform-origin: left center;
+  transform: translateX(46px) scale(0.955);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 0.42s var(--holo-ease),
+    opacity 0.34s ease,
+    visibility 0.38s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--sc) 24%, #eefbff 50%, var(--sc) 76%, transparent 100%);
+  opacity: 0;
+  transform: scaleX(0.35);
+  transition: opacity 0.38s ease, transform 0.48s var(--holo-ease);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Subtle left holographic projection edge connector */
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 14% auto 14% 0;
+  width: 2px;
+  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--sc) 75%, #ffffff) 50%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.42s ease 0.08s;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.panel.open {
+  transform: translateX(0) scale(1);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.panel.open::before {
+  opacity: 0.9;
+  transform: scaleX(1);
+}
+
+.panel.open::after {
+  opacity: 0.72;
+}
+
+/* Brief luminous pulse when switching directly between subjects */
+.panel.subject-switch::before {
+  animation: holoEdgeSweep 0.45s var(--holo-ease);
+}
+
+@keyframes holoEdgeSweep {
+  0% { opacity: 0.35; transform: scaleX(0.25); }
+  55% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0.9; transform: scaleX(1); }
+}
+
+/* Panel Header, Title, Back & Close Controls */
+.panelHeader {
+  position: relative;
+  border-bottom: 1px solid color-mix(in srgb, var(--sc) 24%, rgba(125, 196, 212, 0.16));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--sc) 9%, transparent) 0%, transparent 100%);
+}
+
+.eyebrow {
+  color: color-mix(in srgb, var(--sc) 82%, #e8fbff);
+  transition: color 0.3s ease;
+}
+
+.panelTitle {
+  text-shadow: 0 0 24px color-mix(in srgb, var(--sc) 22%, transparent);
+}
+
+.close {
+  border-color: color-mix(in srgb, var(--sc) 38%, rgba(160, 224, 240, 0.32));
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--holo-ease);
+}
+.close:hover {
+  background: color-mix(in srgb, var(--sc) 22%, #13354a);
+  border-color: var(--sc);
+  transform: scale(1.05);
+}
+.close:active {
+  transform: scale(0.95);
+}
+
+.topicBack {
+  border: 1px solid color-mix(in srgb, var(--sc) 42%, rgba(135, 198, 214, 0.35));
+  background: color-mix(in srgb, var(--sc) 12%, rgba(11, 41, 61, 0.92));
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.22s var(--holo-ease);
+}
+.topicBack.visible {
+  animation: holoBackReveal 0.24s var(--holo-ease) both;
+}
+.topicBack:hover {
+  background: color-mix(in srgb, var(--sc) 22%, rgba(18, 62, 84, 0.95));
+  border-color: var(--sc);
+  transform: translateX(-2px);
+}
+.topicBack:active {
+  transform: translateX(-1px) scale(0.98);
+}
+
+@keyframes holoBackReveal {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.search {
+  border-color: color-mix(in srgb, var(--sc) 28%, rgba(130, 178, 196, 0.32));
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+.search:focus {
+  border-color: var(--sc);
+  background: rgba(7, 22, 38, 0.96);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sc) 18%, transparent);
+}
+
+/* Smooth scrolling container + directional transitions between Topics <-> Applets */
+.cards {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.cards.view-forward {
+  animation: holoViewForward 0.26s var(--holo-ease) both;
+}
+.cards.view-back {
+  animation: holoViewBack 0.24s var(--holo-ease) both;
+}
+.cards.view-search {
+  animation: holoViewSearch 0.16s ease both;
+}
+
+@keyframes holoViewForward {
+  from { opacity: 0; transform: translateX(16px) scale(0.985); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes holoViewBack {
+  from { opacity: 0; transform: translateX(-16px) scale(0.985); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes holoViewSearch {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+/* Holographic Topic Tiles with staggered entrance & refined hover/touch states */
+.topicTile {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(11, 41, 63, 0.88), rgba(13, 51, 74, 0.84));
+  border: 1px solid color-mix(in srgb, var(--sc) 32%, rgba(140, 210, 226, 0.22));
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.26);
+  transition:
+    transform 0.24s var(--holo-ease),
+    border-color 0.22s ease,
+    background 0.24s ease,
+    box-shadow 0.26s ease;
+  animation: holoItemEnter 0.28s var(--holo-ease) both;
+  animation-delay: calc(min(var(--i, 0), 7) * 28ms);
+}
+
+.topicTile::before {
+  content: "";
+  position: absolute;
+  inset: 12px auto 12px 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--sc);
+  opacity: 0.72;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--sc) 65%, transparent);
+  transition: opacity 0.22s ease, inset 0.24s var(--holo-ease);
+}
+
+.topicTile:hover,
+.topicTile:focus-visible {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--sc) 14%, rgba(16, 62, 86, 0.94)), rgba(18, 76, 102, 0.92));
+  border-color: color-mix(in srgb, var(--sc) 78%, #ffffff);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34), 0 0 18px color-mix(in srgb, var(--sc) 18%, transparent);
+}
+
+.topicTile:hover::before,
+.topicTile:focus-visible::before {
+  inset: 6px auto 6px 0;
+  opacity: 1;
+}
+
+.topicTile:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.topicTile .topicArrow {
+  color: var(--sc);
+  transition: transform 0.22s var(--holo-ease);
+}
+.topicTile:hover .topicArrow {
+  transform: translateX(4px);
+}
+
+/* Staggered Holographic Applet Cards */
+.card {
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--sc) 28%, rgba(138, 199, 214, 0.22));
+  background: linear-gradient(135deg, rgba(20, 49, 71, 0.80), rgba(9, 32, 50, 0.88));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+  transition:
+    transform 0.24s var(--holo-ease),
+    border-color 0.22s ease,
+    box-shadow 0.26s ease,
+    background 0.24s ease;
+  animation: holoCardEnter 0.30s var(--holo-ease) both;
+  animation-delay: calc(min(var(--i, 0), 6) * 34ms);
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: color-mix(in srgb, var(--sc) 72%, #ffffff);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--sc) 10%, rgba(24, 62, 88, 0.88)), rgba(11, 41, 63, 0.94));
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.34), 0 0 18px color-mix(in srgb, var(--sc) 16%, transparent);
+}
+
+.card:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.cardIcon {
+  border: 1px solid color-mix(in srgb, var(--sc) 24%, rgba(255, 255, 255, 0.08));
+}
+.cardIcon img {
+  transition: transform 0.34s var(--holo-ease);
+}
+.card:hover .cardIcon img {
+  transform: scale(1.05);
+}
+
+.card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: color-mix(in srgb, var(--sc) 86%, #ffffff);
+  padding: 5px 10px;
+  margin-left: -2px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--sc) 12%, rgba(10, 44, 64, 0.65));
+  border: 1px solid color-mix(in srgb, var(--sc) 34%, transparent);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--holo-ease), box-shadow 0.2s ease;
+}
+
+.card a:hover,
+.card a:focus-visible {
+  text-decoration: none;
+  background: color-mix(in srgb, var(--sc) 24%, rgba(16, 66, 92, 0.9));
+  border-color: var(--sc);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--sc) 25%, transparent);
+  transform: translateX(2px);
+}
+
+@keyframes holoItemEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes holoCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Mobile Responsive Bottom Holographic Sheet Adaptation */
+@media (max-width: 680px) {
+  .status {
+    transition: opacity 0.28s ease;
+  }
+  body.subject-active .copy,
+  body.subject-active .status {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  .panel {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    max-width: 100vw;
+    height: min(62dvh, calc(100dvh - 110px));
+    max-height: calc(100dvh - 96px);
+    border-radius: 20px 20px 0 0;
+    border-bottom: none;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    transform-origin: center bottom;
+    transform: translateY(104%) scale(0.985);
+    opacity: 0;
+  }
+
+  .panel::after {
+    display: none;
+  }
+
+  .panel.open {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Respect prefers-reduced-motion: immediate, simplified transitions with full holographic clarity */
+@media (prefers-reduced-motion: reduce) {
+  .copy,
+  .subjectbar,
+  .subbtn,
+  .panel,
+  .panel::before,
+  .panel::after,
+  .close,
+  .topicBack,
+  .search,
+  .topicTile,
+  .topicTile::before,
+  .topicTile .topicArrow,
+  .card,
+  .cardIcon img,
+  .card a {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .panel {
+    transform: none;
+  }
+  .panel.open {
+    transform: none;
+    opacity: 1;
+  }
+}

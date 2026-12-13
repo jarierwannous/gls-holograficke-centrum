@@ -727,10 +727,13 @@ export function createHolographicProjectionSystem(THREE, scene, labMats, config)
       const { st } = u;
       const isSelected = selectedId === u.id ? 1 : 0;
 
-      // Smooth hover, selection, and click activation decay (responsive even when paused)
+      // Smooth hover, selection, inactive-dimming, and click activation decay (responsive even when paused)
       const smooth = Math.min(1, dt * 8.5);
+      const dimSmooth = Math.min(1, dt * 6.0);
+      const isInactive = (selectedId !== null && !isSelected) ? 1 : 0;
       u.hover += (u.hoverTarget - u.hover) * smooth;
       u.select += (isSelected - u.select) * smooth;
+      u.dim = (u.dim || 0) + (isInactive - (u.dim || 0)) * dimSmooth;
       if (u.pulse > 0.001) {
         u.pulse = Math.max(0, u.pulse - dt * 1.55); // ~0.65s activation wave
       } else {
@@ -759,14 +762,17 @@ export function createHolographicProjectionSystem(THREE, scene, labMats, config)
         u.calibRing.position.y = 0.54 + Math.sin(elapsedTime * 1.6 + st.i * 1.3) * 0.035;
       }
 
-      // Check front/back visibility relative to camera (matches display opacity falloff)
+      // Check front/back visibility relative to camera + Phase C focus/dimming balance
       const dot = camdir ? (camdir.x * Math.sin(angle) + camdir.z * Math.cos(angle)) : 1.0;
-      const depthFactor = isSelected ? 1.0 : (dot < -0.35 ? 0.52 : 1.0);
-      const activeBoost = u.hover * 0.35 + u.select * 0.25 + u.pulse * 0.55;
+      const baseDepth = isSelected ? 1.0 : (dot < -0.35 ? 0.52 : 1.0);
+      // Gently dim inactive displays when another subject is active (hovering briefly restores focus)
+      const focusAtten = 1.0 - u.dim * (0.50 - u.hover * 0.30);
+      const depthFactor = baseDepth * focusAtten;
+      const activeBoost = u.hover * 0.35 + u.select * 0.28 + u.pulse * 0.55;
 
       // Update emitter LED rings & aperture glow
       u.outerLedMat.opacity = Math.min(1.0, (0.68 + activeBoost * 0.35) * depthFactor);
-      u.innerLedMat.opacity = Math.min(1.0, 0.85 + activeBoost * 0.22);
+      u.innerLedMat.opacity = Math.min(1.0, (0.85 + activeBoost * 0.22) * (0.55 + 0.45 * focusAtten));
       u.coreGlowMat.opacity = Math.min(1.0, (0.68 + activeBoost * 0.32) * depthFactor);
       u.calibRingMat.opacity = Math.min(0.95, (0.42 + activeBoost * 0.40) * depthFactor);
 
@@ -817,9 +823,9 @@ export function createHolographicProjectionSystem(THREE, scene, labMats, config)
         u.backAuraMat.uniforms.uVisibility.value = depthFactor;
       }
 
-      // Gentle scale lift on hover/click (preserving existing selection 1.1x boost)
-      const hoverScale = 1.0 + u.hover * 0.032 + u.pulse * 0.025;
-      st.group.scale.multiplyScalar(hoverScale);
+      // Smooth scale emphasis for active display & subtle recession for inactive displays
+      const emphasisScale = 1.0 + u.select * 0.08 + u.hover * 0.032 + u.pulse * 0.025 - u.dim * 0.04;
+      st.group.scale.multiplyScalar(emphasisScale);
     }
   }
 

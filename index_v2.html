@@ -29,7 +29,7 @@ body.startup-complete #startupLoader{opacity:0;visibility:hidden;pointer-events:
 .topicBack{display:none;border:1px solid #75b3c276;background:#0b2d41ed;color:#e8f9ff;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:750;margin:10px 0 8px;cursor:pointer;text-align:left}
 .topicBack.visible{display:inline-flex}.topicBack:hover{background:#15475a}
 .topicTile{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;width:100%;background:linear-gradient(135deg,#0b2a40ec,#10354ae8);border:1px solid #75c6d35a;color:#e4f8ff;border-radius:14px;min-height:86px;padding:15px;cursor:pointer;box-shadow:0 8px 25px #0004}.topicTile:hover,.topicTile:focus-visible{background:linear-gradient(135deg,#12445cec,#145772ef);border-color:#79f3f9}.topicTile .topicTitle{display:block;font-size:16px;font-weight:800;line-height:1.25}.topicTile .topicAmount{font-size:12px;color:#a7d2dd;margin-top:5px;display:block}.topicTile .topicArrow{font-size:24px;color:#80e5ee;flex:none}.cards.topicCards{display:grid;grid-template-columns:1fr;gap:11px}.topicEmpty{font-size:13px;color:#c3d8e3;padding:14px;border:1px dashed #90b6c654;border-radius:12px}
-</style><script src="./config.js"></script><style>#settings,#addFromPanel,#adminOverlay{display:none!important}</style></head><body>
+</style><link rel="stylesheet" href="./v2-assets/navigation-effects.css"><script src="./config.js"></script><style>#settings,#addFromPanel,#adminOverlay{display:none!important}</style></head><body>
 <div id="startupLoader" role="status" aria-live="polite" aria-label="Načítava sa Holografické centrum">
  <div class="startupInner">
   <img class="startupLogo" src="./logo.png" alt="Logo Gymnázia Ľudovíta Štúra v Trenčíne" onerror="this.style.display='none'">
@@ -136,27 +136,56 @@ async function load(){
  $('modeInfo').innerHTML='<strong>UKÁŽKOVÝ REŽIM</strong> · pripojenie k databáze ešte chýba';
  updateCounts();renderAdmin();renderCards();
 } 
+let panelSwitchTimer=null,viewAnimRaf=0;
+function triggerCardsView(root,dir){
+ if(viewAnimRaf)cancelAnimationFrame(viewAnimRaf);
+ root.classList.remove('view-forward','view-back','view-search');
+ if(!dir)return;
+ void root.offsetWidth;
+ viewAnimRaf=requestAnimationFrame(()=>{root.classList.add('view-'+dir);viewAnimRaf=0;});
+}
 function makeSubjectNav(){SUBJECTS.forEach(s=>{const b=n('button','subbtn');b.type='button';b.dataset.subject=s.id;b.style.setProperty('--c',s.color);b.append(n('span','glyph',s.symbol),document.createTextNode(s.name));b.onclick=()=>choose(s.id);$('subjects').append(b);const o=n('option',null,s.name);o.value=s.id;$('subject').append(o)})}
-function choose(id){selected=SUBJECTS.find(s=>s.id===id)||null;activeTopic=null;$('panel').classList.toggle('open',!!selected);document.querySelectorAll('.subbtn').forEach(b=>b.classList.toggle('selected',selected?.id===b.dataset.subject));if(selected){$('labTitle').textContent=selected.name;$('labTag').textContent=selected.label;$('labDesc').textContent=selected.subtitle;$('search').value='';renderCards()}fire('select',selected?.id||null)}
+function choose(id){
+ const prevId=selected?.id||null;
+ const panel=$('panel'),wasOpen=panel.classList.contains('open');
+ selected=SUBJECTS.find(s=>s.id===id)||null;
+ activeTopic=null;
+ document.body.classList.toggle('subject-active',!!selected);
+ panel.classList.toggle('open',!!selected);
+ document.querySelectorAll('.subbtn').forEach(b=>b.classList.toggle('selected',selected?.id===b.dataset.subject));
+ if(selected){
+  panel.style.setProperty('--subject-color',selected.color);
+  document.documentElement.style.setProperty('--subject-color',selected.color);
+  if(wasOpen&&prevId&&prevId!==selected.id){
+   panel.classList.remove('subject-switch');void panel.offsetWidth;panel.classList.add('subject-switch');
+   clearTimeout(panelSwitchTimer);panelSwitchTimer=setTimeout(()=>panel.classList.remove('subject-switch'),480);
+  }
+  $('labTitle').textContent=selected.name;$('labTag').textContent=selected.label;$('labDesc').textContent=selected.subtitle;$('search').value='';
+  renderCards('forward');
+ }else{
+  panel.classList.remove('subject-switch');
+ }
+ fire('select',selected?.id||null);
+}
 function ensureLocalTopics(){
   for(const a of apps){let t=topics.find(t=>t.id===a.topic_id);if(!t){const name=a.topic?.trim()||'Nezaradené';t=topics.find(t=>t.subject===a.subject&&t.name===name);if(!t){t={id:'local-'+a.subject+'-'+topics.length,subject:a.subject,name,sort_order:100*(topics.length+1)};topics.push(t)}a.topic_id=t.id}}
 }
 function topicFor(a){return topics.find(t=>t.id===a.topic_id)||topics.find(t=>t.subject===a.subject&&t.name===a.topic)}
-function renderAppletCard(a,root){const card=n('article','card'),art=n('div','cardIcon',a.symbol||selected.symbol),info=n('div');if(a.image&&(https(a.image)||a.image.startsWith('data:image/'))){const img=n('img');img.src=a.image;img.alt=a.title;img.loading='lazy';img.onerror=()=>img.remove();art.append(img)}info.append(n('strong',null,a.title),n('p',null,a.desc||'Interaktívny applet'));if(https(a.url)){const link=n('a',null,'Otvoriť applet ↗');link.href=a.url;link.target='_blank';link.rel='noopener noreferrer';info.append(link)}else info.append(n('small',null,'Ukážka – doplň odkaz na GitHub'));card.append(art,info);root.append(card)}
-function renderCards(){
+function renderAppletCard(a,root,index=0){const card=n('article','card'),art=n('div','cardIcon',a.symbol||selected.symbol),info=n('div');card.style.setProperty('--i',index);if(a.image&&(https(a.image)||a.image.startsWith('data:image/'))){const img=n('img');img.src=a.image;img.alt=a.title;img.loading='lazy';img.onerror=()=>img.remove();art.append(img)}info.append(n('strong',null,a.title),n('p',null,a.desc||'Interaktívny applet'));if(https(a.url)){const link=n('a',null,'Otvoriť applet ↗');link.href=a.url;link.target='_blank';link.rel='noopener noreferrer';info.append(link)}else info.append(n('small',null,'Ukážka – doplň odkaz na GitHub'));card.append(art,info);root.append(card)}
+function renderCards(dir=''){
  if(!selected)return;
- const root=$('cards'),back=$('backToTopics');root.replaceChildren();root.classList.remove('topicCards');
+ const root=$('cards'),back=$('backToTopics');root.replaceChildren();root.classList.remove('topicCards');root.scrollTop=0;
  const all=apps.filter(a=>a.subject===selected.id),query=$('search').value.trim().toLocaleLowerCase('sk');
  const topicChoices=topics.filter(t=>t.subject===selected.id&&all.some(a=>a.topic_id===t.id)).sort((a,b)=>a.sort_order-b.sort_order||a.name.localeCompare(b.name,'sk'));
  // Pri vyhľadávaní sa výsledky zobrazia naprieč celým predmetom.
  if(query){back.classList.add('visible');$('labTitle').textContent=selected.name+' · Vyhľadávanie';$('labDesc').textContent='Výsledky vyhľadávania v celom predmete';
-  const match=all.filter(a=>(a.title+' '+a.desc+' '+(topicFor(a)?.name||a.topic||'')).toLocaleLowerCase('sk').includes(query));$('count').textContent=match.length+' výsledkov';if(!match.length)root.append(n('p','topicEmpty','Nič sa nenašlo. Skús iné kľúčové slovo.'));else for(const a of match)renderAppletCard(a,root);return}
+  const match=all.filter(a=>(a.title+' '+a.desc+' '+(topicFor(a)?.name||a.topic||'')).toLocaleLowerCase('sk').includes(query));$('count').textContent=match.length+' výsledkov';if(!match.length)root.append(n('p','topicEmpty','Nič sa nenašlo. Skús iné kľúčové slovo.'));else match.forEach((a,idx)=>renderAppletCard(a,root,idx));triggerCardsView(root,'search');return}
  if(activeTopic===null){back.classList.remove('visible');$('labTitle').textContent=selected.name;$('labDesc').textContent='Vyber tematickú oblasť';$('count').textContent=topicChoices.length+' tém · '+all.length+' appletov';root.classList.add('topicCards');
-  if(!topicChoices.length){root.append(n('p','topicEmpty','Zatiaľ tu nie sú publikované applety.'));return}
-  for(const t of topicChoices){const amount=all.filter(a=>a.topic_id===t.id).length;const tile=n('button','topicTile');tile.type='button';const words=n('span');words.append(n('span','topicTitle',t.name),n('span','topicAmount',amount+' '+(amount===1?'applet':amount<5?'applety':'appletov')));tile.append(words,n('span','topicArrow','›'));tile.onclick=()=>{activeTopic=t.id;renderCards()};root.append(tile)}return
+  if(!topicChoices.length){root.append(n('p','topicEmpty','Zatiaľ tu nie sú publikované applety.'));triggerCardsView(root,dir);return}
+  topicChoices.forEach((t,idx)=>{const amount=all.filter(a=>a.topic_id===t.id).length;const tile=n('button','topicTile');tile.type='button';tile.style.setProperty('--i',idx);const words=n('span');words.append(n('span','topicTitle',t.name),n('span','topicAmount',amount+' '+(amount===1?'applet':amount<5?'applety':'appletov')));tile.append(words,n('span','topicArrow','›'));tile.onclick=()=>{activeTopic=t.id;renderCards('forward')};root.append(tile)});triggerCardsView(root,dir);return
  }
- const chosen=topics.find(t=>t.id===activeTopic&&t.subject===selected.id);if(!chosen){activeTopic=null;renderCards();return}
- back.classList.add('visible');$('labTitle').textContent=chosen.name;$('labDesc').textContent=selected.name+' / '+chosen.name;const match=all.filter(a=>a.topic_id===activeTopic);$('count').textContent=match.length+' '+(match.length===1?'applet':match.length<5?'applety':'appletov');if(!match.length)root.append(n('p','topicEmpty','V tejto téme zatiaľ nie sú zverejnené applety.'));else for(const a of match)renderAppletCard(a,root)
+ const chosen=topics.find(t=>t.id===activeTopic&&t.subject===selected.id);if(!chosen){activeTopic=null;renderCards('back');return}
+ back.classList.add('visible');$('labTitle').textContent=chosen.name;$('labDesc').textContent=selected.name+' / '+chosen.name;const match=all.filter(a=>a.topic_id===activeTopic);$('count').textContent=match.length+' '+(match.length===1?'applet':match.length<5?'applety':'appletov');if(!match.length)root.append(n('p','topicEmpty','V tejto téme zatiaľ nie sú zverejnené applety.'));else match.forEach((a,idx)=>renderAppletCard(a,root,idx));triggerCardsView(root,dir);
 }
 function renderAdmin(){const root=$('adminList');root.replaceChildren();apps.forEach(a=>{const el=n('div','adminItem'),details=n('div'),tools=n('div','actions');details.append(n('b',null,a.title),n('small',null,(SUBJECTS.find(s=>s.id===a.subject)?.name||a.subject)+(https(a.url)?' · odkaz doplnený':' · bez odkazu')));const edit=n('button',null,'Upraviť'),del=n('button',null,'Zmazať');edit.type=del.type='button';edit.onclick=()=>{openAdmin();$('edit').value=a.id;$('title').value=a.title;$('subject').value=a.subject;$('url').value=a.url||'';$('description').value=a.desc||'';$('symbol').value=a.symbol||'';$('image').value=a.image||'';$('save').textContent='Uložiť zmeny';$('title').focus()};del.onclick=()=>{if(!confirm('Odstrániť „'+a.title+'“?'))return;apps=apps.filter(x=>x.id!==a.id);save()};tools.append(edit,del);el.append(details,tools);root.append(el)});updateCounts()}
 function openAdmin(id){$('adminOverlay').classList.add('open');if(id){resetForm();$('subject').value=id}renderAdmin()}
@@ -165,7 +194,7 @@ $('form').onsubmit=e=>{e.preventDefault();const title=$('title').value.trim(),su
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify(apps,null,2)],{type:'application/json;charset=utf-8'});const url=URL.createObjectURL(blob),a=n('a');a.href=url;a.download='applety.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)};
 $('import').onclick=()=>$('file').click();$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;try{const data=clean(JSON.parse(await f.text()));if(!confirm('Nahradiť aktuálne applety údajmi zo súboru?'))return;apps=data;save();toast('Import úspešný.')}catch(e){toast('Import zlyhal: '+e.message)}finally{$('file').value=''}};
 $('restore').onclick=()=>{if(!confirm('Nahradiť lokálne applety ukážkami?'))return;apps=DEMOS.map(a=>({...a}));save();toast('Ukážky obnovené.')};
-$('clear').onclick=resetForm;$('settings').onclick=()=>{resetForm();openAdmin()};$('addFromPanel').onclick=()=>openAdmin(selected?.id);$('help').onclick=()=>$('helpOverlay').classList.add('open');$('closePanel').onclick=()=>choose(null);$('backToTopics').onclick=()=>{activeTopic=null;$('search').value='';renderCards()};$('search').oninput=renderCards;document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove('open'));document.querySelectorAll('.overlay').forEach(o=>o.onclick=e=>{if(e.target===o)o.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.overlay.open').forEach(o=>o.classList.remove('open'));choose(null)}});
+$('clear').onclick=resetForm;$('settings').onclick=()=>{resetForm();openAdmin()};$('addFromPanel').onclick=()=>openAdmin(selected?.id);$('help').onclick=()=>$('helpOverlay').classList.add('open');$('closePanel').onclick=()=>choose(null);$('backToTopics').onclick=()=>{activeTopic=null;$('search').value='';renderCards('back')};$('search').oninput=()=>renderCards('search');document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove('open'));document.querySelectorAll('.overlay').forEach(o=>o.onclick=e=>{if(e.target===o)o.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.overlay.open').forEach(o=>o.classList.remove('open'));choose(null)}});
 $('left').onclick=()=>fire('rotate',-.55);$('right').onclick=()=>fire('rotate',.55);$('zoomIn').onclick=()=>fire('zoom',-.9);$('zoomOut').onclick=()=>fire('zoom',.9);$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'▶':'Ⅱ';fire('pause',paused)};$('reset').onclick=()=>{choose(null);fire('reset')};if(paused)$('pause').textContent='▶';
 makeSubjectNav();load();
 // Off-line canvas renderer; the actual Three.js scene takes over when available.
@@ -196,10 +225,11 @@ requestAnimationFrame(draw);
 try{
 const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js');
 if(window.holoLoading?.timedOut)throw Error('3D načítanie prekročilo časový limit');
-const [matMod,equipMod,holoMod]=await Promise.all([
+const [matMod,equipMod,holoMod,camMod]=await Promise.all([
  import('./v2-assets/lab-materials.js'),
  import('./v2-assets/lab-equipment.js'),
- import('./v2-assets/holographic-effects.js')
+ import('./v2-assets/holographic-effects.js'),
+ import('./v2-assets/camera-transitions.js')
 ]);
 const $=id=>document.getElementById(id),ui=window.holoApp,subjects=ui.subjects;
 const isMobile=innerWidth<700;
@@ -211,8 +241,7 @@ const envRT=matMod.createLabEnvironment(THREE,renderer);
 scene.environment=envRT.texture;
 if('environmentIntensity' in scene)scene.environmentIntensity=0.65;
 const camera=new THREE.PerspectiveCamera(49,innerWidth/innerHeight,.1,120);
-let yaw=0.34,tyaw=0.34,pitch=.22,tpitch=.22,dist=27,tdist=27;
-let turn=-Math.PI/5,targetTurn=turn,auto=true,selectedId=null,clock=performance.now(),pauseManual=ui.getState().paused,pickObjects=[],isDown=null;
+let selectedId=null,clock=performance.now(),pauseManual=ui.getState().paused,pickObjects=[];
 const mat=(color,metalness=.45,roughness=.45,options={})=>new THREE.MeshStandardMaterial({color,metalness,roughness,...options});
 function box(w,h,d,x,y,z,m,parent=scene,cast=true){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.receiveShadow=true;o.castShadow=cast;parent.add(o);return o}
 function curvedPanelGeometry(w,h,sag=.34,segX=42,segY=8){const g=new THREE.PlaneGeometry(w,h,segX,segY);const p=g.attributes.position;const half=w/2;const R=(half*half)/(2*Math.max(.001,sag))+sag/2;for(let i=0;i<p.count;i++){const x=p.getX(i);const z=sag-(R-Math.sqrt(Math.max(0,R*R-x*x)));p.setZ(i,z)}p.needsUpdate=true;g.computeVertexNormals();return g}
@@ -331,12 +360,27 @@ function updateAnimatedDisplays(now,dt){
 }
 // Minimal room-wide ambient motes (main luminous particles are localized inside projection volumes).
 const pts=[];for(let i=0;i<80;i++){pts.push((Math.random()-.5)*40,Math.random()*12-1,(Math.random()-.5)*36)}const bgGeo=new THREE.BufferGeometry();bgGeo.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));scene.add(new THREE.Points(bgGeo,new THREE.PointsMaterial({color:0x8ad4e7,size:.032,transparent:true,opacity:.22,depthWrite:false})));
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));const norm=a=>Math.atan2(Math.sin(a),Math.cos(a));
-function setSelected(id){selectedId=id;if(id)holoSystem.triggerActivation(id);const idx=subjects.findIndex(s=>s.id===id);if(idx>=0){const theta=idx*Math.PI*2/subjects.length+turn;targetTurn+=norm(tyaw-.41-theta)}else{targetTurn=turn}}
+const camCtrl=camMod.createCameraController({orbitRadius,subjectCount:subjects.length});
+camCtrl.update(0,camera,{autoRotate:false});
+function setSelected(id){
+ selectedId=id||null;
+ const idx=subjects.findIndex(s=>s.id===selectedId);
+ const opts={isMobile:innerWidth<=680,reducedMotion:reducedMotion.matches};
+ if(idx>=0){
+  holoSystem.triggerActivation(selectedId);
+  camCtrl.focusSubject(idx,selectedId,opts);
+ }else{
+  camCtrl.returnToOverview(opts);
+ }
+}
 window.addEventListener('holo:select',e=>setSelected(e.detail));
-window.addEventListener('holo:rotate',e=>targetTurn+=e.detail);window.addEventListener('holo:zoom',e=>tdist=clamp(tdist+e.detail*2.8,17,40));window.addEventListener('holo:pause',e=>pauseManual=e.detail);window.addEventListener('holo:reset',()=>{tyaw=.34;tpitch=.22;tdist=27;turn=-Math.PI/5;targetTurn=turn;selectedId=null;holoSystem.setHovered(null)});
-function setPose(){camera.position.set(Math.sin(yaw)*Math.cos(pitch)*dist,2.0+Math.sin(pitch)*dist,Math.cos(yaw)*Math.cos(pitch)*dist);camera.lookAt(0,1.8,0)}setPose();
-const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let dragged=null,lastHoverCheck=0;
+window.addEventListener('holo:rotate',e=>camCtrl.addTurn(e.detail));
+window.addEventListener('holo:zoom',e=>camCtrl.addDist(e.detail*2.8));
+window.addEventListener('holo:pause',e=>pauseManual=e.detail);
+window.addEventListener('holo:reset',()=>{selectedId=null;holoSystem.setHovered(null);camCtrl.resetView({reducedMotion:reducedMotion.matches})});
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();
+const activePointers=new Map();
+let dragged=null,pinchPrevDist=0,lastHoverCheck=0;
 function pickSubjectAt(clientX,clientY){
  const r=cvs.getBoundingClientRect();
  if(!r.width||!r.height)return null;
@@ -347,19 +391,44 @@ function pickSubjectAt(clientX,clientY){
 }
 cvs.addEventListener('pointerdown',e=>{
  if(e.button>0)return;
- dragged={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,moved:false,type:e.pointerType};
+ activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
  cvs.setPointerCapture(e.pointerId);
+ if(activePointers.size===2){
+  const [p1,p2]=[...activePointers.values()];
+  pinchPrevDist=Math.hypot(p2.x-p1.x,p2.y-p1.y);
+  dragged=null;
+  holoSystem.setHovered(null);
+  camCtrl.interrupt();
+  return;
+ }
+ dragged={id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,moved:false,type:e.pointerType};
  if(e.pointerType==='touch'){const hit=pickSubjectAt(e.clientX,e.clientY);if(hit)holoSystem.setHovered(hit);}
 });
 cvs.addEventListener('pointermove',e=>{
- if(dragged){
+ if(activePointers.has(e.pointerId)){
+  activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ }
+ if(activePointers.size>=2){
+  const [p1,p2]=[...activePointers.values()];
+  const d=Math.hypot(p2.x-p1.x,p2.y-p1.y);
+  if(pinchPrevDist>0){
+   const delta=(pinchPrevDist-d)*0.045;
+   if(Math.abs(delta)>0.002)camCtrl.addDist(delta);
+  }
+  pinchPrevDist=d;
+  return;
+ }
+ if(dragged&&dragged.id===e.pointerId){
   const dx=e.clientX-dragged.x,dy=e.clientY-dragged.y;
   dragged.x=e.clientX;dragged.y=e.clientY;
   if(Math.hypot(e.clientX-dragged.sx,e.clientY-dragged.sy)>6){
    dragged.moved=true;
    if(holoSystem.getHovered())holoSystem.setHovered(null);
   }
-  targetTurn-=dx*.0075;tpitch=clamp(tpitch+dy*.0026,.06,.42);
+  if(dragged.moved){
+   camCtrl.addTurn(-dx*.0075);
+   camCtrl.addPitch(dy*.0026);
+  }
   return;
  }
  if(e.pointerType==='touch')return;
@@ -370,21 +439,27 @@ cvs.addEventListener('pointermove',e=>{
  holoSystem.setHovered(hit);
  cvs.style.cursor=hit?'pointer':'';
 });
-cvs.addEventListener('pointerup',e=>{
- if(!dragged)return;
+function endPointer(e,cancelled){
+ activePointers.delete(e.pointerId);
+ if(activePointers.size<2)pinchPrevDist=0;
+ if(!dragged||dragged.id!==e.pointerId)return;
  const was=dragged;dragged=null;
- if(was.type==='touch')holoSystem.setHovered(null);
+ if(was.type==='touch'||cancelled)holoSystem.setHovered(null);
+ if(cancelled){cvs.style.cursor='';return;}
  if(was.moved)return;
  const hit=pickSubjectAt(e.clientX,e.clientY);
  if(hit){holoSystem.triggerActivation(hit);ui.select(hit);}
-});
-cvs.addEventListener('pointercancel',()=>{dragged=null;holoSystem.setHovered(null);cvs.style.cursor=''});
+}
+cvs.addEventListener('pointerup',e=>endPointer(e,false));
+cvs.addEventListener('pointercancel',e=>endPointer(e,true));
 cvs.addEventListener('pointerleave',()=>{if(!dragged){holoSystem.setHovered(null);cvs.style.cursor=''}});
-cvs.addEventListener('wheel',e=>{if($('panel').classList.contains('open'))return;e.preventDefault();tdist=clamp(tdist+Math.sign(e.deltaY)*1.3,17,45)},{passive:false});
+cvs.addEventListener('wheel',e=>{if($('panel').classList.contains('open'))return;e.preventDefault();camCtrl.addDist(Math.sign(e.deltaY)*1.3)},{passive:false});
 function resize(){camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth<700?61:49;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);const pr=Math.min(devicePixelRatio||1,innerWidth<700?1.25:1.5);renderer.setPixelRatio(pr);holoSystem.setPixelRatio(pr)}addEventListener('resize',resize);resize();
 const camdir=new THREE.Vector3(),lookCenter=new THREE.Vector3(0,1.8,0),accentTargetPos=new THREE.Vector3();
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-clock)/1000);clock=now;if(!pauseManual&&!selectedId){targetTurn+=dt*.035}turn+=norm(targetTurn-turn)*.085;yaw+=norm(tyaw-yaw)*.08;pitch+=(tpitch-pitch)*.12;dist+=(tdist-dist)*.12;setPose();
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-clock)/1000);clock=now;
  const animPaused=pauseManual||reducedMotion.matches;
+ camCtrl.update(dt,camera,{autoRotate:!animPaused&&!selectedId});
+ const turn=camCtrl.state.turn;
  if(!animPaused){
   core.rotation.y+=dt*.11;core.rotation.x=Math.sin(now*.00029)*.045;core.position.y=2+Math.sin(now*.0006)*.09;
   const breath=0.5+0.5*Math.sin(now*0.0018);
@@ -400,11 +475,18 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-clock)
   group.position.set(x,2.9+Math.sin(now*.0008+i)*.12,z);group.lookAt(0,2.0,0);
   const dot=camdir.x*Math.sin(a)+camdir.z*Math.cos(a);
   if(hoveredId===s.id||(hoveredId===null&&(selectedId===s.id||(!selectedId&&dot>bestDot)))){bestDot=dot;leadStation=st;}
-  group.visible=true;const base=(innerWidth<700?.78:1)*(selectedId===s.id?1.1:1);group.scale.setScalar(base);
-  const isFocus=(selectedId===s.id||hoveredId===s.id);
-  if(screen.material){const op=isFocus?.98:(dot<-.35?.62:.94);screen.material.opacity=op;screenBack.material.opacity=op*.95}
+  group.visible=true;const base=innerWidth<700?.78:1;group.scale.setScalar(base);
+  const isSel=selectedId===s.id,isHov=hoveredId===s.id;
+  if(screen.material){
+   let targetOp=isHov?.98:(dot<-.35?.62:.94);
+   if(selectedId){targetOp=isSel?.99:(isHov?.84:.56);}
+   const cur=screen.material.opacity;
+   const nextOp=cur+(targetOp-cur)*Math.min(1,dt*7.5);
+   screen.material.opacity=nextOp;screenBack.material.opacity=nextOp*.95;
+  }
   floorPool.position.x=x;floorPool.position.z=z;
-  floorPool.material.opacity=isFocus?.44:(dot<-.35?.16:.30);
+  const targetPool=selectedId?(isSel?.46:(isHov?.30:.12)):(isHov?.44:(dot<-.35?.16:.30));
+  floorPool.material.opacity+=(targetPool-floorPool.material.opacity)*Math.min(1,dt*7.5);
  }
  holoSystem.update(now,dt,{selectedId,paused:animPaused,camdir});
  if(leadStation){
@@ -425,6 +507,12 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-clock)
  }
 }let firstFrameRendered=false;
 requestAnimationFrame(loop);
-window.__holoDiagnostics=()=>({three:true,animated:animatedStations.length,stations:stations.length,projectors:holoSystem.units.length,visible:stations.filter(s=>s.group.visible).length,hovered:holoSystem.getHovered(),quality:holoSystem.quality,rotation:yaw,distance:dist});
+window.__holoDiagnostics=()=>({
+ three:true,animated:animatedStations.length,stations:stations.length,projectors:holoSystem.units.length,
+ visible:stations.filter(s=>s.group.visible).length,selected:selectedId,hovered:holoSystem.getHovered(),
+ quality:holoSystem.quality,transitioning:camCtrl.isTransitioning(),
+ rotation:camCtrl.state.yaw,pitch:camCtrl.state.pitch,distance:camCtrl.state.dist,turn:camCtrl.state.turn,
+ lookAt:[+camCtrl.state.lookX.toFixed(2),+camCtrl.state.lookY.toFixed(2),+camCtrl.state.lookZ.toFixed(2)]
+});
 }catch(e){console.warn('Three.js sa nepodarilo načítať; záložný režim zostáva funkčný.',e);window.holoLoading?.finish('fallback')}
 </script></body></html>
