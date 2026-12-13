@@ -29,7 +29,7 @@ body.startup-complete #startupLoader{opacity:0;visibility:hidden;pointer-events:
 .topicBack{display:none;border:1px solid #75b3c276;background:#0b2d41ed;color:#e8f9ff;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:750;margin:10px 0 8px;cursor:pointer;text-align:left}
 .topicBack.visible{display:inline-flex}.topicBack:hover{background:#15475a}
 .topicTile{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;width:100%;background:linear-gradient(135deg,#0b2a40ec,#10354ae8);border:1px solid #75c6d35a;color:#e4f8ff;border-radius:14px;min-height:86px;padding:15px;cursor:pointer;box-shadow:0 8px 25px #0004}.topicTile:hover,.topicTile:focus-visible{background:linear-gradient(135deg,#12445cec,#145772ef);border-color:#79f3f9}.topicTile .topicTitle{display:block;font-size:16px;font-weight:800;line-height:1.25}.topicTile .topicAmount{font-size:12px;color:#a7d2dd;margin-top:5px;display:block}.topicTile .topicArrow{font-size:24px;color:#80e5ee;flex:none}.cards.topicCards{display:grid;grid-template-columns:1fr;gap:11px}.topicEmpty{font-size:13px;color:#c3d8e3;padding:14px;border:1px dashed #90b6c654;border-radius:12px}
-</style><link rel="stylesheet" href="./v2-assets/navigation-effects.css?v=phase-d-3"><link rel="stylesheet" href="./v2-assets/settings.css?v=phase-d-3"><script src="./config.js"></script><style>#settings,#addFromPanel,#adminOverlay{display:none!important}</style></head><body>
+</style><link rel="stylesheet" href="./v2-assets/navigation-effects.css?v=phase-d-4"><link rel="stylesheet" href="./v2-assets/settings.css?v=phase-d-4"><script src="./config.js"></script><style>#settings,#addFromPanel,#adminOverlay{display:none!important}</style></head><body>
 <div id="startupLoader" role="status" aria-live="polite" aria-label="Načítava sa Holografické centrum">
  <div class="startupInner">
   <img class="startupLogo" src="./logo.png" alt="Logo Gymnázia Ľudovíta Štúra v Trenčíne" onerror="this.style.display='none'">
@@ -334,8 +334,8 @@ let introCtrl=null;
 try{
 // Load lightweight local Phase D modules immediately so cinematic intro starts concurrently with Three.js download.
 const [qualMod,introMod]=await Promise.all([
- import('./v2-assets/graphics-quality.js?v=phase-d-3'),
- import('./v2-assets/intro-animation.js?v=phase-d-3')
+ import('./v2-assets/graphics-quality.js?v=phase-d-4'),
+ import('./v2-assets/intro-animation.js?v=phase-d-4')
 ]);
 let prefs=qualMod.loadPreferences();
 let holoSystemRef=null;
@@ -357,10 +357,10 @@ if(false && introMod.shouldPlayIntroOnLoad({introEnabled:prefs.introEnabled,redu
 const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js');
 if(window.holoLoading?.timedOut)throw Error('3D načítanie prekročilo časový limit');
 const [matMod,equipMod,holoMod,camMod]=await Promise.all([
- import('./v2-assets/lab-materials.js?v=phase-d-3'),
- import('./v2-assets/lab-equipment.js?v=phase-d-3'),
- import('./v2-assets/holographic-effects.js?v=phase-d-3'),
- import('./v2-assets/camera-transitions.js?v=phase-d-3')
+ import('./v2-assets/lab-materials.js?v=phase-d-4'),
+ import('./v2-assets/lab-equipment.js?v=phase-d-4'),
+ import('./v2-assets/holographic-effects.js?v=phase-d-4'),
+ import('./v2-assets/camera-transitions.js?v=phase-d-4')
 ]);
 
 const isMobile=innerWidth<700;
@@ -373,7 +373,8 @@ let activeQuality=prefs.manualQuality&&qualMod.isValidQuality(prefs.quality)?pre
 let activePreset=qualMod.getQualityPreset(activeQuality);
 
 function computeEffectivePixelRatio(preset){
- return Math.max(0.65,Math.min(devicePixelRatio||1,preset.pixelRatioCap)*(preset.resolutionScale||1));
+ const ratio=Math.min(devicePixelRatio||1,Number(preset.pixelRatioCap)||1)*(Number(preset.resolutionScale)||1);
+ return Number.isFinite(ratio)?Math.max(1,ratio):1;
 }
 renderer.setPixelRatio(computeEffectivePixelRatio(activePreset));
 renderer.setSize(innerWidth,innerHeight);
