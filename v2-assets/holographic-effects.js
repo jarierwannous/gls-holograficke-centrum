@@ -5,31 +5,70 @@
 
 export const HOLO_QUALITY_PRESETS = {
   low: {
-    beamSegments: 20,
-    particlesPerStation: 12,
-    edgeParticles: 8,
+    id: 'low',
+    label: 'Nízka',
+    description: 'Plynulý chod na slabších zariadeniach a mobiloch. Bez tieňov, nižšie rozlíšenie a zjednodušené efekty.',
+    pixelRatioCap: 1.0,
+    resolutionScale: 0.85,
+    shadows: false,
+    shadowMapSize: 512,
+    envIntensity: 0.34,
+    ambientDustCount: 24,
+    beamSegments: 16,
+    beamIntensity: 0.72,
+    particlesPerStation: 6,
+    edgeParticles: 4,
     enableSecondaryBeam: false,
-    enableScanlines: true,
-    enableBackAura: true,
-    particlePixelRatioCap: 1.25
+    enableScanlines: false,
+    enableBackAura: false,
+    particlePixelRatioCap: 1.0,
+    envAnimMode: 'minimal',
+    canvasUpdateMs: 160,
+    displayQuality: 'low'
   },
   medium: {
+    id: 'medium',
+    label: 'Stredná',
+    description: 'Vyvážený vzhľad a výkon pre bežné školské počítače. Mäkké tiene a štandardné hologramy.',
+    pixelRatioCap: 1.45,
+    resolutionScale: 1.0,
+    shadows: true,
+    shadowMapSize: 1024,
+    envIntensity: 0.65,
+    ambientDustCount: 64,
     beamSegments: 28,
-    particlesPerStation: 20,
-    edgeParticles: 14,
+    beamIntensity: 1.0,
+    particlesPerStation: 18,
+    edgeParticles: 12,
     enableSecondaryBeam: true,
     enableScanlines: true,
     enableBackAura: true,
-    particlePixelRatioCap: 1.5
+    particlePixelRatioCap: 1.45,
+    envAnimMode: 'balanced',
+    canvasUpdateMs: 67,
+    displayQuality: 'medium'
   },
   high: {
+    id: 'high',
+    label: 'Vysoká',
+    description: 'Vysoké rozlíšenie, ostrejšie tiene, plné holografické častice a bohatšie odrazy pre výkonné počítače.',
+    pixelRatioCap: 2.0,
+    resolutionScale: 1.0,
+    shadows: true,
+    shadowMapSize: 2048,
+    envIntensity: 0.92,
+    ambientDustCount: 110,
     beamSegments: 36,
-    particlesPerStation: 30,
-    edgeParticles: 20,
+    beamIntensity: 1.15,
+    particlesPerStation: 34,
+    edgeParticles: 22,
     enableSecondaryBeam: true,
     enableScanlines: true,
     enableBackAura: true,
-    particlePixelRatioCap: 2.0
+    particlePixelRatioCap: 2.0,
+    envAnimMode: 'full',
+    canvasUpdateMs: 42,
+    displayQuality: 'high'
   }
 };
 
@@ -265,6 +304,7 @@ function createHoloParticleMaterial(THREE, color, pixelRatio) {
       uHover: { value: 0 },
       uSelect: { value: 0 },
       uPulse: { value: 0 },
+      uVisibility: { value: 1.0 },
       uPixelRatio: { value: pixelRatio }
     },
     vertexShader: /* glsl */ `
@@ -272,6 +312,7 @@ function createHoloParticleMaterial(THREE, color, pixelRatio) {
       uniform float uTime;
       uniform float uHover;
       uniform float uPulse;
+      uniform float uVisibility;
       uniform float uPixelRatio;
       varying float vAlpha;
 
@@ -298,7 +339,7 @@ function createHoloParticleMaterial(THREE, color, pixelRatio) {
           vAlpha = 0.45 + 0.45 * sin(uTime * 1.8 + aSeed.x * 3.0);
         }
 
-        vAlpha *= (0.72 + uHover * 0.35 + uPulse * 0.45);
+        vAlpha *= (0.72 + uHover * 0.35 + uPulse * 0.45) * uVisibility;
         vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
         gl_PointSize = aSeed.z * uPixelRatio * (185.0 / max(4.0, -mvPosition.z));
         gl_Position = projectionMatrix * mvPosition;
@@ -308,6 +349,7 @@ function createHoloParticleMaterial(THREE, color, pixelRatio) {
       uniform vec3 uColor;
       varying float vAlpha;
       void main() {
+        if (vAlpha <= 0.005) discard;
         float d = length(gl_PointCoord - 0.5);
         if (d > 0.5) discard;
         float glow = pow(1.0 - d * 2.0, 2.2);
@@ -338,7 +380,9 @@ export function createHolographicProjectionSystem(THREE, scene, labMats, config)
     pixelRatio = 1.25
   } = config;
 
-  const preset = HOLO_QUALITY_PRESETS[quality] || HOLO_QUALITY_PRESETS.medium;
+  let currentQuality = HOLO_QUALITY_PRESETS[quality] ? quality : 'medium';
+  let preset = HOLO_QUALITY_PRESETS[currentQuality];
+  let lastPixelRatio = pixelRatio;
   const effPixelRatio = Math.min(pixelRatio, preset.particlePixelRatioCap);
 
   // 1. Sleek flush architectural emitter track inlaid into the oak floor along orbitRadius = 10.8
@@ -385,12 +429,19 @@ export function createHolographicProjectionSystem(THREE, scene, labMats, config)
 
   // Volumetric beam geometries: height spans from emitter lens (y = floorY + 0.34) to display bottom (~1.59) -> ~4.35m
   const beamHeight = 4.38;
+  function createOuterBeamGeo(segs) {
+    const g = new THREE.CylinderGeometry(2.12, 0.44, beamHeight, segs, 1, true);
+    g.translate(0, beamHeight / 2, 0);
+    return g;
+  }
+  function createCoreBeamGeo(segs) {
+    const g = new THREE.CylinderGeometry(1.18, 0.24, beamHeight * 0.96, Math.max(14, segs - 6), 1, true);
+    g.translate(0, (beamHeight * 0.96) / 2, 0);
+    return g;
+  }
   // Wide fan beam (flattened on Z to match curved screen aspect!)
-  const outerBeamGeo = new THREE.CylinderGeometry(2.12, 0.44, beamHeight, preset.beamSegments, 1, true);
-  outerBeamGeo.translate(0, beamHeight / 2, 0);
-
-  const coreBeamGeo = new THREE.CylinderGeometry(1.18, 0.24, beamHeight * 0.96, Math.max(16, preset.beamSegments - 6), 1, true);
-  coreBeamGeo.translate(0, (beamHeight * 0.96) / 2, 0);
+  let outerBeamGeo = createOuterBeamGeo(preset.beamSegments);
+  let coreBeamGeo = createCoreBeamGeo(preset.beamSegments);
 
   // Curved display overlay & rear depth aura geometries
   const overlayGeo = stations[0].screen.geometry; // exact same curved plane geometry!
@@ -411,6 +462,48 @@ export function createHolographicProjectionSystem(THREE, scene, labMats, config)
       return s / 4294967296;
     };
   };
+
+  function buildParticleGeometry(idx, pPreset) {
+    const rng = rand(501 + idx * 97);
+    const totalPts = pPreset.particlesPerStation + pPreset.edgeParticles;
+    const positions = new Float32Array(totalPts * 3);
+    const seeds = new Float32Array(totalPts * 4);
+
+    for (let p = 0; p < pPreset.particlesPerStation; p++) {
+      const rNorm = 0.18 + rng() * 0.80;
+      positions[p * 3 + 0] = rNorm;
+      positions[p * 3 + 1] = rng();
+      positions[p * 3 + 2] = rNorm;
+      seeds[p * 4 + 0] = rng() * Math.PI * 2;
+      seeds[p * 4 + 1] = 0.075 + rng() * 0.085;
+      seeds[p * 4 + 2] = 0.45 + rng() * 0.55;
+      seeds[p * 4 + 3] = 0.0;
+    }
+
+    const dispCenterLocalY = 2.9 - floorY;
+    for (let e = 0; e < pPreset.edgeParticles; e++) {
+      const k = pPreset.particlesPerStation + e;
+      const side = e % 4;
+      let ex = 0, ey = 0;
+      if (side === 0) { ex = (rng() - 0.5) * displayWidth; ey = displayHeight * 0.52; }
+      else if (side === 1) { ex = (rng() - 0.5) * displayWidth; ey = -displayHeight * 0.52; }
+      else if (side === 2) { ex = -displayWidth * 0.51; ey = (rng() - 0.5) * displayHeight; }
+      else { ex = displayWidth * 0.51; ey = (rng() - 0.5) * displayHeight; }
+
+      positions[k * 3 + 0] = ex;
+      positions[k * 3 + 1] = dispCenterLocalY + ey;
+      positions[k * 3 + 2] = (rng() - 0.5) * 0.35;
+      seeds[k * 4 + 0] = rng() * Math.PI * 2;
+      seeds[k * 4 + 1] = 0.45 + rng() * 0.55;
+      seeds[k * 4 + 2] = 0.38 + rng() * 0.44;
+      seeds[k * 4 + 3] = 1.0;
+    }
+
+    const ptGeo = new THREE.BufferGeometry();
+    ptGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    ptGeo.setAttribute('aSeed', new THREE.BufferAttribute(seeds, 4));
+    return ptGeo;
+  }
 
   const units = [];
 
@@ -517,57 +610,16 @@ export function createHolographicProjectionSystem(THREE, scene, labMats, config)
     outerBeam.renderOrder = 1;
     emitterGroup.add(outerBeam);
 
-    let coreBeamMat = null;
-    let coreBeam = null;
-    if (preset.enableSecondaryBeam) {
-      coreBeamMat = createBeamShaderMaterial(THREE, color, true);
-      coreBeam = new THREE.Mesh(coreBeamGeo, coreBeamMat);
-      coreBeam.position.y = 0.34;
-      coreBeam.scale.set(0.92, 1.0, 0.28);
-      coreBeam.renderOrder = 1;
-      emitterGroup.add(coreBeam);
-    }
+    const coreBeamMat = createBeamShaderMaterial(THREE, color, true);
+    const coreBeam = new THREE.Mesh(coreBeamGeo, coreBeamMat);
+    coreBeam.position.y = 0.34;
+    coreBeam.scale.set(0.92, 1.0, 0.28);
+    coreBeam.renderOrder = 1;
+    coreBeam.visible = Boolean(preset.enableSecondaryBeam);
+    emitterGroup.add(coreBeam);
 
     // --- C. Localized Holographic Particles (inside projection fan + near display edges) ---
-    const rng = rand(501 + idx * 97);
-    const totalPts = preset.particlesPerStation + preset.edgeParticles;
-    const positions = new Float32Array(totalPts * 3);
-    const seeds = new Float32Array(totalPts * 4);
-
-    for (let p = 0; p < preset.particlesPerStation; p++) {
-      const rNorm = 0.18 + rng() * 0.80;
-      positions[p * 3 + 0] = rNorm;
-      positions[p * 3 + 1] = rng(); // normalized vertical progress 0..1
-      positions[p * 3 + 2] = rNorm;
-      seeds[p * 4 + 0] = rng() * Math.PI * 2;
-      seeds[p * 4 + 1] = 0.075 + rng() * 0.085; // slow graceful upward drift
-      seeds[p * 4 + 2] = 0.45 + rng() * 0.55;
-      seeds[p * 4 + 3] = 0.0; // beam volume mode
-    }
-
-    // Edge motes orbiting gently near display borders (in emitterGroup local coordinates: display center is y ≈ 5.98)
-    const dispCenterLocalY = 2.9 - floorY;
-    for (let e = 0; e < preset.edgeParticles; e++) {
-      const k = preset.particlesPerStation + e;
-      const side = e % 4;
-      let ex = 0, ey = 0;
-      if (side === 0) { ex = (rng() - 0.5) * displayWidth; ey = displayHeight * 0.52; }
-      else if (side === 1) { ex = (rng() - 0.5) * displayWidth; ey = -displayHeight * 0.52; }
-      else if (side === 2) { ex = -displayWidth * 0.51; ey = (rng() - 0.5) * displayHeight; }
-      else { ex = displayWidth * 0.51; ey = (rng() - 0.5) * displayHeight; }
-
-      positions[k * 3 + 0] = ex;
-      positions[k * 3 + 1] = dispCenterLocalY + ey;
-      positions[k * 3 + 2] = (rng() - 0.5) * 0.35;
-      seeds[k * 4 + 0] = rng() * Math.PI * 2;
-      seeds[k * 4 + 1] = 0.45 + rng() * 0.55;
-      seeds[k * 4 + 2] = 0.38 + rng() * 0.44;
-      seeds[k * 4 + 3] = 1.0; // edge mode
-    }
-
-    const ptGeo = new THREE.BufferGeometry();
-    ptGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    ptGeo.setAttribute('aSeed', new THREE.BufferAttribute(seeds, 4));
+    const ptGeo = buildParticleGeometry(idx, preset);
     const particleMat = createHoloParticleMaterial(THREE, color, effPixelRatio);
     const particles = new THREE.Points(ptGeo, particleMat);
     particles.frustumCulled = false;
@@ -622,32 +674,28 @@ export function createHolographicProjectionSystem(THREE, scene, labMats, config)
     }
 
     // 2. Subtle curved scanline / energy-pulse overlay on front & outward-facing back surfaces
-    let overlayFrontMat = null;
-    let overlayBackMat = null;
-    if (preset.enableScanlines) {
-      overlayFrontMat = createDisplayOverlayMaterial(THREE, color);
-      const ovFront = new THREE.Mesh(overlayGeo, overlayFrontMat);
-      ovFront.position.z = 0.018;
-      ovFront.renderOrder = 5;
-      st.group.add(ovFront);
+    const overlayFrontMat = createDisplayOverlayMaterial(THREE, color);
+    const ovFront = new THREE.Mesh(overlayGeo, overlayFrontMat);
+    ovFront.position.z = 0.018;
+    ovFront.renderOrder = 5;
+    ovFront.visible = Boolean(preset.enableScanlines);
+    st.group.add(ovFront);
 
-      overlayBackMat = createDisplayOverlayMaterial(THREE, color);
-      const ovBack = new THREE.Mesh(overlayGeo, overlayBackMat);
-      ovBack.rotation.y = Math.PI;
-      ovBack.position.z = -0.018;
-      ovBack.renderOrder = 5;
-      st.group.add(ovBack);
-    }
+    const overlayBackMat = createDisplayOverlayMaterial(THREE, color);
+    const ovBack = new THREE.Mesh(overlayGeo, overlayBackMat);
+    ovBack.rotation.y = Math.PI;
+    ovBack.position.z = -0.018;
+    ovBack.renderOrder = 5;
+    ovBack.visible = Boolean(preset.enableScanlines);
+    st.group.add(ovBack);
 
     // 3. Layered holographic depth halo seated cleanly along the mid-plane between curved faces
-    let backAuraMat = null;
-    if (preset.enableBackAura) {
-      backAuraMat = createBackAuraMaterial(THREE, color);
-      const backAura = new THREE.Mesh(backAuraGeo, backAuraMat);
-      backAura.position.z = 0;
-      backAura.renderOrder = 1;
-      st.group.add(backAura);
-    }
+    const backAuraMat = createBackAuraMaterial(THREE, color);
+    const backAura = new THREE.Mesh(backAuraGeo, backAuraMat);
+    backAura.position.z = 0;
+    backAura.renderOrder = 1;
+    backAura.visible = Boolean(preset.enableBackAura);
+    st.group.add(backAura);
 
     // 4. Lower optical receiver flare seated cleanly below bottom display border (never obscuring text)
     const receiverMat = new THREE.MeshBasicMaterial({
@@ -668,10 +716,15 @@ export function createHolographicProjectionSystem(THREE, scene, labMats, config)
 
     units.push({
       id: st.s.id,
+      idx,
       st,
       emitterGroup,
       outerBeam,
       coreBeam,
+      particles,
+      ovFront,
+      ovBack,
+      backAura,
       outerLedMat,
       innerLedMat,
       coreGlowMat,
@@ -712,20 +765,73 @@ export function createHolographicProjectionSystem(THREE, scene, labMats, config)
   }
 
   function setPixelRatio(pr) {
+    lastPixelRatio = pr;
     const capped = Math.min(pr, preset.particlePixelRatioCap);
     for (const u of units) {
       u.particleMat.uniforms.uPixelRatio.value = capped;
     }
   }
 
-  function update(now, dt, { selectedId = null, paused = false, camdir } = {}) {
+  /**
+   * Applies a new quality preset immediately without reloading the page and disposes replaced GPU geometries.
+   */
+  function setQuality(nextQuality, nextPixelRatio = lastPixelRatio) {
+    const resolved = HOLO_QUALITY_PRESETS[nextQuality] ? nextQuality : 'medium';
+    const nextPreset = HOLO_QUALITY_PRESETS[resolved];
+    const prevPreset = preset;
+    currentQuality = resolved;
+    preset = nextPreset;
+    lastPixelRatio = nextPixelRatio;
+
+    // Rebuild shared beam geometries only when segment tessellation changes (and dispose old ones)
+    if (prevPreset.beamSegments !== nextPreset.beamSegments) {
+      const oldOuter = outerBeamGeo;
+      const oldCore = coreBeamGeo;
+      outerBeamGeo = createOuterBeamGeo(nextPreset.beamSegments);
+      coreBeamGeo = createCoreBeamGeo(nextPreset.beamSegments);
+      for (const u of units) {
+        u.outerBeam.geometry = outerBeamGeo;
+        u.coreBeam.geometry = coreBeamGeo;
+      }
+      oldOuter.dispose();
+      oldCore.dispose();
+    }
+
+    const needParticlesRebuild =
+      prevPreset.particlesPerStation !== nextPreset.particlesPerStation ||
+      prevPreset.edgeParticles !== nextPreset.edgeParticles;
+    const cappedPR = Math.min(nextPixelRatio, nextPreset.particlePixelRatioCap);
+
+    for (const u of units) {
+      u.coreBeam.visible = Boolean(nextPreset.enableSecondaryBeam);
+      u.ovFront.visible = Boolean(nextPreset.enableScanlines);
+      u.ovBack.visible = Boolean(nextPreset.enableScanlines);
+      u.backAura.visible = Boolean(nextPreset.enableBackAura);
+      u.particleMat.uniforms.uPixelRatio.value = cappedPR;
+
+      if (needParticlesRebuild) {
+        const oldPtGeo = u.particles.geometry;
+        u.particles.geometry = buildParticleGeometry(u.idx, nextPreset);
+        oldPtGeo.dispose();
+      }
+    }
+  }
+
+  function update(now, dt, { selectedId = null, paused = false, camdir, introReveal = null } = {}) {
     if (!paused) {
       elapsedTime += dt;
     }
 
+    const beamScaleIntensity = preset.beamIntensity ?? 1.0;
+
     for (const u of units) {
       const { st } = u;
       const isSelected = selectedId === u.id ? 1 : 0;
+
+      // Per-station intro reveal factor (0 = off, 0..1 = powering on, 1 = fully active)
+      const reveal = Array.isArray(introReveal) ? Math.max(0, Math.min(1, introReveal[u.idx] ?? 1)) : 1;
+      const beamGrow = reveal < 1 ? Math.min(1, reveal * 1.35) : 1;
+      const dispReveal = reveal < 1 ? Math.max(0, Math.min(1, (reveal - 0.18) / 0.82)) : 1;
 
       // Smooth hover, selection, inactive-dimming, and click activation decay (responsive even when paused)
       const smooth = Math.min(1, dt * 8.5);
@@ -752,9 +858,13 @@ export function createHolographicProjectionSystem(THREE, scene, labMats, config)
       const dispScale = st.group.scale.x;
       const dispBottomY = st.group.position.y - (displayHeight * 0.5) * dispScale;
       const targetHeight = Math.max(2.2, dispBottomY - (floorY + 0.34));
-      const yRatio = targetHeight / beamHeight;
+      const yRatio = (targetHeight / beamHeight) * Math.max(0.01, beamGrow);
+      u.outerBeam.visible = beamGrow > 0.01;
       u.outerBeam.scale.set(dispScale, yRatio, 0.34);
-      if (u.coreBeam) u.coreBeam.scale.set(dispScale * 0.90, yRatio, 0.28);
+      if (u.coreBeam) {
+        u.coreBeam.visible = Boolean(preset.enableSecondaryBeam) && beamGrow > 0.01;
+        u.coreBeam.scale.set(dispScale * 0.90, yRatio, 0.28);
+      }
 
       // Subtle floating calibration ring bob & slow spin
       if (!paused) {
@@ -768,74 +878,81 @@ export function createHolographicProjectionSystem(THREE, scene, labMats, config)
       // Gently dim inactive displays when another subject is active (hovering briefly restores focus)
       const focusAtten = 1.0 - u.dim * (0.50 - u.hover * 0.30);
       const depthFactor = baseDepth * focusAtten;
+      const emitterVis = depthFactor * Math.min(1, reveal * 1.6);
+      const beamVis = depthFactor * beamGrow * beamScaleIntensity;
+      const dispVis = depthFactor * dispReveal;
       const activeBoost = u.hover * 0.35 + u.select * 0.28 + u.pulse * 0.55;
 
       // Update emitter LED rings & aperture glow
-      u.outerLedMat.opacity = Math.min(1.0, (0.68 + activeBoost * 0.35) * depthFactor);
-      u.innerLedMat.opacity = Math.min(1.0, (0.85 + activeBoost * 0.22) * (0.55 + 0.45 * focusAtten));
-      u.coreGlowMat.opacity = Math.min(1.0, (0.68 + activeBoost * 0.32) * depthFactor);
-      u.calibRingMat.opacity = Math.min(0.95, (0.42 + activeBoost * 0.40) * depthFactor);
+      u.outerLedMat.opacity = Math.min(1.0, (0.68 + activeBoost * 0.35) * emitterVis);
+      u.innerLedMat.opacity = Math.min(1.0, (0.85 + activeBoost * 0.22) * (0.55 + 0.45 * focusAtten) * Math.min(1, reveal * 1.8));
+      u.coreGlowMat.opacity = Math.min(1.0, (0.68 + activeBoost * 0.32) * emitterVis);
+      u.calibRingMat.opacity = Math.min(0.95, (0.42 + activeBoost * 0.40) * emitterVis);
 
       // Update volumetric beam shaders (balanced, never blown out in bright room)
       u.outerBeamMat.uniforms.uTime.value = elapsedTime;
       u.outerBeamMat.uniforms.uHover.value = u.hover;
       u.outerBeamMat.uniforms.uSelect.value = u.select;
       u.outerBeamMat.uniforms.uPulse.value = u.pulse;
-      u.outerBeamMat.uniforms.uOpacity.value = 0.25 * depthFactor;
+      u.outerBeamMat.uniforms.uOpacity.value = 0.25 * beamVis;
 
-      if (u.coreBeamMat) {
+      if (u.coreBeamMat && u.coreBeam.visible) {
         u.coreBeamMat.uniforms.uTime.value = elapsedTime;
         u.coreBeamMat.uniforms.uHover.value = u.hover;
         u.coreBeamMat.uniforms.uSelect.value = u.select;
         u.coreBeamMat.uniforms.uPulse.value = u.pulse;
-        u.coreBeamMat.uniforms.uOpacity.value = 0.14 * depthFactor;
+        u.coreBeamMat.uniforms.uOpacity.value = 0.14 * beamVis;
       }
 
       // Update localized holographic particles
+      u.particles.visible = beamGrow > 0.05;
       u.particleMat.uniforms.uTime.value = elapsedTime;
       u.particleMat.uniforms.uHover.value = u.hover;
       u.particleMat.uniforms.uSelect.value = u.select;
       u.particleMat.uniforms.uPulse.value = u.pulse;
+      u.particleMat.uniforms.uVisibility.value = beamVis;
 
       // Update display border rails, corner brackets, scanline overlay & rear depth aura
-      u.borderMat.opacity = Math.min(1.0, (0.78 + u.hover * 0.22 + u.select * 0.18 + u.pulse * 0.24) * depthFactor);
-      u.cornerMat.opacity = Math.min(1.0, (0.86 + u.hover * 0.14 + u.pulse * 0.2) * depthFactor);
-      u.receiverMat.opacity = Math.min(0.75, (0.36 + activeBoost * 0.34) * depthFactor);
+      u.borderMat.opacity = Math.min(1.0, (0.78 + u.hover * 0.22 + u.select * 0.18 + u.pulse * 0.24) * dispVis);
+      u.cornerMat.opacity = Math.min(1.0, (0.86 + u.hover * 0.14 + u.pulse * 0.2) * dispVis);
+      u.receiverMat.opacity = Math.min(0.75, (0.36 + activeBoost * 0.34) * dispVis);
 
-      if (u.overlayFrontMat) {
+      if (u.overlayFrontMat && u.ovFront.visible) {
         u.overlayFrontMat.uniforms.uTime.value = elapsedTime;
         u.overlayFrontMat.uniforms.uHover.value = u.hover;
         u.overlayFrontMat.uniforms.uSelect.value = u.select;
         u.overlayFrontMat.uniforms.uPulse.value = u.pulse;
-        u.overlayFrontMat.uniforms.uVisibility.value = depthFactor;
+        u.overlayFrontMat.uniforms.uVisibility.value = dispVis;
       }
-      if (u.overlayBackMat) {
+      if (u.overlayBackMat && u.ovBack.visible) {
         u.overlayBackMat.uniforms.uTime.value = elapsedTime;
         u.overlayBackMat.uniforms.uHover.value = u.hover;
         u.overlayBackMat.uniforms.uSelect.value = u.select;
         u.overlayBackMat.uniforms.uPulse.value = u.pulse;
-        u.overlayBackMat.uniforms.uVisibility.value = depthFactor;
+        u.overlayBackMat.uniforms.uVisibility.value = dispVis;
       }
-      if (u.backAuraMat) {
+      if (u.backAuraMat && u.backAura.visible) {
         u.backAuraMat.uniforms.uHover.value = u.hover;
         u.backAuraMat.uniforms.uSelect.value = u.select;
         u.backAuraMat.uniforms.uPulse.value = u.pulse;
-        u.backAuraMat.uniforms.uVisibility.value = depthFactor;
+        u.backAuraMat.uniforms.uVisibility.value = dispVis;
       }
 
-      // Smooth scale emphasis for active display & subtle recession for inactive displays
-      const emphasisScale = 1.0 + u.select * 0.08 + u.hover * 0.032 + u.pulse * 0.025 - u.dim * 0.04;
+      // Smooth scale emphasis for active display & subtle recession for inactive displays (plus intro materialize)
+      const introScale = reveal < 1 ? (0.76 + 0.24 * dispReveal) : 1.0;
+      const emphasisScale = (1.0 + u.select * 0.08 + u.hover * 0.032 + u.pulse * 0.025 - u.dim * 0.04) * introScale;
       st.group.scale.multiplyScalar(emphasisScale);
     }
   }
 
   return {
-    quality,
-    preset,
+    get quality() { return currentQuality; },
+    get preset() { return preset; },
     units,
     setHovered,
     triggerActivation,
     setPixelRatio,
+    setQuality,
     getHovered: () => hoveredId,
     update
   };

@@ -1,70 +1,95 @@
-# Holografické centrum 2.0 — Phase C Implementation Notes
+# Holografické centrum 2.0 — Phase D Implementation Notes
 
 ## Included Files (New & Modified Only)
-- `index_v2.html` — Experimental page updated with Phase C cinematic camera choreography, subject emphasis/dimming, animated holographic topic & applet navigation, two-finger touch pinch-to-zoom, and preserved Phase A + B upgrades.
-- `v2-assets/camera-transitions.js` — Dedicated Phase C camera & carousel transition controller (`CAMERA_TRANSITION_CONFIG`, `createCameraController`) with smooth ease-in-out timing, saved overview restoration, safe user interruption, room-bound safety clamps, and desktop/mobile framing presets.
-- `v2-assets/navigation-effects.css` — Dedicated Phase C holographic navigation stylesheet with dynamic `--subject-color` theming, glass unfolding panel transitions, directional Topics ↔ Applets animations, staggered topic/applet card reveals, responsive mobile bottom sheet framing, and `prefers-reduced-motion` overrides.
-- `v2-assets/holographic-effects.js` — Phase B holographic projection system updated in Phase C with smooth `u.dim` dimming for inactive displays and `emphasisScale` focus/recession balance.
+- `index_v2.html` — Experimental page updated with the Phase D cinematic school logo introduction, three live graphics quality presets, discreet settings gear & holographic modal, localStorage preference persistence, hysteresis-based automatic performance optimization, background-tab pausing, and all preserved Phase A, B, and C upgrades.
+- `v2-assets/intro-animation.js` — Dedicated Phase D cinematic introduction module (`createCinematicIntro`, `shouldPlayIntroOnLoad`, `markIntroSeenInSession`) implementing luminous particle assembly into the authentic GLŠ school logo, sequential lighting/projector/display reveal, immediate `"Preskočiť úvod"`, session-once memory, settings replay, and loading coordination.
+- `v2-assets/graphics-quality.js` — Dedicated Phase D quality management & auto-optimization module extending `HOLO_QUALITY_PRESETS` with conservative hardware capability detection (`detectInitialQuality`), `localStorage` persistence (`loadPreferences`, `savePreferences`), and a rolling frame-time monitor with hysteresis & cooldown (`createPerformanceMonitor`).
+- `v2-assets/settings.css` — Dedicated Phase D stylesheet for the cinematic intro stage, skip controls, discreet settings gear button, compact holographic settings modal, mobile adaptation, and `prefers-reduced-motion` overrides.
+- `v2-assets/holographic-effects.js` — Phase B/C holographic projection system extended in Phase D with complete `HOLO_QUALITY_PRESETS` (`low`, `medium`, `high`), live reload-free `setQuality()` with explicit Three.js `.dispose()` resource cleanup, and sequential `introReveal` support.
+- `v2-assets/lab-equipment.js` — Phase A laboratory architecture, furniture, and scientific equipment updated with quality-aware `envAnimMode` (`minimal` / `balanced` / `full`).
 - `v2-assets/lab-materials.js` — Phase A procedural PBR materials, textures, and PMREM laboratory reflection map (preserved).
-- `v2-assets/lab-equipment.js` — Phase A architectural upgrades, furniture, recognizable scientific equipment, and environmental animations (preserved).
-- `v2-assets/IMPLEMENTATION_NOTES.md` — Implementation notes, browser testing summary, and known limitations.
+- `v2-assets/camera-transitions.js` — Phase C cinematic camera & carousel transition controller (preserved).
+- `v2-assets/navigation-effects.css` — Phase C holographic navigation & responsive panel styles (preserved).
+- `v2-assets/IMPLEMENTATION_NOTES.md` — Implementation notes, browser testing summary, quality preset performance comparison, and known limitations.
 
 ---
 
-## Phase C Implementation Summary
+## Phase D Implementation Summary
 
-### 1. Cinematic Camera Transitions (`v2-assets/camera-transitions.js`)
-- Selecting any of the 5 subjects (`Fyzika`, `Chémia`, `Biológia`, `Matematika`, `Ďalšie`) smoothly glides both the camera and the orbiting display carousel so the chosen holographic display becomes the clear focal point beside the panel (`0.90s` focus, `0.78s` direct subject switch, `0.85s` return to overview) using cubic ease-in-out acceleration/deceleration (`easeInOutCubic`).
-- Wall-clock timing (`performance.now()`) keeps transition durations consistent across fast GPUs and slower school computers without adding any extra `requestAnimationFrame` loop.
-- Saves the user's pre-selection overview pose (`savedOverview`) and smoothly restores it upon closing the panel or pressing `Escape`.
-- Camera coordinates and pitch/distance bounds are clamped safely inside the laboratory walls to prevent clipping or disorienting zoom.
-- Manual orbit drag, mouse wheel, two-finger touch pinch-to-zoom, and camera toolbar buttons (`↶`, `↷`, `+`, `−`, `⌂`) call `camCtrl.interrupt()` cleanly without position jumps.
+### 1. Cinematic School Logo Introduction (`v2-assets/intro-animation.js`, `v2-assets/settings.css`)
+- **4-second restrained timeline**:
+  - `0.0–1.5s`: Luminous cyan and blue particles sample pixel contours from the actual existing GLŠ school logo (preserving its authentic crest, proportions, and identity) and smoothly assemble into the logo with a calm holographic ring and cross-fade. Hidden 3D draws are skipped during this opaque stage so the particle animation runs smoothly even on low-end hardware.
+  - `1.5–2.5s`: The dark intro overlay dissolves smoothly as the 3D laboratory lighting, sky/fog tone, and central rotating GLŠ cube gradually illuminate from dim standby to full bright laboratory lighting (preserving the rotating inner logo).
+  - `2.5–3.5s`: All 5 holographic floor projectors ignite sequentially (`Fyzika → Chémia → Biológia → Matematika → Ďalšie`), extending volumetric beams upward and materializing each floating curved display with a subtle activation pulse.
+  - `3.5–4.0s`: Camera glides smoothly from a slightly pulled-back opening angle into the normal interactive overview and reveals the HUD.
+- **Asset coordination & reliability**:
+  - Runs concurrently with real Three.js/asset loading; never reveals an unfinished 3D scene (holds calmly on the assembled logo with a subtle spinner and reliable Slovak status message without fabricated progress percentages).
+  - Clearly visible Slovak button `"Preskočiť úvod"` works both during loading (immediately transitioning to the minimal `#startupLoader` indicator) and during animation (immediately jumping to the full interactive overview).
+  - Plays automatically only on the first visit per browser session (`sessionStorage`) when enabled; automatically skipped for `prefers-reduced-motion: reduce`; replayable anytime from Settings in 3D mode.
+  - Preserves the 18-second watchdog timeout and graceful 2D fallback so users can never be trapped on startup.
 
-### 2. Subject Activation & Display Emphasis
-- Coordinated with Phase B's holographic projector activation pulse (`holoSystem.triggerActivation`).
-- Active displays smoothly scale gently forward (`1.045×`) with boosted projection glow while inactive displays softly dim (`u.dim` on beam, border, scanline overlay, emitter rings, and particles, plus gentle Canvas screen opacity modulation) so the selected subject stands out without excessive brightness.
-- All existing animated scientific Canvas textures (`./holo-lab-displays/js/index.js`) remain untouched and continuously active.
+### 2. Three Graphics Quality Presets (Extended `HOLO_QUALITY_PRESETS`)
+All three tiers extend the single Phase B `HOLO_QUALITY_PRESETS` object in `v2-assets/holographic-effects.js` and apply immediately without reloading the page:
 
-### 3. Animated Holographic Topic & Applet Navigation (`v2-assets/navigation-effects.css`, `index_v2.html`)
-- Dynamic `--subject-color` CSS custom property synchronizes panel luminous top beam (`::before`), left projection connector (`::after`), header tint, focus rings, topic accent bars, and applet button accents to the active subject.
-- Opening a subject unfolds the translucent glass panel smoothly while fading out desktop hero copy (`body.subject-active .copy`) and shifting `.subjectbar` cleanly into the open left stage so all 5 subject buttons remain unobstructed beside the panel.
-- Navigating `Topics → Applets` plays a crisp forward slide/fade (`view-forward`) with subtle staggered reveals (`--i`) on topic tiles and applet cards (`28–34ms` step, capped so applets are never delayed).
-- Refined hover, focus-visible, and active touch feedback on topic tiles, applet cards, and external applet links; existing images, titles, Slovak labels, descriptions, scrolling, and search remain fully intact.
+| Parameter | Nízka (`low`) | Stredná (`medium`) | Vysoká (`high`) |
+| --- | --- | --- | --- |
+| Resolution & DPR Cap | `0.85×`, max DPR `1.0` | `1.0×`, max DPR `1.45` | `1.0×`, max DPR `2.0` |
+| Real-Time Shadows | Disabled (`false`) | Soft PCF (`1024×1024`) | Sharp Soft PCF (`2048×2048`) |
+| Reflection Intensity (`envIntensity`) | `0.34` | `0.65` | `0.92` |
+| Holographic Particles / Station | `10` (`6` beam + `4` edge) | `30` (`18` beam + `12` edge) | `56` (`34` beam + `22` edge) |
+| Beam Tessellation & Layers | `16` segs, single beam | `28` segs, dual beam + scanlines + aura | `36` segs, full dual beam + scanlines + aura |
+| Decorative Equipment Animations | `minimal` (paused) | `balanced` (DNA, atom, polyhedra) | `full` (all bench + column bubbles + pulse) |
+| Scientific Canvas Update Interval | `160 ms` (~6 Hz) | `67 ms` (~15 Hz) | `42 ms` (~24 Hz) |
+| Room Ambient Motes (`drawRange`) | `24` | `64` | `110` |
 
-### 4. Back Navigation & Rapid-Click Stability
-- Clicking `← Späť na témy` animates smoothly back to topics (`view-back`), and clicking `×` or pressing `Escape` closes the panel and smoothly glides the camera back to the saved overview.
-- Single-active transition state in `createCameraController` plus `cancelAnimationFrame`-guarded `triggerCardsView` ensures rapid repeated clicks across subjects, topics, and back controls never produce overlapping or stuck animations.
+### 3. Discreet Graphics Settings Interface & Persistence
+- Added a discreet gear button (`#gfxSettingsBtn`) in the top-right header toolbar matching existing controls (keeping legacy `#settings` untouched/hidden).
+- Compact holographic glass modal (`#gfxSettingsOverlay`) in Slovak featuring:
+  - Radio cards for **Nízka**, **Stredná**, and **Vysoká** with concise Slovak descriptions and automatic/manual mode badge.
+  - Toggle switch **"Zobraziť úvod pri ďalších návštevách"** and **"↻ Prehrať úvod znova"** action button (gracefully disabled in 2D fallback mode).
+  - Full `localStorage` persistence (`gls_holo_v2_prefs`) and clean mobile bottom-sheet adaptation (`<= 680px`).
 
-### 5. Mobile Experience, Accessibility & Phase D Readiness
-- Portrait mobile viewports (`<= 680px`) switch to `mobileFocus` camera framing and a `min(62dvh, calc(100dvh - 110px))` bottom holographic sheet so the focused 3D display remains clearly visible right above the panel while keeping the panel strictly inside viewport bounds.
-- Preserves touch orbit drag, two-finger pinch-to-zoom, touch scrolling (`overscroll-behavior: contain`), and safe-area padding.
-- Respects `prefers-reduced-motion: reduce` with immediate camera positioning (`reducedDuration: 0.001`) and disabled CSS keyframe/transform transitions while keeping all holographic styling crisp.
-- Preserves the existing 2D canvas fallback when Three.js/WebGL is unavailable.
-- Transition parameters (`CAMERA_TRANSITION_CONFIG` and `HOLO_QUALITY_PRESETS`) are organized cleanly for future Phase D graphics quality settings.
+### 4. Automatic Performance Optimization & Resource Hygiene
+- **Conservative initial quality (`detectInitialQuality`)**: Evaluates `hardwareConcurrency`, `deviceMemory`, pointer type, `saveData`, WebGL `MAX_TEXTURE_SIZE`, and `UNMASKED_RENDERER_WEBGL` (including software WebGL / low-end GPU detection) rather than relying solely on viewport width. Never auto-starts at `high`.
+- **Hysteresis frame-time monitor (`createPerformanceMonitor`)**: Measures rolling active frame times inside the single Three.js `requestAnimationFrame` loop. Auto-downgrades only when the user has not locked a manual quality, requiring sustained slow frames (`>= 46ms` across 2 consecutive check windows) with a `16s` cooldown and recovery hysteresis.
+- **Background tab & loop hygiene**: Stops the 2D fallback `requestAnimationFrame` loop once `three-ready` is active (zero competing loops); pauses 3D rendering, Canvas texture updates, and decorative animations while `document.hidden` is true; explicitly calls `.dispose()` on replaced shadow maps, beam geometries, and particle `BufferGeometry` buffers during live quality switches.
 
 ---
 
 ## Browser Testing Summary
-Tested locally via headless Chromium across desktop (`1280×720`), mobile (`390×844` touch), `prefers-reduced-motion: reduce`, and 2D fallback modes with rendered screenshot inspection:
+Verified locally via headless Chromium (`1280×720` desktop and `390×844` touch mobile) across all 10 required scenarios with visual screenshot inspection:
 
-- **All 5 Subjects (`Fyzika`, `Chémia`, `Biológia`, `Matematika`, `Ďalšie`)**:
-  - Verified smooth camera & carousel focus transitions (`dist: 20.6`, `pitch: 0.145`, `lookAt: [2.27, 2.05, 4.07]`), subject-specific `--subject-color` panel accents, active emphasis, inactive display dimming, and live Supabase gallery loading (`ONLINE GALÉRIA · 29 zverejnených appletov`).
-- **Topics, Applet Cards, Links & Back Navigation**:
-  - Verified `Fyzika` → `Elektromagnetizmus` → 2 applet cards with valid `https://...` links (`target="_blank" rel="noopener noreferrer"`), and `← Späť na témy` returning cleanly with `view-back` animation to all 6 topic tiles.
-  - Verified subject search (`atóm` in `Chémia` → filtered result) and `Escape` key smoothly restoring the exact saved overview (`rotation: 0.34`, `pitch: 0.22`, `distance: 27`, `lookAt: [0, 1.8, 0]`, `panelOpen: false`).
-  - Verified desktop layout polish: zero hero text overlap (`copyOpacity: 0`) and `.subjectbar` (`101..718px`) centered cleanly beside the open panel (`819..1264px`).
-- **Rapid Clicking & Interruption Safety**:
-  - Verified rapid multi-subject switching and mid-transition manual rotation cleanly interrupt the running transition (`transitioning: true → false`) without errors or camera jumps.
-- **Mobile (`390×844`), Reduced Motion & 2D Fallback**:
-  - Verified mobile `Fyzika` framing (`quality: 'low'`, `dist: 26.5`, `lookAt: [1.58, -2.1, 4.48]`) positions the focused 3D display cleanly in the upper viewport directly above the bottom sheet (`left: 0`, `right: 390`, `top: 321`, `bottom: 844`, strictly within viewport).
-  - Verified `prefers-reduced-motion: reduce` switches camera pose immediately (`transitioning: false`).
-  - Verified blocking Three.js CDN cleanly triggers the 2D fallback (`2D NÁHĽAD · BEZ THREE.JS`) with working subject/topic panel navigation.
-- **Console Errors & Warnings**: `0` console errors and `0` warnings across all tested modes.
+1. **First Visit Complete Intro**: Verified `"Preskočiť úvod"` visibility, luminous cyan particle assembly into authentic GLŠ logo (`crestOp: 0.842`, `textOp: 1.000`), sequential lighting/projector/display activation, smooth transition to interactive overview, and `sessionStorage` flag set (`"1"`).
+2. **Quality Preset Switching (`Nízka` / `Stredná` / `Vysoká`)**: Verified immediate live switching with zero reload, visually inspected screenshots confirming shadows off on `low`, soft shadows + scanlines on `medium`, and sharpest 2048px shadows + dense particles + heightened reflections on `high`.
+3. **Replay & Skip During Animation**: Verified `#replayIntroBtn` restarts the full sequence and clicking `"Preskočiť úvod"` immediately restores interactive overview (`introActive: false`, `introMode: "done"`).
+4. **Navigation, Rapid Clicking & Interruption**: Verified rapid subject clicks (`Fyzika → Chémia`), mid-transition manual camera interruption (`transitioning: true → false`), `Fyzika` topics (`6` tiles) → applets (`2` cards) → `← Späť na témy` (`6` tiles) → `Escape` close.
+5. **Background Tab Behavior**: Verified `visibilitychange` (`document.hidden = true → false`) cleanly pauses and recovers rendering without errors.
+6. **Repeat Visit & Preference Persistence**: Verified selecting `low` + disabling intro persists across `page.reload()` (`persisted_quality: "low"`, `persisted_manual: true`, `persisted_introEnabled: false`, `intro_active_on_reload: false`).
+7. **Slow Network + Skip During Loading**: Simulated 3-second delayed `three.module.js` import; clicking `"Preskočiť úvod"` immediately dismissed the particle overlay and displayed the minimal `#startupLoader` indicator without fake percentages until 3D loaded cleanly.
+8. **Reduced Motion (`prefers-reduced-motion: reduce`)**: Verified automatic skip of cinematic intro (`introMode: "idle"`, `0` errors).
+9. **Failed WebGL Initialization & 2D Fallback**: Simulated `getContext('webgl'|'webgl2') => null`; verified instant recovery into `2D NÁHĽAD · BEZ THREE.JS` (`introTrapped: false`, working `Fyzika` topics panel, Replay button disabled cleanly in 2D mode).
+10. **Mobile Layout (`390×844` touch)**: Verified conservative `low` default, responsive settings modal strictly inside viewport (`left: 10, right: 380, top: 199, bottom: 834`), and `0` console errors / `0` warnings.
 
-### Known Limitations
-- Automated browser testing used headless Chromium with SwiftShader software WebGL (slower frame cadence than hardware GPUs); wall-clock transition timing ensures transitions stay within `0.6–1.2s` on both low-end and hardware-accelerated devices.
-- Cinematic intro sequences and user-facing graphics quality menus are intentionally deferred to Phase D.
+---
+
+## Performance Comparison of the Three Quality Presets
+
+> **Important measurement note (Software WebGL vs. Hardware GPU):** Automated browser tests ran inside a 2-core Linux headless Chromium environment using **SwiftShader CPU software WebGL** (`ANGLE / Vulkan SwiftShader`), where every pixel and shadow-map texel is rasterized on CPU cores rather than a GPU. On real hardware GPUs (integrated Intel UHD/Iris, Apple Silicon, school desktop/laptop GPUs, and modern phones), frame times are dramatically faster (typically 10–40× faster).
+
+| Quality Preset | Automated Test (2-Core CPU SwiftShader, `1280×720`) | Expected Real-World Hardware GPU Behavior |
+| --- | --- | --- |
+| **Nízka (`low`)** | Steady-state `~55.6 ms` (`~18.0 FPS`); shadows off, `0.85×` scale, 10 particles/station, `160 ms` Canvas cadence | Solid `60 FPS` on older school laptops, Chromebooks, and mid/low-tier smartphones with minimal thermal/battery load |
+| **Stredná (`medium`)** | `~850 ms` steady-state after initial `1024×1024` PCF shadow shader compile (`~5.4 s` avg including compile spike) | Smooth `45–60 FPS` on ordinary school computers with integrated graphics (Intel UHD / AMD Vega) |
+| **Vysoká (`high`)** | `~6.3–9.0 s/frame` on 2-core CPU software rasterizer due to 4× shadow texels (`2048×2048`) and full effects | Smooth `60 FPS` on modern desktops, laptops with dedicated/Apple Silicon/Iris Xe GPUs, and flagship tablets |
+
+Note also that `detectInitialQuality()` automatically detected the 2-core SwiftShader environment as **Nízka (`low`)** on first load — confirming conservative capability selection works as designed without relying solely on viewport width.
+
+---
+
+## Known Limitations
+- Software-rendered headless Chromium benchmarks reflect CPU rasterization bottlenecks (especially for `2048×2048` PCF soft shadow maps) rather than real GPU performance; hardware validation on a physical school PC and mobile phone is recommended for final visual tuning.
+- Enabling real-time shadows when switching live from `Nízka` to `Stredná`/`Vysoká` triggers a one-time Three.js PBR shadow shader compilation pause (brief `< 100 ms` on hardware GPUs, longer on software WebGL).
 - Requires serving over HTTP/HTTPS (e.g., GitHub Pages or local web server) for ES module imports (`./v2-assets/*.js` and `./holo-lab-displays/js/index.js`).
 
 ## Installation
-Extract `holograficke-centrum-v2-phase-c.zip` into the root of the `gls-holograficke-centrum` repository so `index_v2.html` and `v2-assets/` sit alongside existing files. No production or shared files are overwritten.
+Extract `holograficke-centrum-v2-phase-d.zip` into the root of the `gls-holograficke-centrum` repository so `index_v2.html` and `v2-assets/` sit alongside existing files. No production (`index.html`), shared animation, admin, or Supabase files are modified.

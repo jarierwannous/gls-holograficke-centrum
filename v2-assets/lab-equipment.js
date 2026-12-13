@@ -1271,17 +1271,18 @@ export function buildFurnitureAndEquipment(THREE, scene, mats) {
 
   /**
    * Subtle, continuous environmental animation tick (called inside main render loop).
+   * envAnimMode: 'minimal' (Low) | 'balanced' (Medium) | 'full' (High).
    */
-  function updateEnvironment(now, dt, paused) {
-    if (paused) return;
+  function updateEnvironment(now, dt, paused, envAnimMode = 'full') {
+    if (paused || envAnimMode === 'minimal') return;
     const t = now * 0.001;
 
-    // Gentle axial rotation for DNA helix & molecular models
+    // Gentle axial rotation for DNA helix & molecular models (balanced + full)
     for (const r of anims.rotators) {
       r.obj.rotation.y += dt * r.speed;
     }
 
-    // Atomic orbital precession & electron motion
+    // Atomic orbital precession & electron motion (balanced + full)
     for (const a of anims.atoms) {
       a.atomRoot.rotation.y += dt * 0.22;
       for (const orb of a.orbitals) {
@@ -1290,7 +1291,7 @@ export function buildFurnitureAndEquipment(THREE, scene, mats) {
       }
     }
 
-    // Levitating geometric polyhedra (gentle bob + counter-rotation)
+    // Levitating geometric polyhedra (gentle bob + counter-rotation, balanced + full)
     for (const l of anims.levitators) {
       l.floatGroup.position.y = 0.62 + Math.sin(t * 1.15) * 0.045;
       l.innerPoly.rotation.y += dt * 0.36;
@@ -1299,7 +1300,9 @@ export function buildFurnitureAndEquipment(THREE, scene, mats) {
       l.outerWire.rotation.z += dt * 0.12;
     }
 
-    // Smooth harmonic Newton's Cradle outer-sphere swing
+    if (envAnimMode !== 'full') return;
+
+    // Smooth harmonic Newton's Cradle outer-sphere swing (full)
     for (const c of anims.cradles) {
       const s = Math.sin(t * 2.1);
       const maxAngle = 0.42;
@@ -1307,7 +1310,7 @@ export function buildFurnitureAndEquipment(THREE, scene, mats) {
       c.pivots[4].rotation.z = s > 0 ? s * maxAngle : 0;
     }
 
-    // Slowly rising translucent bubbles inside tall experiment columns
+    // Slowly rising translucent bubbles inside tall experiment columns (full)
     for (const col of anims.columns) {
       for (const b of col.bubbles) {
         b.y += dt * b.speed;
@@ -1317,7 +1320,7 @@ export function buildFurnitureAndEquipment(THREE, scene, mats) {
       }
     }
 
-    // Very subtle anatomical heart pulse (barely perceptible organic life)
+    // Very subtle anatomical heart pulse (full)
     for (const h of anims.hearts) {
       const pulse = 1 + Math.pow(Math.max(0, Math.sin(t * 2.4)), 6) * 0.045;
       h.scale.set(0.85 * pulse, 1.15 * pulse, 0.85 * pulse);
