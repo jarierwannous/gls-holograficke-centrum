@@ -333,6 +333,54 @@ for(let i=0;i<subjects.length;i++){
  const glow=new THREE.Mesh(new THREE.CircleGeometry(.72,36),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.12,toneMapped:false,side:THREE.DoubleSide}));glow.rotation.x=-Math.PI/2;glow.position.y=-1.7;g.add(glow);
  stations.push({s,group:g,screen:screenFront,screenBack,halo,glow,i})
 }
+// Optional animated screen textures. Static original screens remain the fallback.
+const displayKeys={fyzika:'physics',chemia:'chemistry',biologia:'biology',matematika:'mathematics'};
+const animatedStations=[];
+let animatedDisplaysRequested=false;
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+async function loadAnimatedDisplays(){
+ if(animatedDisplaysRequested)return; animatedDisplaysRequested=true;
+ try{
+  const mod=await import('./holo-lab-displays/js/index.js');
+  const factories={physics:mod.createPhysicsDisplay,chemistry:mod.createChemistryDisplay,biology:mod.createBiologyDisplay,mathematics:mod.createMathematicsDisplay};
+  for(const st of stations){
+   const factory=factories[displayKeys[st.s.id]]; if(!factory)continue;
+   try{
+    const display=factory({autoStart:false,quality:innerWidth<700?'low':'medium'});
+    const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=640;
+    const ctx=canvas.getContext('2d',{alpha:false});
+    const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
+    texture.generateMipmaps=false;texture.minFilter=THREE.LinearFilter;texture.magFilter=THREE.LinearFilter;
+    function draw(){
+     ctx.fillStyle='#081523';ctx.fillRect(0,0,1024,640);
+     ctx.drawImage(display.canvas,0,64,1024,512);
+     ctx.fillStyle=st.s.color;ctx.fillRect(20,14,5,36);
+     ctx.font='700 36px system-ui';ctx.textAlign='left';ctx.fillStyle='#eefbff';ctx.fillText(st.s.name,42,45);
+     ctx.font='600 17px system-ui';ctx.textAlign='right';ctx.fillStyle=st.s.color;ctx.fillText('GLŠ / VIRTUÁLNA VEDA',1000,40);
+     ctx.textAlign='left';ctx.font='600 22px system-ui';ctx.fillStyle=st.s.color;ctx.fillText('OTVORIŤ LABORATÓRIUM  ↗',26,616);
+     ctx.strokeStyle=st.s.color;ctx.lineWidth=2;ctx.strokeRect(2,2,1020,636);
+     texture.needsUpdate=true;
+    }
+    draw();const old=st.screen.material.map;
+    st.screen.material.map=texture;st.screenBack.material.map=texture;
+    st.screen.material.needsUpdate=true;st.screenBack.material.needsUpdate=true;
+    animatedStations.push({display,draw,st,old,texture,last:performance.now(),elapsed:display.time});
+   }catch(error){console.warn('Animovaný displej zostáva statický:',st.s.id,error);}
+  }
+ }catch(error){console.warn('Animácie sa nepodarilo načítať; pôvodné displeje zostávajú funkčné.',error);}
+}
+function updateAnimatedDisplays(now,dt){
+ if(document.hidden||pauseManual||reducedMotion.matches)return;
+ for(const a of animatedStations){
+  a.elapsed+=dt*a.display.speed;
+  const interval=innerWidth<700?100:67;
+  if(now-a.last<interval)continue;
+  a.last=now;
+  try{a.display.render(a.elapsed);a.draw();}
+  catch(error){a.st.screen.material.map=a.old;a.st.screenBack.material.map=a.old;a.texture.dispose();a.display.dispose();a.failed=true;console.warn('Obnovený statický displej:',error);}
+ }
+ for(let i=animatedStations.length-1;i>=0;i--)if(animatedStations[i].failed)animatedStations.splice(i,1);
+}
 // Star-like ambient dust, not orbiting planets.
 const pts=[];for(let i=0;i<260;i++){pts.push((Math.random()-.5)*45,Math.random()*15-2,(Math.random()-.5)*40)}const bgGeo=new THREE.BufferGeometry();bgGeo.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));scene.add(new THREE.Points(bgGeo,new THREE.PointsMaterial({color:0x8ad4e7,size:.038,transparent:true,opacity:.52,depthWrite:false})));
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));const norm=a=>Math.atan2(Math.sin(a),Math.cos(a));
@@ -349,16 +397,17 @@ function resize(){camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth<700
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-clock)/1000);clock=now;if(!pauseManual&&!selectedId){targetTurn+=dt*.035}turn+=norm(targetTurn-turn)*.085;yaw+=norm(tyaw-yaw)*.08;pitch+=(tpitch-pitch)*.12;dist+=(tdist-dist)*.12;setPose();
  if(!pauseManual){core.rotation.y+=dt*.11;core.rotation.x=Math.sin(now*.00029)*.045;core.position.y=2+Math.sin(now*.0006)*.09}
  const camdir=new THREE.Vector3().subVectors(camera.position,new THREE.Vector3(0,1.8,0));camdir.y=0;camdir.normalize();for(const st of stations){const {i,s,group,screen,screenBack,halo,glow}=st;const a=i*Math.PI*2/subjects.length+turn,x=Math.sin(a)*orbitRadius,z=Math.cos(a)*orbitRadius;group.position.set(x,2.9+Math.sin(now*.0008+i)*.12,z);group.lookAt(0,2.0,0);const dot=camdir.x*Math.sin(a)+camdir.z*Math.cos(a);group.visible=true;const base=(innerWidth<700?.78:1)*(selectedId===s.id?1.1:1);group.scale.setScalar(base);if(screen.material){const op=(selectedId===s.id)?.99:(dot<-.35?.6:.97);screen.material.opacity=op;screenBack.material.opacity=op*.9}halo.material.opacity=(selectedId===s.id)?.34:(dot<-.35?.16:.24);glow.material.opacity=(selectedId===s.id)?.2:(dot<-.35?.08:.12)}
+ updateAnimatedDisplays(now,dt);
  renderer.render(scene,camera);
  if(!firstFrameRendered){
    firstFrameRendered=true;
    document.body.classList.add('three-ready');
    $('status').textContent='SKUTOČNÁ 3D SCÉNA · THREE.JS';
    $('modeInfo').innerHTML='<strong>SKUTOČNÉ 3D</strong> · otáčaj karusel displejov';
-   requestAnimationFrame(()=>window.holoLoading?.finish('3d'));
+   requestAnimationFrame(()=>{window.holoLoading?.finish('3d');loadAnimatedDisplays();});
  }
 }let firstFrameRendered=false;
 requestAnimationFrame(loop);
-window.__holoDiagnostics=()=>({three:true,stations:stations.length,visible:stations.filter(s=>s.group.visible).length,rotation:yaw,distance:dist});
+window.__holoDiagnostics=()=>({three:true,animated: animatedStations.length,stations:stations.length,visible:stations.filter(s=>s.group.visible).length,rotation:yaw,distance:dist});
 }catch(e){console.warn('Three.js sa nepodarilo načítať; záložný režim zostáva funkčný.',e);window.holoLoading?.finish('fallback')}
 </script></body></html>
