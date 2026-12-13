@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3f7fb">
+  <title>Optické laboratórium oka</title>
+  <style>
+    :root{color-scheme:light;--navy:#132d47;--ink:#1d354d;--muted:#647b90;--line:#dbe5ee;--cyan:#087ea2;--cyanlight:#e9f8fc;--orange:#d87922;--orangelight:#fff2e3;--green:#16836e;--greenlight:#e6f7f0;--red:#bd5153;--redlight:#fff0f0;--paper:#fff;--bg:#f3f7fb;--shadow:0 12px 35px #173b6510}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1b91ca;outline-offset:3px}
+    header{background:linear-gradient(115deg,#102b46,#143f5b 75%,#185b72);color:white;padding:23px 24px 27px;position:relative;overflow:hidden}
+    header:after{content:"";position:absolute;right:-95px;top:-140px;border-radius:50%;width:420px;height:420px;border:1px solid #ffffff29;box-shadow:0 0 0 36px #ffffff0b,0 0 0 72px #ffffff09;pointer-events:none}
+    .header-inner{max-width:1500px;margin:auto;display:flex;align-items:center;gap:18px;position:relative;z-index:1}.logo{width:58px;height:58px;flex:none;display:grid;place-items:center;border-radius:18px;background:#ffffff1d;border:1px solid #ffffff4a}.logo svg{width:38px;height:38px}
+    .eyebrow{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#8de0ec}.header-inner h1{font-size:clamp(1.55rem,3vw,2.4rem);line-height:1.15;letter-spacing:-.04em;margin:4px 0 5px}.header-inner p{margin:0;color:#d7e9f3;font-size:.94rem}.header-tag{margin-left:auto;align-self:center;white-space:nowrap;border:1px solid #ffffff60;background:#ffffff15;border-radius:999px;padding:9px 15px;font-size:.82rem;font-weight:700}
+    main{max-width:1500px;margin:22px auto 60px;padding:0 22px}.columns{display:grid;grid-template-columns:325px minmax(0,1fr);gap:18px;align-items:start}
+    .panel{background:var(--paper);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}.controls{padding:20px;display:grid;gap:20px}.control-block{border-bottom:1px solid var(--line);padding-bottom:19px}.control-block:last-child{border-bottom:0;padding:0}.section-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:11px}
+    .section-title{font-weight:800;font-size:.94rem;color:var(--navy);letter-spacing:-.01em}.section-num{font-weight:800;font-size:.74rem;color:var(--cyan);background:var(--cyanlight);padding:3px 8px;border-radius:7px}.hint{color:var(--muted);font-size:.82rem;line-height:1.45;margin:6px 0 11px}.readout-large{font-size:1.5rem;line-height:1.1;color:var(--navy);letter-spacing:-.03em;font-weight:850;white-space:nowrap}.tiny-label{font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
+    input[type=range]{width:100%;height:32px;accent-color:var(--cyan);touch-action:pan-y;cursor:pointer}.slider-ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.73rem;margin-top:-3px}.presets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:12px}
+    .chip{min-height:39px;border-radius:9px;border:1px solid var(--line);background:#f8fbfe;color:var(--ink);font-size:.77rem;padding:7px 3px;font-weight:700}.chip:hover,.eye-choice:hover,.seg:hover{border-color:#8cbcd0;background:#f0faff}.chip.active,.seg.active{border-color:var(--cyan);background:var(--cyanlight);color:#006688}
+    .eye-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.eye-choice{text-align:left;min-height:51px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:.85rem;font-weight:750;color:var(--navy)}.eye-choice.active{background:var(--cyanlight);color:#066984;border-color:#56aec7;box-shadow:inset 3px 0 #138aae}.eye-choice:last-child{grid-column:1/-1}
+    .switchline{display:flex;align-items:center;justify-content:space-between;gap:8px}.switchline>span{font-size:.91rem;font-weight:750}.toggle{appearance:none;position:relative;width:49px;height:27px;flex:none;border-radius:20px;background:#bccbd7;cursor:pointer;transition:background .2s}.toggle:checked{background:var(--cyan)}.toggle:after{content:"";position:absolute;width:19px;height:19px;top:4px;left:4px;background:#fff;border-radius:50%;box-shadow:0 2px 5px #0019;transition:transform .2s}.toggle:checked:after{transform:translateX(22px)}
+    .segmented{display:grid;grid-template-columns:1fr 1fr;gap:6px}.seg{min-height:40px;border:1px solid var(--line);background:#fff;border-radius:9px;font-weight:700;color:#456079;font-size:.83rem}.slider-line{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}.slider-line strong{color:#087ea2}.slider-line small{color:var(--muted)}input:disabled{opacity:.45;cursor:not-allowed}
+    .correction-box{background:#f5f9fd;padding:12px 13px;border-radius:12px;border:1px solid #e0eaf3}.lens-label{font-size:.83rem;margin:8px 0 0;color:var(--muted);min-height:38px}.reset{width:100%;min-height:44px;border:1px solid var(--line);background:white;color:#4a6178;border-radius:11px;font-size:.87rem;font-weight:800}.reset:hover{background:#eff6fa}
+    .main-content{min-width:0;display:grid;gap:17px}.visual-panel{overflow:hidden}.visual-head{padding:18px 22px 10px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.visual-head h2,.below-title{margin:0;font-size:1.11rem;color:var(--navy);letter-spacing:-.02em}.visual-head p{margin:3px 0 0;color:var(--muted);font-size:.84rem}.badge{background:#eaf8f3;color:#167f69;border-radius:999px;font-size:.74rem;font-weight:800;padding:6px 10px;white-space:nowrap}.diagram-area{padding:0 12px 3px}.diagram-area svg{width:100%;height:auto;display:block;max-height:550px}
+    .visual-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:13px 18px 17px;border-top:1px solid var(--line)}.legend{display:flex;flex-wrap:wrap;gap:15px;font-size:.79rem;color:#52697e}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{display:inline-block;width:17px;height:4px;border-radius:4px}.footnote{font-size:.75rem;color:var(--muted)}
+    .summary-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px}.data-tile{background:#fff;border:1px solid var(--line);padding:17px 18px;border-radius:15px;min-width:0}.data-tile .small{font-size:.77rem;font-weight:750;text-transform:uppercase;letter-spacing:.055em;color:var(--muted)}.data-tile .number{font-size:clamp(1.16rem,2.2vw,1.63rem);line-height:1.3;font-weight:850;color:var(--navy);margin:3px 0 5px;letter-spacing:-.025em;overflow-wrap:anywhere}.data-tile .sub{color:var(--muted);font-size:.8rem}.data-tile .number.good{color:var(--green)}.data-tile .number.bad{color:var(--red)}.data-tile .number.neutral{color:var(--cyan)}
+    .two-cards{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}.explain,.experience,.quiz{padding:20px}.explain p{margin:8px 0;color:#41586d;font-size:.9rem;line-height:1.64}.formula{background:#f2f7fc;border:1px solid #dcebf5;border-radius:11px;padding:12px 14px;color:#224765;font-family:ui-serif,Georgia,serif;font-size:1.13rem;text-align:center;letter-spacing:.01em}.formula small{display:block;color:#597289;font-family:system-ui,sans-serif;font-size:.76rem;margin-top:5px}
+    .experience-display{min-height:127px;display:flex;align-items:center;justify-content:center;border:1px solid #dce8f1;border-radius:14px;background:radial-gradient(circle,#f7fcff 0%,#eaf3f8 100%);margin-top:12px;overflow:hidden;position:relative}.experience-display canvas{width:165px;height:117px;display:block}.experience-display:after{content:"ILUSTRÁCIA";position:absolute;bottom:7px;right:10px;color:#8299aa;font-size:.62rem;letter-spacing:.09em;font-weight:800}.explain-note{font-size:.76rem;color:#718799;margin-top:8px;line-height:1.5}
+    .quiz{display:grid;gap:13px}.quiz-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.quiz-head p{font-size:.84rem;margin:4px 0 0;color:var(--muted)}.btn-primary{border:0;background:#146b86;color:white;min-height:43px;border-radius:10px;padding:9px 15px;font-weight:800;white-space:nowrap}.btn-primary:hover{background:#0c5b72}.btn-primary.alt{background:#edf5f9;color:#145773}.quiz-area{display:none;border-top:1px solid var(--line);padding-top:13px}.quiz-area.open{display:block}.answers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:10px 0}.answer{min-height:44px;border:1px solid var(--line);border-radius:9px;background:#fff;color:#375169;font-weight:740;font-size:.81rem;padding:8px}.answer.selected{background:var(--cyanlight);border-color:var(--cyan);color:#006684}.answer:disabled{opacity:.65}.quiz-result{min-height:36px;border-radius:10px;padding:9px 11px;font-size:.85rem;display:none}.quiz-result.visible{display:block}.quiz-result.success{background:var(--greenlight);color:#126b56}.quiz-result.failure{background:var(--orangelight);color:#86501d}
+    .note-strip{font-size:.82rem;color:#5e7388;padding:0 4px}.note-strip strong{color:#314d66}footer{text-align:center;padding-top:20px;color:#8292a2;font-size:.76rem}
+    .svg-typ{font:700 14px system-ui,sans-serif;fill:#435d72}.svg-small{font:600 12px system-ui,sans-serif;fill:#637b8e}.svg-tiny{font:600 11px system-ui,sans-serif;fill:#718697}.svg-focus{font:800 13px system-ui,sans-serif}.svg-lane{font:700 11.5px system-ui,sans-serif;fill:#506c80}
+    @media(max-width:1170px){.columns{grid-template-columns:290px minmax(0,1fr)}.controls{padding:16px}.summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.two-cards{grid-template-columns:1fr 1fr}.answer{font-size:.75rem}}
+    @media(max-width:920px){main{margin-top:15px;padding:0 13px}.columns{grid-template-columns:1fr}.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.control-block{border-bottom:0;padding:0}.control-block:not(:nth-last-child(-n+2)){border-bottom:1px solid var(--line);padding-bottom:16px}.controls .reset{grid-column:1/-1}.header-tag{display:none}.header-inner{gap:13px}.diagram-area{padding:0 5px}}
+    @media(max-width:620px){header{padding:17px 15px 20px}.header-inner h1{font-size:1.53rem}.header-inner p{font-size:.8rem}.logo{height:49px;width:49px;border-radius:13px}.logo svg{width:33px;height:33px}.eyebrow{font-size:.64rem}.controls{grid-template-columns:1fr;padding:16px}.control-block{border-bottom:1px solid var(--line)!important;padding-bottom:16px!important}.control-block:last-of-type{border:0!important;padding-bottom:0!important}.visual-head{padding:15px 15px 0}.visual-head h2{font-size:1rem}.badge{font-size:.68rem;padding:5px 8px}.diagram-area{margin:4px -1px}.diagram-area svg{min-height:270px}.visual-foot{padding:12px 15px}.summary-grid{grid-template-columns:1fr 1fr;gap:8px}.data-tile{padding:12px}.data-tile:first-child{grid-column:1/-1}.data-tile .number{font-size:1.35rem}.two-cards{grid-template-columns:1fr}.explain,.experience,.quiz{padding:16px}.answers{grid-template-columns:1fr 1fr}.note-strip{line-height:1.6}.quiz-head{align-items:flex-start;flex-wrap:wrap}}
+    .zoom-btn{display:none;background:#f0f8fc;border:1px solid #b8d6e6;color:#125b78;font-weight:800;padding:8px 11px;border-radius:9px;min-height:39px;font-size:.82rem}.zoom-help{display:none;color:#607f94;font-size:.76rem;text-align:center;margin:0 0 9px}
+    @media(max-width:620px){.visual-head{flex-wrap:wrap}.diagram-area{overflow-x:auto;overscroll-behavior-x:contain}.diagram-area.zoomed svg{width:790px;max-height:none;min-height:0}.zoom-btn,.zoom-help{display:block}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M3 24S11 10 24 10s21 14 21 14-8 14-21 14S3 24 3 24Z" stroke="#e5faff" stroke-width="2.8"/><circle cx="24" cy="24" r="10" stroke="#7cdeeb" stroke-width="2.4"/><circle cx="24" cy="24" r="5" fill="#7cdeeb"/><path d="M6 8l5 7M41 8l-5 7" stroke="#7cdeeb" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div><div class="eyebrow">Interaktívna fyzika / Optika</div><h1>Optické laboratórium oka</h1><p>Ako vzniká obraz, prečo zaostrujeme a ako fungujú okuliare?</p></div>
+    <div class="header-tag">Rohovka • očná šošovka • okuliare</div>
+  </div>
+</header>
+<main>
+  <div class="columns">
+    <aside class="panel controls" aria-label="Ovládanie modelu oka">
+      <section class="control-block">
+        <div class="section-top"><span class="section-title">Vzdialenosť predmetu</span><span class="section-num">01</span></div>
+        <div class="readout-large" id="distanceValue">1,00 m</div>
+        <label class="hint" for="distanceRange">Posuň predmet bližšie alebo ďalej od oka.</label>
+        <input type="range" id="distanceRange" min="0" max="100" step="1" value="38" aria-label="Vzdialenosť predmetu">
+        <div class="slider-ends"><span>25 cm</span><span>10 m</span></div>
+        <div class="presets" role="group" aria-label="Rýchla voľba vzdialenosti">
+          <button class="chip" data-dist="0.25">25 cm</button><button class="chip" data-dist="0.5">50 cm</button><button class="chip" data-dist="1">1 m</button><button class="chip" data-dist="5">5 m</button><button class="chip" data-dist="inf">∞</button>
+        </div>
+      </section>
+      <section class="control-block">
+        <div class="section-top"><span class="section-title">Oko a zraková chyba</span><span class="section-num">02</span></div>
+        <div class="eye-buttons" role="group" aria-label="Typ oka">
+          <button class="eye-choice active" data-eye="normal" aria-pressed="true">Normálne oko</button>
+          <button class="eye-choice" data-eye="myopia" aria-pressed="false">Krátkozrakosť</button>
+          <button class="eye-choice" data-eye="hyperopia" aria-pressed="false">Ďalekozrakosť</button>
+          <button class="eye-choice" data-eye="presbyopia" aria-pressed="false">Presbyopia (vek)</button>
+          <button class="eye-choice" data-eye="astigmatism" aria-pressed="false">Astigmatizmus</button>
+        </div>
+        <p class="hint" id="eyeHint">Pri zdravom oku sa obraz pri správnej akomodácii premietne na sietnicu.</p>
+        <div id="diagnosisBlock" style="display:none;margin-top:14px">
+          <div class="slider-line"><span class="tiny-label">Diagnóza</span><strong id="diagnosisValue">−2,00 D</strong></div>
+          <input id="diagnosisRange" type="range" min="0.5" max="8" step="0.25" value="2" aria-label="Veľkosť zrakovej chyby v dioptriách">
+          <div class="slider-ends"><span id="diagnosisTypeLabel">Mierna chyba</span><span id="diagnosisRangeLabel">0,5 až 8,0 D</span></div>
+          <p class="hint" id="diagnosisHint" style="margin-bottom:0">Nastav silu krátkozrakosti alebo ďalekozrakosti. Okuliare sa potom dopočítajú ako vhodná korekcia pred okom.</p>
+        </div>
+      </section>
+      <section class="control-block">
+        <div class="section-top"><span class="section-title">Akomodácia</span><span class="section-num">03</span></div>
+        <div class="segmented" role="group" aria-label="Režim akomodácie">
+          <button class="seg active" data-mode="auto" aria-pressed="true">Automatická</button><button class="seg" data-mode="manual" aria-pressed="false">Ručná</button>
+        </div>
+        <div class="slider-line"><span class="tiny-label">Zmena mohutnosti</span><strong id="accomValue">+1,00 D</strong></div>
+        <input id="accomRange" type="range" min="0" max="6" step="0.05" value="1" disabled aria-label="Akomodácia v dioptriách">
+        <div class="slider-ends"><span>Uvoľnená šošovka</span><span id="accomLimit">Maximum +6,0 D</span></div>
+        <p class="hint" style="margin-bottom:0">Pri automatickej voľbe oko zaostruje podľa potreby. V ručnom režime môžeš sledovať, čo sa stane bez doostrenia.</p>
+      </section>
+      <section class="control-block">
+        <div class="section-top"><span class="section-title">Oprava zrakovej chyby</span><span class="section-num">04</span></div>
+        <div class="correction-box">
+          <label class="switchline" for="correctToggle"><span>Nasadiť okuliare pred oko</span><input class="toggle" id="correctToggle" type="checkbox"></label>
+          <p id="lensLabel" class="lens-label">Pre normálne oko nie je korekcia potrebná.</p>
+        </div>
+        <div id="meridianBlock" style="display:none;margin-top:13px"><div class="tiny-label" style="margin-bottom:7px">Pozorovaný meridián lúčov</div><div class="segmented" role="group" aria-label="Meridián astigmatizmu"><button class="seg active" data-meridian="h" aria-pressed="true">Vodorovný</button><button class="seg" data-meridian="v" aria-pressed="false">Zvislý</button></div></div>
+      </section>
+      <button class="reset" id="resetBtn">↺ Obnoviť predvolené nastavenia</button>
+    </aside>
+
+    <div class="main-content">
+      <section class="panel visual-panel" aria-labelledby="diagram-title">
+        <div class="visual-head"><div><h2 id="diagram-title">Chod svetelných lúčov cez oko</h2><p>Lúče sa lámu v zjednodušenej optickej sústave oka.</p></div><div class="badge" id="diagramBadge">ZAOSTRENÉ</div><button class="zoom-btn" id="zoomBtn" aria-pressed="false">Zväčšiť schému</button></div>
+        <div class="diagram-area">
+          <svg id="eyeDiagram" viewBox="0 0 980 500" role="img" aria-label="Schéma oka s predmetom, lúčmi, ohniskom a sietnicou">
+            <defs>
+              <linearGradient id="eyeFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0faff"/><stop offset="1" stop-color="#dcecf6"/></linearGradient>
+              <linearGradient id="lensFill" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8addf0" stop-opacity=".35"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".93"/><stop offset="1" stop-color="#72c6e1" stop-opacity=".43"/></linearGradient>
+              <marker id="arrowOrange" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#df8637" stroke-width="1.6"/></marker>
+              <marker id="arrowBlue" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#2c82b1" stroke-width="1.6"/></marker>
+              <clipPath id="eyeClip"><ellipse cx="565" cy="220" rx="182" ry="162"/></clipPath>
+            </defs>
+            <rect x="6" y="7" width="968" height="483" rx="16" fill="#fbfdff"/>
+            <path d="M60 220H932" stroke="#aac0d0" stroke-dasharray="7 7" stroke-width="1.3"/><text x="63" y="237" class="svg-small">Optická os</text>
+            <g aria-hidden="true"><ellipse cx="565" cy="220" rx="182" ry="162" fill="url(#eyeFill)" stroke="#80a9bf" stroke-width="4"/><ellipse cx="565" cy="220" rx="170" ry="150" fill="#f8fcff" opacity=".78"/><path d="M402 170Q368 220 402 270" fill="none" stroke="#7bb5c8" stroke-width="9" stroke-linecap="round"/><path d="M405 175Q378 220 405 265" fill="none" stroke="#d7f2f8" stroke-width="6"/><path d="M397 140Q414 173 415 186M397 300Q414 267 415 254" fill="none" stroke="#c7a1b7" stroke-width="10" stroke-linecap="round"/><path d="M402 173L402 196M402 244L402 267" stroke="#426d83" stroke-width="13" stroke-linecap="round"/><path d="M413 176Q428 169 440 181M413 264Q428 271 440 259" stroke="#d3b2be" stroke-width="7" stroke-linecap="round"/>
+              <g id="eyeLensShape"></g>
+              <g id="retinaShape"><path d="M690 103Q770 220 690 337" fill="none" stroke="#e3a37b" stroke-width="9"/><path d="M691 105Q764 220 691 335" fill="none" stroke="#edc6a7" stroke-width="3"/></g></g>
+            <g id="lensOverlay" aria-hidden="true"></g>
+            <g id="raysIn" aria-hidden="true"></g><g id="raysOut" aria-hidden="true"></g><g id="retinaImage" aria-hidden="true"></g><g id="focusMarks" aria-hidden="true"></g>
+            <g id="objectGroup" aria-hidden="true"></g><g id="infinityGroup" style="display:none" aria-hidden="true"><text id="sourceLabel" x="65" y="117" class="svg-typ">Predmet mimo záberu</text><text id="sourceSubLabel" x="65" y="135" class="svg-small">prichádzajúce lúče</text></g>
+            <g aria-hidden="true"><text x="411" y="115" class="svg-typ">Očná šošovka</text><path d="M429 122V154" stroke="#7792a4" stroke-width="1.5"/><text x="685" y="68" class="svg-typ">Sietnica</text><path d="M711 75L704 113" stroke="#b98d73" stroke-width="1.5"/><text x="324" y="316" class="svg-small">Rohovka</text><path d="M389 265L386 286L364 300" fill="none" stroke="#90aebe" stroke-width="1.5"/><text x="380" y="330" class="svg-small">Zrenica</text><path d="M403 241L404 309" stroke="#90aebe" stroke-width="1.5"/></g>
+            <g aria-hidden="true"><rect x="54" y="390" width="874" height="88" rx="13" fill="#eef6fb" stroke="#d4e6f0"/><text x="71" y="410" style="font:800 12px system-ui;fill:#385b76;letter-spacing:.06em">DETAIL POLOHY OBRAZU — ZVÄČŠENÁ OSOVÁ MIERKA</text><text x="72" y="440" class="svg-lane">Ohnisko F′</text><text x="72" y="465" class="svg-lane">Obraz B</text><path d="M215 435H896M215 459H896" stroke="#bcd0de" stroke-width="1.5"/><path d="M625 421V469" stroke="#c88f79" stroke-width="2.5"/><text x="625" y="418" text-anchor="middle" style="font:750 11px system-ui;fill:#b57759">sietnica</text></g>
+            <g id="detailMarks" aria-hidden="true"></g><g id="hiddenOverlay" aria-hidden="true"></g>
+          </svg>
+        </div>
+        <p class="zoom-help">Po zväčšení môžeš schému posúvať vodorovne prstom.</p><div class="visual-foot"><div class="legend"><span><i style="background:#ec9a42"></i>Prichádzajúce lúče</span><span><i style="background:#087ea2"></i>Ohnisko F′</span><span><i style="background:#b45d26"></i>Obraz B</span><span><i style="background:#e0a784"></i>Sietnica</span></div><div class="footnote">Rovnaká geometrická mierka na celej optickej dráhe. Predmet je mimo záberu, lúče sa lámu iba na skutočne zakreslených optických plochách. Zjednodušený paraxiálny model.</div></div>
+      </section>
+
+      <section class="summary-grid" aria-label="Výsledky optického modelu">
+        <div class="data-tile"><div class="small">Zaostrenie na sietnici</div><div class="number good" id="focusStatus">Ostrý obraz</div><div class="sub" id="focusSub">Rovina obrazu sa zhoduje so sietnicou.</div></div>
+        <div class="data-tile"><div class="small">Rovina ohniska F′</div><div class="number neutral" id="focalValue">20,0 mm</div><div class="sub">Za očnou šošovkou; pri lúčoch z ∞.</div></div>
+        <div class="data-tile"><div class="small">Rovina obrazu B</div><div class="number" id="imageValue">20,0 mm</div><div class="sub" id="imageSub">Vzdialenosť od očnej šošovky.</div></div>
+      </section>
+
+      <div class="two-cards">
+        <section class="panel explain" aria-labelledby="what-title"><h2 class="below-title" id="what-title">Čo sa práve deje?</h2><p id="explanation">Rohovka láme lúče, očná šošovka pri akomodácii mení ich smer a okuliare podľa potreby pridávajú ďalší lom ešte pred okom.</p><div class="formula">u<sub>po</sub> = u<sub>pred</sub> − Φ · y <small>Paraxiálny lom na optickej ploche: u = nθ, Φ – mohutnosť, y – výška lúča</small></div><div class="explain-note" id="powerInfo">Rohovka: +43 D · Očná šošovka: +19,2 D.</div></section>
+        <section class="panel experience" aria-labelledby="see-title"><h2 class="below-title" id="see-title">Ako by vyzeralo písmeno?</h2><div class="experience-display"><canvas id="visionCanvas" width="330" height="234" aria-label="Ilustračné rozostrenie písmena E"></canvas></div><div class="explain-note" id="visionLabel">Ilustračný pohľad oka pri zvolenom nastavení.</div><div class="explain-note">Ilustračné rozmazanie podľa odchýlky zaostrenia. Nejde o medicínsku simuláciu videnia ani o meranie ostrosti zraku.</div></section>
+      </div>
+
+      <section class="panel quiz" aria-label="Aktivita Predpovedz a over">
+        <div class="quiz-head"><div><h2 class="below-title">Predpovedz → over</h2><p>Skry výsledok a skús odhadnúť, kde vznikne ostrý obraz.</p></div><button class="btn-primary alt" id="quizBtn">Spustiť úlohu</button></div>
+        <div class="quiz-area" id="quizArea"><div class="tiny-label">Kde sa lúče pretínajú?</div><div class="answers" role="group" aria-label="Tvoja predpoveď"><button class="answer" data-answer="before">Pred sietnicou</button><button class="answer" data-answer="on">Na sietnici</button><button class="answer" data-answer="after">Za sietnicou</button><button class="answer" data-answer="two">V dvoch rovinách</button></div><button class="btn-primary" id="revealBtn" disabled>Overiť predpoveď</button><div id="quizResult" class="quiz-result" role="status" aria-live="polite"></div></div>
+      </section>
+      <div class="note-strip"><strong>Na čo nezabudnúť:</strong> Rohovka a očná šošovka sú dva rozdielne optické prvky. Okuliarová šošovka je pred rohovkou. <em>F′</em> je poloha ostrého zobrazenia rovnobežných lúčov, <em>B</em> je obraz práve pozorovaného predmetu. Hodnoty v mm vyjadrujú polohu za očnou šošovkou, nie ohniskovú vzdialenosť meranú od hlavnej roviny celej sústavy.</div>
+    </div>
+  </div>
+  <footer>Optické laboratórium oka · Výučbový fyzikálny model · Funguje aj bez internetu</footer>
+</main>
+<script>
+(() => {
+  'use strict';
+  // Paraxiálny model troch oddelených optických plôch.
+  // Redukovaný uhol u = n*theta; lom na šošovke: u_po = u_pred - Phi*y.
+  const N_EYE=1.336, P_CORNEA=43;
+  const GLASSES_CORNEA_M=0.012, CORNEA_LENS_M=0.003, NORMAL_RETINA_M=0.020;
+  const X_GLASSES=205, X_CORNEA=385, X_LENS=430;
+  const MM_TO_PX=(730-X_LENS)/(1000*NORMAL_RETINA_M);
+  const OBJ_HEIGHT_MM=20, INCOMING_PX_PER_M=MM_TO_PX*1000;
+  const mmToPx=MM_TO_PX;
+  const P_LENS_RELAXED=N_EYE/NORMAL_RETINA_M-P_CORNEA/(1-CORNEA_LENS_M*P_CORNEA/N_EYE);
+
+  function traceRay(a,glassPower,eyePower,yGlassesM,objectHeightM=0,retinaM=NORMAL_RETINA_M){
+    let y=yGlassesM;
+    const uInitial=Number.isFinite(a)?(y-objectHeightM)/(a-GLASSES_CORNEA_M):0;
+    let u=uInitial-glassPower*y;
+    const spectacle={y:yGlassesM,uIn:uInitial,uOut:u};
+    y+=GLASSES_CORNEA_M*u;
+    const cornea={y,uIn:u,uOut:u-P_CORNEA*y};
+    u=cornea.uOut;
+    y+=CORNEA_LENS_M/N_EYE*u;
+    const lens={y,uIn:u,uOut:u-eyePower*y};
+    u=lens.uOut;
+    const retina={y:y+retinaM/N_EYE*u};
+    return {spectacle,cornea,lens,retina};
+  }
+  function imageDistanceMM(a,glassPower,eyePower){
+    const low=traceRay(a,glassPower,eyePower,-.002);
+    const high=traceRay(a,glassPower,eyePower,.002);
+    return -1000*N_EYE*(high.lens.y-low.lens.y)/(high.lens.uOut-low.lens.uOut);
+  }
+  function retinalSpread(a,glassPower,eyePower,retinaM){
+    return traceRay(a,glassPower,eyePower,.002,0,retinaM).retina.y-
+      traceRay(a,glassPower,eyePower,-.002,0,retinaM).retina.y;
+  }
+  function requiredAccom(a,glassPower,retinaM){
+    const err0=retinalSpread(a,glassPower,P_LENS_RELAXED,retinaM);
+    const err1=retinalSpread(a,glassPower,P_LENS_RELAXED+1,retinaM);
+    return -(err0/(err1-err0));
+  }
+  const ASTIG_GLASSES=(()=>{
+    const e0=retinalSpread(Infinity,0,P_LENS_RELAXED+1.5,NORMAL_RETINA_M);
+    const e1=retinalSpread(Infinity,1,P_LENS_RELAXED+1.5,NORMAL_RETINA_M);
+    return -e0/(e1-e0);
+  })();
+  const EYE_TEMPLATES={
+    normal:{label:'Normálne oko',retinaMM:20,maxAccom:6,offsetV:0,correction:0,hint:'Pri zdravom oku sa obraz pri správnej akomodácii premietne na sietnicu.',lens:'Nie je potrebná. Zdravé oko zaostruje akomodáciou.'},
+    presbyopia:{label:'Presbyopia',retinaMM:20,maxAccom:1,offsetV:0,correction:3.5,hint:'S vekom je očná šošovka menej pružná. Na diaľku môže byť obraz ostrý, no pri čítaní akomodácia nestačí.',lens:'Čítacie okuliare: spojka +3,5 D pred rohovkou. Na diaľku môžu spôsobovať rozmazanie.'},
+    astigmatism:{label:'Astigmatizmus',retinaMM:20,maxAccom:6,offsetV:1.5,correction:ASTIG_GLASSES,hint:'V dvoch kolmých meridiánoch má očná šošovka rozdielnu mohutnosť. Preto vznikajú dve obrazové roviny.',lens:'Cylindrická okuliarová korekcia '+ASTIG_GLASSES.toFixed(2).replace('.',',')+' D v zvislom meridiáne pred rohovkou.'}
+  };
+  const defaultState = () => ({distance:1,infinity:false,eye:'normal',auto:true,manualAccom:0,correction:false,meridian:'h',myopiaDiag:2,hyperopiaDiag:2,quiz:false,revealed:false,selectedAnswer:null});
+  const signedDiagnosis = s => s.eye==='myopia' ? -Math.abs(s.myopiaDiag) : s.eye==='hyperopia' ? Math.abs(s.hyperopiaDiag) : 0;
+  function buildEye(s){
+    if(s.eye==='myopia'){
+      const diag=Math.abs(s.myopiaDiag||2);
+      return {
+        label:'Krátkozrakosť',
+        retinaMM:imageDistanceMM(Infinity,-diag,P_LENS_RELAXED),
+        maxAccom:6,offsetV:0,correction:-diag,diagnosis:-diag,
+        hint:'Nastav silu krátkozrakosti v dioptriách. Bez korekcie sa vzdialené predmety zobrazujú pred sietnicou.',
+        lens:'Okuliarová rozptylka '+('−'+fmt(diag,2))+' D pred rohovkou. Rozbieha lúče ešte pred vstupom do oka.'
+      };
+    }
+    if(s.eye==='hyperopia'){
+      const diag=Math.abs(s.hyperopiaDiag||2);
+      return {
+        label:'Ďalekozrakosť',
+        retinaMM:imageDistanceMM(Infinity,diag,P_LENS_RELAXED),
+        maxAccom:6,offsetV:0,correction:diag,diagnosis:diag,
+        hint:'Nastav silu ďalekozrakosti v dioptriách. Mladé oko vie časť chyby vyrovnať akomodáciou, ale pri väčšej chybe pomôže spojka.',
+        lens:'Okuliarová spojka +'+fmt(diag,2)+' D pred rohovkou. Zbieha lúče ešte pred vstupom do oka.'
+      };
+    }
+    return {...EYE_TEMPLATES[s.eye], diagnosis:0};
+  }
+  let state = defaultState();
+  const el=id=>document.getElementById(id);
+  const txt=(id,v)=>{el(id).textContent=v;};
+  const fmt=(v,d=2)=>Number(v).toLocaleString('sk-SK',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const distText=d=>!Number.isFinite(d)?'∞ (nekonečno)':d<1?`${Math.round(d*100)} cm`:`${fmt(d,2)} m`;
+  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const sliderToDistance=t=>0.25*Math.pow(40,t/100);
+  const distanceToSlider=d=>100*Math.log(d/0.25)/Math.log(40);
+  function compute(s) {
+    const eye=buildEye(s),a=s.infinity?Infinity:s.distance;
+    const vergence=Number.isFinite(a)?1/a:0;
+    const correctedPower=s.correction ? eye.correction : 0;
+    const glassH=s.eye==='astigmatism'?0:correctedPower;
+    const glassV=correctedPower;
+    const base=P_LENS_RELAXED;
+    // Akomoduje kryštalická šošovka (nie rohovka ani okuliare).
+    const need=requiredAccom(a,glassH,eye.retinaMM/1000);
+    const accom=s.auto?clamp(need,0,eye.maxAccom):clamp(s.manualAccom,0,eye.maxAccom);
+    const totalH=base+accom;
+    const totalV=base+accom+eye.offsetV;
+    const bH=imageDistanceMM(a,glassH,totalH), bV=imageDistanceMM(a,glassV,totalV);
+    const fH=imageDistanceMM(Infinity,glassH,totalH), fV=imageDistanceMM(Infinity,glassV,totalV);
+    const errH=bH-eye.retinaMM,errV=bV-eye.retinaMM;
+    const astigmatic=Math.abs(bH-bV)>0.085;
+    const sharp=Math.abs(errH)<0.085 && Math.abs(errV)<0.085;
+    const selected=s.meridian==='v'&&s.eye==='astigmatism'?'v':'h';
+    const power=selected==='v'?totalV:totalH;
+    const b=selected==='v'?bV:bH;
+    const f=selected==='v'?fV:fH;
+    let classification='on';
+    if(astigmatic) classification='two';
+    else if((errH+errV)/2 < -0.085) classification='before';
+    else if((errH+errV)/2 > 0.085) classification='after';
+    return {eye,a,vergence,base,accom,correctedPower,glassH,glassV,totalH,totalV,bH,bV,fH,fV,errH,errV,astigmatic,sharp,selected,power,b,f,classification,retinaMM:eye.retinaMM};
+  }
+
+  function svgLine(x1,y1,x2,y2,stroke,width=2.6,extra='') {
+    return `<path d="M${x1.toFixed(2)} ${y1.toFixed(2)}L${x2.toFixed(2)} ${y2.toFixed(2)}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" ${extra}/>`;
+  }
+  function lensY(yMM){return 220-yMM*mmToPx;}
+  function traceFor(m,meridian,entryMM,objectMM=OBJ_HEIGHT_MM){
+    const glass=meridian==='v'?m.glassV:m.glassH;
+    const lens=meridian==='v'?m.totalV:m.totalH;
+    return traceRay(m.a,glass,lens,entryMM/1000,objectMM/1000,m.retinaMM/1000);
+  }
+  function focusPoint(m,meridian,bMM){
+    const r=traceFor(m,meridian,0);
+    const imageY=r.lens.y+(bMM/1000/N_EYE)*r.lens.uOut;
+    return {x:X_LENS+bMM*mmToPx,y:lensY(imageY*1000)};
+  }
+  function glassesShape(m){
+    if(!state.correction||state.eye==='normal')return '';
+    const positive=m.correctedPower>0;
+    const fill=positive?'#dcf7ed':'#fff0d5';
+    const edge=positive?'#15957a':'#be802f';
+    const body=positive?'M303 155Q290 220 303 285L317 285Q330 220 317 155Z':'M292 155Q307 220 292 285L328 285Q313 220 328 155Z';
+    const cylinder=state.eye==='astigmatism';
+    return `<g transform="translate(${X_GLASSES-310} 0)"><path d="M285 149Q310 138 335 149V291Q310 302 285 291Z" fill="none" stroke="#71889b" stroke-width="2.5"/><path d="M335 174L355 165" stroke="#8297a8" stroke-width="3" stroke-linecap="round"/><path d="${body}" fill="${fill}" fill-opacity=".8" stroke="${edge}" stroke-width="3.5"/>${cylinder?'<path d="M300 176V264M320 176V264" stroke="#a073c1" stroke-dasharray="4 5" stroke-width="2"/>':''}<text x="268" y="115" style="font:800 13px system-ui;fill:#435e73">Okuliare</text><text x="270" y="132" style="font:750 12px system-ui;fill:${edge}">${m.correctedPower>=0?'+':''}${fmt(m.correctedPower,2)} D${cylinder?' cyl.':''}</text></g>`;
+  }
+  function renderDiagram(m,showAnswer) {
+    const xL=X_LENS,xR=xL+m.retinaMM*mmToPx,axis=220;
+    const objectX=state.infinity?Number.NEGATIVE_INFINITY:X_GLASSES-(m.a-GLASSES_CORNEA_M)*INCOMING_PX_PER_M;
+    const objectVisible=objectX>=60;
+    const yObject=lensY(OBJ_HEIGHT_MM);
+    el('retinaShape').setAttribute('transform',`translate(${(xR-730).toFixed(2)} 0)`);
+    const curvature=17+4.5*m.accom;
+    el('eyeLensShape').innerHTML=`<path d="M${X_LENS} 155Q${(X_LENS+curvature).toFixed(1)} 220 ${X_LENS} 285Q${(X_LENS-curvature).toFixed(1)} 220 ${X_LENS} 155Z" fill="url(#lensFill)" stroke="#2199bf" stroke-width="3"/><text x="467" y="304" class="svg-small">${m.accom<0.05?'Šošovka uvoľnená':'Akomodácia +'+fmt(m.accom,1)+' D'}</text>`;
+    el('objectGroup').style.display=objectVisible?'':'none';
+    if(objectVisible){
+      el('objectGroup').innerHTML=`<path d="M${objectX.toFixed(2)} 220V${yObject.toFixed(2)}" stroke="#2c82b1" stroke-width="5" marker-end="url(#arrowBlue)"/><path d="M${(objectX-17).toFixed(2)} 220H${(objectX+17).toFixed(2)}" stroke="#2c82b1" stroke-width="3" stroke-linecap="round"/><text x="${Math.max(54,objectX-38).toFixed(2)}" y="${(yObject-24).toFixed(2)}" class="svg-typ">Predmet</text>`;
+    }else el('objectGroup').innerHTML='';
+    el('infinityGroup').style.display=objectVisible?'none':'';
+    txt('sourceLabel',state.infinity?'Predmet v nekonečne':'Predmet mimo záberu');
+    txt('sourceSubLabel',state.infinity?'rovnobežné lúče':'lúče sa približujú k rovnobežným');
+    el('lensOverlay').innerHTML=glassesShape(m);
+    let inn='',out='',ret='';
+    const entry=[-1.15,0,1.15];
+    for(const mm of entry){
+      const r=traceFor(m,m.selected,mm);
+      const xStart=objectVisible?objectX:60;
+      const startMM=(r.spectacle.y+r.spectacle.uIn*(xStart-X_GLASSES)/INCOMING_PX_PER_M)*1000;
+      const yStart=lensY(startMM);
+      const yGlass=lensY(r.spectacle.y*1000),yCornea=lensY(r.cornea.y*1000);
+      const yLens=lensY(r.lens.y*1000),yRetina=lensY(r.retina.y*1000);
+      inn+=svgLine(xStart,yStart,X_GLASSES,yGlass,'#eea54b',2.5,`opacity="${mm===0?.95:.68}"`);
+      inn+=svgLine(X_GLASSES,yGlass,X_CORNEA,yCornea,'#eea54b',2.5,`opacity="${mm===0?.95:.68}"`);
+      inn+=svgLine(X_CORNEA,yCornea,X_LENS,yLens,'#eea54b',2.5,`opacity="${mm===0?.95:.68}"`);
+      out+=svgLine(X_LENS,yLens,xR,yRetina,'#dc8031',2.8,`opacity="${mm===0?1:.8}"`);
+      if(m.b>m.retinaMM && m.b<28){
+        const yf=lensY((r.lens.y+(m.b/1000/N_EYE)*r.lens.uOut)*1000);
+        const yr=yRetina;
+        out+=svgLine(xR,yr,xL+m.b*mmToPx,yf,'#dc8031',1.7,'stroke-dasharray="4 5" opacity=".52"');
+      }
+    }
+    el('raysIn').innerHTML=inn;
+    if(showAnswer){
+      el('raysOut').innerHTML=out;
+      const centralRay=traceFor(m,m.selected,0);
+      const yImg=lensY(centralRay.retina.y*1000);
+      const defocus=Math.max(Math.abs(m.errH),Math.abs(m.errV));
+      const spot=clamp(3+defocus*9,3,22);
+      ret=`<ellipse cx="${xR.toFixed(2)}" cy="${yImg.toFixed(2)}" rx="3.2" ry="${spot.toFixed(1)}" fill="${m.sharp?'#14a284':'#e98c51'}" opacity=".4"/><circle cx="${xR.toFixed(2)}" cy="${yImg.toFixed(2)}" r="${m.sharp?'3.4':'4.1'}" fill="${m.sharp?'#12876e':'#b95435'}"/>`;
+      const focus=focusPoint(m,m.selected,m.b),fx=clamp(focus.x,380,904);
+      const FprimeX=xL+m.f*mmToPx;
+      const labelY=clamp(focus.y+20,159,325);
+      const sameFocus=Math.abs(FprimeX-fx)<2 && Math.abs(focus.y-axis)<4;
+      let marks=sameFocus
+        ? `<circle cx="${fx.toFixed(1)}" cy="${focus.y.toFixed(1)}" r="6.5" fill="#0784a7" stroke="#d87922" stroke-width="3"/><text x="${(fx+10).toFixed(1)}" y="201" class="svg-focus" fill="#126889">F′ ${state.infinity?'=':'≈'} B</text>`
+        : `<circle cx="${FprimeX.toFixed(1)}" cy="220" r="5" fill="#0784a7" stroke="white" stroke-width="2"/><text x="${(FprimeX+9).toFixed(1)}" y="202" class="svg-focus" fill="#057999">F′</text><circle cx="${fx.toFixed(1)}" cy="${focus.y.toFixed(1)}" r="5.5" fill="#d87922" stroke="white" stroke-width="2"/><text x="${(fx+8).toFixed(1)}" y="${labelY.toFixed(1)}" class="svg-focus" fill="#ab5e1c">B</text>`;
+      if(m.astigmatic){
+        const other=m.selected==='v'?'h':'v';
+        const otherB=other==='h'?m.bH:m.bV;
+        const second=focusPoint(m,other,otherB);
+        marks+=`<circle cx="${second.x.toFixed(1)}" cy="${second.y.toFixed(1)}" r="5" stroke="#7b64bb" fill="white" stroke-width="3"/><text x="${(second.x+9).toFixed(1)}" y="${(second.y+19).toFixed(1)}" class="svg-focus" fill="#7b64bb">B₂</text>`;
+      }
+      el('focusMarks').innerHTML=marks;
+      el('retinaImage').innerHTML=ret;
+      const detailPosition=v=>clamp(625+(v-m.retinaMM)*53,222,890);
+      const fX=detailPosition(m.f),bhX=detailPosition(m.bH),bvX=detailPosition(m.bV);
+      const tick=(x,y,colour)=>`<circle cx="${x.toFixed(2)}" cy="${y}" r="6" fill="${colour}" stroke="white" stroke-width="2"/>`;
+      let detail=tick(fX,435,'#087ea2')+tick(bhX,459,'#d87922');
+      if(m.astigmatic)detail+=tick(bvX,459,'#7b64bb')+`<text x="${(bhX-10).toFixed(1)}" y="478" text-anchor="end" style="font:800 11px system-ui;fill:#ab5e1c">H</text><text x="${(bvX+10).toFixed(1)}" y="478" style="font:800 11px system-ui;fill:#6b55aa">V</text>`;
+      el('detailMarks').innerHTML=detail;
+      el('hiddenOverlay').innerHTML='';
+    } else {
+      el('raysOut').innerHTML='';el('focusMarks').innerHTML='';el('retinaImage').innerHTML='';el('detailMarks').innerHTML='';
+      el('hiddenOverlay').innerHTML='<rect x="212" y="424" width="687" height="46" rx="8" fill="#e4f0f8"/><text x="558" y="451" text-anchor="middle" class="svg-typ" fill="#56758b">Výsledok je skrytý. Najprv vyber predpoveď.</text>';
+    }
+  }
+  function renderVision(m,showAnswer){
+    const canvas=el('visionCanvas');const ctx=canvas.getContext('2d');if(!ctx)return;
+    const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#f4faff';ctx.fillRect(0,0,w,h);
+    ctx.save();ctx.translate(w/2,h/2);ctx.fillStyle='#274a68';
+    const e=Math.max(Math.abs(m.errH),Math.abs(m.errV));
+    let blur=showAnswer?clamp(e*3.6,0,13):0;
+    if(!showAnswer){ctx.font='bold 85px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('?',0,-8)}
+    else{
+      if(m.astigmatic){
+        ctx.filter=`blur(${(blur*0.7).toFixed(1)}px)`;
+        ctx.transform(1.10,0,0,.87,0,0);
+      }else ctx.filter=`blur(${blur.toFixed(1)}px)`;
+      ctx.fillStyle='#183750';ctx.font='900 152px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('E',0,-11);
+    }
+    ctx.restore();
+  }
+  function renderText(m,showAnswer){
+    txt('distanceValue',distText(m.a));
+    el('distanceRange').value=String(Math.round(distanceToSlider(state.distance)));
+    document.querySelectorAll('[data-dist]').forEach(b=>{const active=(state.infinity&&b.dataset.dist==='inf')||(!state.infinity&&Math.abs(state.distance-Number(b.dataset.dist))<.0001);b.classList.toggle('active',active);b.setAttribute('aria-pressed',active?'true':'false')});
+    document.querySelectorAll('[data-eye]').forEach(b=>{const active=b.dataset.eye===state.eye;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
+    document.querySelectorAll('[data-mode]').forEach(b=>{const active=(b.dataset.mode==='auto')===state.auto;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
+    document.querySelectorAll('[data-meridian]').forEach(b=>{const active=b.dataset.meridian===state.meridian;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
+    txt('eyeHint',m.eye.hint);
+    const diagBlock=el('diagnosisBlock');
+    const isDiagEye=state.eye==='myopia'||state.eye==='hyperopia';
+    diagBlock.style.display=isDiagEye?'block':'none';
+    if(isDiagEye){
+      const diag=state.eye==='myopia'?state.myopiaDiag:state.hyperopiaDiag;
+      el('diagnosisRange').value=String(diag);
+      txt('diagnosisValue',(state.eye==='myopia'?'−':'+')+fmt(diag,2)+' D');
+      txt('diagnosisTypeLabel',state.eye==='myopia'?'Krátkozrakosť':'Ďalekozrakosť');
+      txt('diagnosisRangeLabel',state.eye==='myopia'?'0,5 až 8,0 D':'0,5 až 8,0 D');
+      txt('diagnosisHint',state.eye==='myopia'?'Vyššia záporná dioptrická chyba posúva ostrý obraz viac pred sietnicu. Po zapnutí korekcie sa pridá rozptylka rovnakej veľkosti pred oko.':'Vyššia kladná dioptrická chyba posúva ostrý obraz za sietnicu. Po zapnutí korekcie sa pridá spojka rovnakej veľkosti pred oko.');
+    }
+    el('correctToggle').checked=state.correction;
+    txt('lensLabel',state.eye==='normal'?'Pre normálne oko nie je korekcia potrebná.':m.eye.lens);
+    el('meridianBlock').style.display=state.eye==='astigmatism'?'block':'none';
+    el('accomRange').max=m.eye.maxAccom;
+    el('accomRange').disabled=state.auto;
+    el('accomRange').value=state.auto?m.accom:clamp(state.manualAccom,0,m.eye.maxAccom);
+    txt('accomValue','+'+fmt(m.accom)+' D');txt('accomLimit','Maximum +'+fmt(m.eye.maxAccom,1)+' D');
+    if(!showAnswer){txt('focusStatus','Najprv predpovedz');el('focusStatus').className='number neutral';txt('focusSub','Výsledok je zatiaľ skrytý.');txt('focalValue','?');txt('imageValue','?');txt('imageSub','Od očnej šošovky.');txt('diagramBadge','PREDPOVEĎ');txt('explanation','Kde vznikne obraz? Vyber odpoveď v aktivite pod schémou a potom ju over.');txt('powerInfo','Vstupné parametre sú nastavené. Hodnoty ohniska a obrazu odkryješ po predpovedi.');txt('visionLabel', isDiagEye ? `Ilustračný pohľad ${m.eye.label.toLowerCase()} (${state.eye==='myopia'?'−':'+'}${fmt(state.eye==='myopia'?state.myopiaDiag:state.hyperopiaDiag,2)} D) ${state.correction?'s okuliarmi':'bez okuliarov'}.` : `Ilustračný pohľad oka pri zvolenom nastavení ${state.correction?'s korekciou':'bez korekcie'}.`);return;}
+    txt('focalValue',fmt(m.f,2)+' mm');txt('imageValue',fmt(m.b,2)+' mm');
+    txt('imageSub',m.astigmatic?`Druhý meridián: ${fmt(m.selected==='h'?m.bV:m.bH,2)} mm`:`Sietnica: ${fmt(m.retinaMM,2)} mm`);
+    let status='',sub='',badge='';
+    if(m.sharp){status='Ostrý obraz';sub='Obraz vzniká na sietnici.';badge='ZAOSTRENÉ'}
+    else if(m.astigmatic){status='Dve obrazové roviny';sub='Meridiány nezaostrujú do jedného bodu.';badge='ASTIGMATIZMUS'}
+    else if(m.classification==='before'){status='Pred sietnicou';sub=`Ostrý obraz vzniká o ${fmt(-m.errH,2)} mm skôr.`;badge='ROZOSTRENÉ'}
+    else{status='Za sietnicou';sub=`Ostrý obraz by vznikol o ${fmt(m.errH,2)} mm ďalej.`;badge='ROZOSTRENÉ'}
+    txt('focusStatus',status);txt('focusSub',sub);txt('diagramBadge',badge);el('focusStatus').className='number '+(m.sharp?'good':'bad');
+    let explanation='';
+    if(state.eye==='normal')explanation=m.sharp?'Rohovka láme svetlo približne rovnakou mohutnosťou. Očná šošovka pri akomodácii mení zakrivenie a doostruje prevrátený obraz na sietnici.':'Rohovka zostáva nezmenená, no očná šošovka neakomoduje dostatočne. Obraz sa preto nevytvára presne na sietnici.';
+    if(state.eye==='myopia')explanation=m.sharp?`Krátkozraké oko s diagnózou −${fmt(state.myopiaDiag,2)} D dokáže zaostriť tento predmet. Po pridaní rovnakej rozptylky býva ostré aj v diaľke.`:`Krátkozraké oko s diagnózou −${fmt(state.myopiaDiag,2)} D má sietnicu účinne ďalej od optických plôch. Bez rozptylky sa obrazy vzdialených predmetov tvoria pred sietnicou.`;
+    if(state.eye==='hyperopia')explanation=m.sharp?`Oko s ďalekozrakosťou +${fmt(state.hyperopiaDiag,2)} D využíva akomodáciu (prípadne spojku), aby kompenzovalo kratšiu os očnej gule. Preto môže vidieť ostro.`:`Oko s ďalekozrakosťou +${fmt(state.hyperopiaDiag,2)} D potrebuje väčšiu optickú mohutnosť. Ak už akomodácia nestačí, obraz vzniká za sietnicou; pomôže spojka.`;
+    if(state.eye==='presbyopia')explanation=m.sharp?'Dostupná akomodácia teraz stačí. Pri pohľade na blízko môže pomôcť čítacia spojka.':'Starnúca šošovka už nezvýši svoju mohutnosť dostatočne. Blízky predmet sa preto zobrazuje za sietnicou; čítacia spojka presunie obraz dopredu.';
+    if(state.eye==='astigmatism')explanation=m.sharp?'Cylindrická šošovka vyrovnala mohutnosť v oboch kolmo orientovaných meridiánoch. Ich obrazy sa teraz zbiehajú na sietnici.':'Zvislý meridián má inú mohutnosť než vodorovný. Každý vytvorí obraz v inej vzdialenosti; cylindrická šošovka tento rozdiel napraví.';
+    txt('explanation',explanation);
+    txt('powerInfo',`Rohovka: +${fmt(P_CORNEA,0)} D · Očná šošovka: +${fmt(m.power,2)} D (akomodácia +${fmt(m.accom,2)} D) · Okuliare: ${m.correctedPower>=0?'+':''}${fmt(m.correctedPower,2)} D${state.eye==='astigmatism'?' (cylinder pôsobí iba v zvislom meridiáne)':''}.`);
+    txt('visionLabel', isDiagEye ? `Ilustračný pohľad ${m.eye.label.toLowerCase()} (${state.eye==='myopia'?'−':'+'}${fmt(state.eye==='myopia'?state.myopiaDiag:state.hyperopiaDiag,2)} D) ${state.correction?'s okuliarmi':'bez okuliarov'}.` : `Ilustračný pohľad oka pri zvolenom nastavení ${state.correction?'s korekciou':'bez korekcie'}.`);
+  }
+  function render(){const m=compute(state);const showAnswer=!state.quiz||state.revealed;renderDiagram(m,showAnswer);renderVision(m,showAnswer);renderText(m,showAnswer);renderQuiz();}
+  function renderQuiz(){const box=el('quizArea');box.classList.toggle('open',state.quiz);txt('quizBtn',state.quiz?'Ukončiť úlohu':'Spustiť úlohu');el('quizBtn').classList.toggle('alt',!state.quiz);document.querySelectorAll('[data-answer]').forEach(b=>{const active=b.dataset.answer===state.selectedAnswer;b.classList.toggle('selected',active);b.disabled=state.revealed;b.setAttribute('aria-pressed',String(active))});el('revealBtn').disabled=!state.selectedAnswer||state.revealed;const result=el('quizResult');if(!state.revealed){result.className='quiz-result';result.textContent='';return;}const m=compute(state);const correct=state.selectedAnswer===m.classification;result.className='quiz-result visible '+(correct?'success':'failure');const labels={before:'pred sietnicou',on:'na sietnici',after:'za sietnicou',two:'v dvoch rovinách'};result.textContent=(correct?'Správne! ':'Ešte nie. ')+`Model ukazuje: ${labels[m.classification]}. Zmeň vzdialenosť a skús ďalší prípad.`;}
+  function change(resetPrediction=true){if(resetPrediction&&state.quiz){state.revealed=false;state.selectedAnswer=null;}render();}
+  el('distanceRange').addEventListener('input',e=>{state.infinity=false;state.distance=sliderToDistance(Number(e.target.value));change()});
+  document.querySelectorAll('[data-dist]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.dist==='inf'){state.infinity=true;}else{state.infinity=false;state.distance=Number(b.dataset.dist);}change()}));
+  document.querySelectorAll('[data-eye]').forEach(b=>b.addEventListener('click',()=>{state.eye=b.dataset.eye;state.manualAccom=0;state.meridian='h';change()}));
+  el('diagnosisRange').addEventListener('input',e=>{const v=Number(e.target.value);if(state.eye==='myopia')state.myopiaDiag=v;else if(state.eye==='hyperopia')state.hyperopiaDiag=v;change()});
+  document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{state.auto=b.dataset.mode==='auto';if(!state.auto)state.manualAccom=compute({...state,auto:true}).accom;change()}));
+  el('accomRange').addEventListener('input',e=>{state.manualAccom=Number(e.target.value);change()});
+  el('correctToggle').addEventListener('change',e=>{state.correction=e.target.checked;change()});
+  document.querySelectorAll('[data-meridian]').forEach(b=>b.addEventListener('click',()=>{state.meridian=b.dataset.meridian;change()}));
+  el('resetBtn').addEventListener('click',()=>{state=defaultState();render()});
+  el('zoomBtn').addEventListener('click',()=>{const zoomed=el('eyeDiagram').parentElement.classList.toggle('zoomed');el('zoomBtn').setAttribute('aria-pressed',String(zoomed));txt('zoomBtn',zoomed?'Zobraziť celú schému':'Zväčšiť schému');});
+  el('quizBtn').addEventListener('click',()=>{state.quiz=!state.quiz;state.revealed=false;state.selectedAnswer=null;render()});
+  document.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{state.selectedAnswer=b.dataset.answer;renderQuiz()}));
+  el('revealBtn').addEventListener('click',()=>{if(state.selectedAnswer){state.revealed=true;render()}});
+  window.EyeLabModel={compute,buildEye,EYE_TEMPLATES,P_CORNEA,P_LENS_RELAXED,N_EYE,traceRay,imageDistanceMM,requiredAccom,sliderToDistance,distanceToSlider,getState:()=>({...state})};
+  render();
+})();
+</script>
+</body>
+</html>
