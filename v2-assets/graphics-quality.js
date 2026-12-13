@@ -1,7 +1,7 @@
 // Phase D: Graphics Quality Management, Preference Persistence & Auto Performance Optimizer.
 // Extends HOLO_QUALITY_PRESETS from holographic-effects.js without creating conflicting systems.
 
-import { HOLO_QUALITY_PRESETS } from './holographic-effects.js';
+import { HOLO_QUALITY_PRESETS } from './holographic-effects.js?v=phase-d-4';
 
 export const PREFS_STORAGE_KEY = 'gls_holo_v2_prefs';
 export const QUALITY_ORDER = ['low', 'medium', 'high'];
