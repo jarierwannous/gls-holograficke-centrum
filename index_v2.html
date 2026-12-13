@@ -22,6 +22,8 @@ body.fallback-ready #fallback{visibility:visible}
 #startupLoader .startupText{font-size:13px;letter-spacing:.03em;color:#b7d3df;min-height:20px;margin:0}
 #startupLoader .startupSpinner{width:38px;height:38px;border:3px solid #80dce02a;border-top-color:#75e2eb;border-radius:50%;animation:holoStartupSpin .85s linear infinite;margin-top:6px}
 @keyframes holoStartupSpin{to{transform:rotate(360deg)}}
+#startupLoader .startupLogo,#startupLoader .startupSchool,#startupLoader .startupName{display:none}
+#startupLoader{background:radial-gradient(ellipse at 50% 42%,#0e2840 0%,#071627 52%,#040c17 100%)}
 body.startup-complete #startupLoader{opacity:0;visibility:hidden;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#startupLoader{transition:none}#startupLoader .startupSpinner{animation-duration:2.2s}}
 
