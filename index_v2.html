@@ -64,7 +64,7 @@ body.startup-complete #startupLoader{opacity:0;visibility:hidden;pointer-events:
   const seen=sessionStorage.getItem('gls_holo_v2_intro_seen')==='1';
   const rawPrefs=localStorage.getItem('gls_holo_v2_prefs');
   const prefs=rawPrefs?JSON.parse(rawPrefs):{};
-  if(false && !rm&&!seen&&prefs.introEnabled!==false){
+  if(!rm&&!seen&&prefs.introEnabled!==false){
    willPlayIntro=true;
    document.body.classList.add('intro-loading-stage');
   }
@@ -335,7 +335,7 @@ try{
 // Load lightweight local Phase D modules immediately so cinematic intro starts concurrently with Three.js download.
 const [qualMod,introMod]=await Promise.all([
  import('./v2-assets/graphics-quality.js?v=phase-d-4'),
- import('./v2-assets/intro-animation.js?v=phase-d-4')
+ import('./v2-assets/intro-animation.js?v=phase-d-5')
 ]);
 let prefs=qualMod.loadPreferences();
 let holoSystemRef=null;
@@ -348,8 +348,8 @@ introCtrl=introMod.createCinematicIntro({
  onComplete:()=>{if(perfMonitorRef)perfMonitorRef.resetSamples(3000);}
 });
 window.holoIntro=introCtrl;
-if(false && introMod.shouldPlayIntroOnLoad({introEnabled:prefs.introEnabled,reducedMotion:reducedMotion.matches})){
- introCtrl.start({replay:false});
+if(introMod.shouldPlayIntroOnLoad({introEnabled:prefs.introEnabled,reducedMotion:reducedMotion.matches})){
+ try{introCtrl.start({replay:false});}catch(error){console.warn('Úvod bol preskočený:',error);introCtrl.notifyFallback();}
 }else{
  document.body.classList.remove('intro-loading-stage');
 }
@@ -753,7 +753,8 @@ function loop(now){
  const introMode=introCtrl.getMode();
  // While opaque Phase 1 logo particle canvas covers the screen (after initial 3D compile), skip hidden 3D draws so logo animation stays silky 60 FPS
  if(firstFrameRendered&&(introMode==='playing-2d'||introMode==='waiting-3d')){return;}
- const introState=introActive?introCtrl.step3D(now):null;
+ let introState=null;
+ if(introActive){try{introState=introCtrl.step3D(now);}catch(error){console.warn('Úvod bol preskočený:',error);introCtrl.notifyFallback();}}
  const lightLv=introState?introState.lightLevel:1.0;
  const coreLv=introState?introState.coreLevel:1.0;
 
@@ -845,7 +846,9 @@ function loop(now){
   syncUI();
   requestAnimationFrame(()=>{
    window.holoLoading?.finish('3d');
-   introCtrl.notifySceneReady();
+   try{introCtrl.notifySceneReady();}catch(error){console.warn('Úvod bol preskočený:',error);introCtrl.notifyFallback();}
+   // Independent safety deadline: never leave a ready laboratory obscured by the intro.
+   setTimeout(()=>{if(introCtrl.isActive()){try{introCtrl.skip();}catch(error){introCtrl.notifyFallback();}}},8000);
    loadAnimatedDisplays();
   });
  }else{
