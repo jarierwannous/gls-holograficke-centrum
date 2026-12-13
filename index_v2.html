@@ -65,7 +65,7 @@ body.startup-complete #startupLoader{opacity:0;visibility:hidden;pointer-events:
   const prefs=rawPrefs?JSON.parse(rawPrefs):{};
   if(!rm&&prefs.introEnabled!==false){
    willPlayIntro=true;
-   document.body.classList.add('intro-loading-stage');
+   // Keep the normal loader visible until the cinematic controller is ready.
   }
  }catch{}
  const api={timedOut:false,willPlayIntro,finish(mode){
@@ -347,11 +347,9 @@ introCtrl=introMod.createCinematicIntro({
  onComplete:()=>{if(perfMonitorRef)perfMonitorRef.resetSamples(3000);}
 });
 window.holoIntro=introCtrl;
-if(prefs.introEnabled!==false&&!reducedMotion.matches){
- try{introCtrl.start({replay:false});}catch(error){console.warn('Úvod bol preskočený:',error);introCtrl.notifyFallback();}
-}else{
- document.body.classList.remove('intro-loading-stage');
-}
+const autoPlayIntro=prefs.introEnabled!==false&&!reducedMotion.matches;
+// Do not run the cinematic clock during synchronous scene construction.
+document.body.classList.remove('intro-loading-stage');
 
 const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js');
 if(window.holoLoading?.timedOut)throw Error('3D načítanie prekročilo časový limit');
@@ -843,13 +841,20 @@ function loop(now){
   $('status').textContent='SKUTOČNÁ 3D SCÉNA · THREE.JS';
   $('modeInfo').innerHTML='<strong>SKUTOČNÉ 3D</strong> · otáčaj karusel displejov';
   syncUI();
-  requestAnimationFrame(()=>{
-   window.holoLoading?.finish('3d');
-   try{introCtrl.notifySceneReady();}catch(error){console.warn('Úvod bol preskočený:',error);introCtrl.notifyFallback();}
-   // Independent safety deadline: never leave a ready laboratory obscured by the intro.
-   setTimeout(()=>{if(introCtrl.isActive()){try{introCtrl.skip();}catch(error){introCtrl.notifyFallback();}}},8000);
+  // Start only after the first actual 3D render, using the same path as manual replay.
+  try{
+   introCtrl.notifySceneReady();
+   if(autoPlayIntro)introCtrl.replay();
+  }catch(error){console.warn('Úvod bol preskočený:',error);introCtrl.notifyFallback();}
+  window.holoLoading?.finish('3d');
+  // Avoid loading/initializing display textures during the cinematic animation.
+  const loadAfterIntro=()=>{
+   if(renderFailed)return;
+   if(introCtrl.isActive()){setTimeout(loadAfterIntro,150);return;}
    loadAnimatedDisplays();
-  });
+  };
+  setTimeout(()=>{if(introCtrl.isActive()){try{introCtrl.skip();}catch(error){introCtrl.notifyFallback();}}},8000);
+  setTimeout(loadAfterIntro,0);
  }else{
   perfMonitor.recordFrame(rawDtMs,now,{skip:introActive||camCtrl.isTransitioning()});
  }
