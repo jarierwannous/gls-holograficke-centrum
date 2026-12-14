@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rezy kocky · Stereo aréna</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:light;--ink:#221c3c;--muted:#645d76;--violet:#6543df;--line:#dedce9;--pale:#f2effc;--green:#116e5b}
+body{margin:0;background:#f7f7fc;color:var(--ink);font:17px/1.45 system-ui,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line)}.wrap{width:min(1120px,100%);margin:auto;padding-inline:clamp(12px,3vw,34px)}
+.head,.tools,.top,.legend,.actions,.modes,.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.head{min-height:62px;justify-content:space-between}.brand{font-size:21px;font-weight:750;letter-spacing:-.7px}.brand b{color:var(--violet)}.brand svg{width:28px}.head a{color:var(--muted);padding:11px 0;font-size:15px}
+main{padding-block:26px 40px}.top{justify-content:space-between;gap:12px;margin-bottom:18px}h1,h2,h3,p{margin:0}h1{font-size:clamp(31px,4.5vw,48px);line-height:1.04;letter-spacing:-1.6px}h2{font-size:clamp(22px,2.1vw,28px);line-height:1.18;letter-spacing:-.55px}
+.modes{background:#eae7f4;padding:4px;border-radius:14px;gap:2px}.modes button{border:0;background:transparent}.modes button[aria-pressed=true]{background:white;color:#5133b9;box-shadow:0 2px 6px #28204a17}
+button,summary{font:inherit;cursor:pointer}button{color:var(--ink);border:1px solid var(--line);background:#fff;border-radius:11px;min-height:44px;padding:8px 13px;font-size:15px;font-weight:650}button:hover:enabled{border-color:#9784d3}button:focus-visible,summary:focus-visible,a:focus-visible,svg:focus-visible{outline:3px solid #6f46e4;outline-offset:2px}button:disabled{opacity:.48;cursor:default}
+.primary{background:var(--violet);color:white;border-color:var(--violet)}.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}.scene{background:linear-gradient(150deg,#fff,#f2effc 75%,#e9e5fb)}.tools,.legend{padding:10px 16px;justify-content:space-between}.tools strong{font-size:15px}.tools button{background:#ffffffb8;font-size:14px}
+#model{display:block;width:100%;height:clamp(270px,44vh,440px);touch-action:none;user-select:none;cursor:grab}#model:active{cursor:grabbing}
+.legend{justify-content:flex-start;gap:16px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);background:#ffffffbe}
+.key::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:#6744d4;margin-right:6px}.key.other::before{background:white;border:2px solid #655c7b;width:8px;height:8px}
+.task{padding:clamp(16px,2.5vw,26px);display:grid;gap:14px}.progress{font-size:14px;color:var(--muted);font-weight:650}.desc,.note,details{color:var(--muted)}.desc{line-height:1.45}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.choice{padding:3px 1px 5px;background:#faf9fd}.choice svg{display:block;width:100%;aspect-ratio:1.15}.choice[aria-pressed=true],.points button[aria-pressed=true]{border-color:var(--violet);background:#ebe5fe;box-shadow:inset 0 0 0 1px var(--violet)}
+.points{display:flex;flex-wrap:wrap;gap:5px}.points button{min-width:44px}.actions{gap:7px}.actions button{flex-grow:1}.path{min-height:26px;font-weight:650;color:#5133ad}
+.feedback{border-radius:13px;background:#f1eefb;padding:12px 14px}.feedback.good{background:#e4f5ee;color:#165746}.feedback p{font-size:15px;margin-top:3px}
+details{font-size:15px}summary{min-height:44px;align-content:center}details ul{margin:0;padding-left:22px}
+#summary{padding:26px;max-width:620px;margin:20px auto}#summary p,#summary button{margin-top:14px}
+@media(max-width:780px){main{padding-top:16px}.grid{grid-template-columns:1fr}.scene{position:relative}#model{height:clamp(235px,36vh,340px)}.tools{padding-block:4px}.task{gap:11px}.choice svg{height:75px}.top{margin-bottom:12px}}
+@media(max-width:380px){.head{gap:4px}.brand{font-size:18px}.head a{font-size:13px}.modes button{font-size:14px}.legend{gap:8px;padding:7px 10px}}
+</style></head>
+<body><header><div class="wrap head"><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#7857ed" d="m16 1 14 8-14 8L2 9Z"/><path fill="#583ac5" d="m2 11 13 8v12L2 23Z"/><path fill="#a28afb" d="m30 11-13 8v12l13-8Z"/></svg><span>Stereo <b>aréna</b></span></div><a href="https://jarierwannous.github.io/gls-holograficke-centrum/stereoarena.html">Späť do arény</a></div></header>
+<main class="wrap"><div class="top"><div><p class="progress">Skúšobný tréning</p><h1>Rezy kocky</h1></div><div class="modes" role="group" aria-label="Typ tréningu"><button id="recognise">Výber rezu</button><button id="construct">Zostavenie obvodu</button></div></div>
+<div class="grid" id="exercise"><section class="card scene" aria-label="Otáčateľný model">
+<div class="tools"><strong>Kocka ABCDEFGH</strong><button id="resetView">Pôvodný pohľad</button></div>
+<svg id="model" viewBox="0 0 400 320" role="img" aria-label="Kocka s vyznačenými bodmi. Na otáčanie použi ťahanie alebo šípky." tabindex="0"></svg>
+<div class="legend"><span class="key">Zadané body</span><span class="key other" id="otherKey">Ďalšie body</span><span>Ťahaním otáčaj</span></div>
+</section>
+<section class="card task"><p class="progress" id="counter"></p><h2 id="prompt"></h2><p class="desc" id="instruction"></p>
+<div id="choices" class="choices"></div>
+<div id="build"><div class="points" id="points" role="group" aria-label="Body na výber"></div><p id="path" class="path" aria-live="polite"></p><button id="undo">Späť o bod</button></div>
+<details id="locations"><summary>Poloha bodov na hranách</summary><ul id="definitions"></ul></details>
+<div id="feedback" class="feedback" role="status" hidden></div>
+<div class="actions"><button id="check" class="primary">Vyhodnotiť</button><button id="compare" hidden></button><button id="next" class="primary" hidden>Ďalšia úloha</button></div>
+</section></div><section id="summary" class="card" hidden><h2>Tréning dokončený</h2><p id="result"></p><button class="primary" id="again">Nový tréning</button></section>
+</main><script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const vertices={A:[0,0,0],B:[2,0,0],C:[2,2,0],D:[0,2,0],E:[0,0,2],F:[2,0,2],G:[2,2,2],H:[0,2,2]};
+const edges='AB BC CD DA EF FG GH HE AE BF CG DH'.split(' ');
+const faces=['ABCD','EFGH','ABFE','BCGF','CDHG','DAEH'];
+const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,s)=>a.map(v=>v*s);
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a];
+const mean=points=>mul(points.reduce(add),1/points.length),eps=1e-8;
+const same=(a,b)=>Math.hypot(...sub(a,b))<eps;
+function shuffle(list){
+ const copy=[...list];
+ for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}
+ return copy;
+}
+// Prieniky roviny s hranami zoradíme po obvode okolo ťažiska rezu.
+function section(normal,offset){
+ const hits=[];
+ for(const edge of edges){
+  const [a,b]=[...edge].map(id=>vertices[id]),direction=sub(b,a),den=dot(normal,direction);
+  if(Math.abs(den)<eps)continue;
+  const t=(offset-dot(normal,a))/den;
+  if(t < -eps || t > 1+eps)continue;
+  const p=add(a,mul(direction,t));
+  if(!hits.some(hit=>same(hit.p,p)))hits.push({edge,t,p});
+ }
+ if(hits.length<3)return [];
+ const center=mean(hits.map(hit=>hit.p)),axis=sub(hits[0].p,center),unit=mul(normal,1/Math.hypot(...normal)),side=cross(unit,axis);
+ const angle=hit=>Math.atan2(dot(sub(hit.p,center),side),dot(sub(hit.p,center),axis));
+ return hits.sort((a,b)=>angle(a)-angle(b));
+}
+const cases=[
+ {normal:[1,1,1],offset:1}, {normal:[0,0,1],offset:1},
+ {normal:[1,1,0],offset:1}, {normal:[1,0,2],offset:3},
+ {normal:[2,1,1],offset:3}, {normal:[1,1,1],offset:3}
+];
+const letters='KLMNOPQRSTUV';
+function makeTask(def,mode){
+ const boundary=section(def.normal,def.offset);
+ const n=boundary.length;
+ const givens=[boundary[0],boundary[Math.floor(n/3)],boundary[Math.floor(2*n/3)]];
+ const rest=boundary.filter(pt=>!givens.includes(pt));
+ const decoys=shuffle(edges.filter(e=>!boundary.some(pt=>pt.edge===e))).slice(0,2).map(edge=>({edge,t:.5,p:mean([...edge].map(id=>vertices[id]))}));
+ const candidates=mode==='choose'?givens:[...givens,...shuffle([...rest,...decoys])];
+ candidates.forEach((v,i)=>v.label=letters[i]);
+ const [k,l]=givens.map(v=>v.p);
+ const hinge=sub(l,k),side=cross(hinge,def.normal);
+ const tangent=mul(side,Math.hypot(...def.normal)/Math.hypot(...side));
+ const variants=[0,.78,-.92].map(tilt=>{
+  const normal=add(def.normal,mul(tangent,tilt));
+  return {correct:tilt===0,poly:section(normal,dot(normal,k)).map(v=>v.p)};
+ });
+ return {boundary,givens,candidates,options:shuffle(variants)};
+}
+const sameCycle=(a,b)=>a.length===b.length&&[b,[...b].reverse()].some(seq=>seq.some((_,i)=>a.every((v,j)=>v===seq[(i+j)%seq.length])));
+let mode='choose',deck=[],round=0,score=0,task,selected=[],option=null,graded=false,correct=false,solution=false;
+const initialView={yaw:.6,pitch:.43};let camera={...initialView},hotspots=[];
+function project(p){
+ const [x,y,z]=sub(p,[1,1,1]),c=Math.cos(camera.yaw),s=Math.sin(camera.yaw),v=Math.sin(camera.pitch),w=Math.cos(camera.pitch);
+ return [200+92*(x*c+y*s),160+92*((x*s-y*c)*v-z*w),x*s*w-y*c*w+z*v];
+}
+const pair=p=>project(p).slice(0,2).map(x=>x.toFixed(2)).join(',');
+const line=(a,b,style)=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" '+style+'/>';
+function poly(points,style){return '<polygon points="'+points.map(pair).join(' ')+'" '+style+'/>'}
+function modelMarkup(polygon,mini=false,openPath=false){
+ const pieces=[],font='font-family="system-ui,sans-serif" font-weight="700"';
+ const surfaces=faces.map(face=>({face,pts:[...face].map(l=>vertices[l])})).map(f=>({...f,z:project(mean(f.pts))[2]})).sort((a,b)=>a.z-b.z);
+ for(const face of surfaces.filter(f=>f.z>eps))pieces.push(poly(face.pts,'fill="#d9d4f4" fill-opacity=".29"'));
+ for(const edge of edges){
+  const front=surfaces.some(f=>f.z>eps&&[...edge].every(l=>f.face.includes(l)));
+  pieces.push(line(...[...edge].map(id=>project(vertices[id])),front?'stroke="#6d6590" stroke-width="2.4"':'stroke="#9188aa" stroke-width="1.8" stroke-dasharray="6 5"'));
+ }
+ const ink=graded&&solution&&!mini?'#13806c':'#7750ce';
+ if(polygon?.length>=2){
+  if(openPath){
+   pieces.push('<polyline points="'+polygon.map(pair).join(' ')+'" fill="none" stroke="'+ink+'" stroke-width="4" stroke-linejoin="round"/>');
+   if(polygon.length>=3)pieces.push(line(project(polygon.at(-1)),project(polygon[0]),'stroke="'+ink+'" stroke-width="2" stroke-dasharray="4 4"'));
+  }else pieces.push(poly(polygon,'stroke="'+ink+'" stroke-width="'+(mini?5:3.6)+'" fill="'+ink+'" fill-opacity=".24" stroke-linejoin="round"'));
+ }
+ const pts=mini?task.givens:task.candidates;
+ const objects=[...pts.map(pt=>({p:pt.p,label:pt.label,given:task.givens.includes(pt),point:true})),...(mini?[]:Object.entries(vertices).map(([label,p])=>({label,p})))];
+ const projected=objects.map(obj=>({...obj,xy:project(obj.p)}));
+ if(!mini)hotspots=projected.filter(obj=>obj.point);
+ const used=[];
+ for(const obj of projected){
+  const [x,y]=obj.xy,active=selected.includes(obj.label),fill=obj.given?'#6139cf':active?'#7850d9':'white';
+  const radius=obj.point?(mini?6:5):2.5;
+  pieces.push('<circle cx="'+x+'" cy="'+y+'" r="'+radius+'" fill="'+(obj.point?fill:'#514a6d')+'" stroke="'+(obj.point?'#513883':'none')+'" stroke-width="1.6"/>');
+  if(mini)continue;
+  const w=obj.point?18:15,h=18;
+  const shifts=[[10,-7],[10,14],[-21,-7],[-21,15],[0,-17],[-2,25],[24,3],[-32,3]];
+  const penalty=([lx,ly])=>used.filter(([px,py])=>Math.abs(lx-px)<w&&Math.abs(ly-py)<h).length*3+projected.filter(v=>v!==obj&&v.xy[0]>=lx-4&&v.xy[0]<lx+w&&v.xy[1]>ly-h&&v.xy[1]<ly+5).length;
+  const options=shifts.map(([dx,dy])=>[x+dx,y+dy]).filter(([lx,ly])=>lx>=3&&lx<385&&ly>=16&&ly<316);
+  if(!options.length)continue;
+  const best=options.reduce((a,b)=>penalty(b)<penalty(a)?b:a);used.push(best);
+  pieces.push('<text x="'+best[0]+'" y="'+best[1]+'" '+font+' font-size="'+(obj.point?16:13)+'" fill="'+(obj.point?'#432979':'#57536c')+'" stroke="#fcfbff" stroke-width="3" paint-order="stroke">'+obj.label+'</text>');
+ }
+ return pieces.join('');
+}
+function draw(){
+ const chosen=mode==='choose'?task.options[option]?.poly:selected.map(label=>task.candidates.find(pt=>pt.label===label).p);
+ const showingSolution=graded&&solution;
+ byId('model').innerHTML=modelMarkup(showingSolution?task.boundary.map(pt=>pt.p):chosen,false,mode==='build'&&!showingSolution);
+ if(mode==='choose')document.querySelectorAll('.choice svg').forEach((svg,i)=>svg.innerHTML=modelMarkup(task.options[i].poly,true));
+}
+function explainPosition(pt){
+ const [a,b]=pt.edge;
+ if(Math.abs(pt.t-.5)<eps)return pt.label+' je stred hrany '+pt.edge+'.';
+ const fraction=Math.abs(pt.t-.25)<eps?'štvrtine':'troch štvrtinách';
+ return pt.label+' leží v '+fraction+' hrany '+pt.edge+' v smere od '+a+' k '+b+'.';
+}
+function sync(){
+ const choose=mode==='choose',choices=byId('choices');
+ byId('counter').textContent='Úloha '+(round+1)+' z '+deck.length+' · Správne '+score;
+ byId('check').hidden=graded;byId('check').disabled=choose?option===null:selected.length<3;
+ byId('next').hidden=!graded;byId('next').textContent=round+1===deck.length?'Výsledok tréningu':'Ďalšia úloha';
+ byId('compare').hidden=!graded||correct;byId('compare').textContent=solution?'Moja odpoveď':'Správny rez';
+ byId('undo').disabled=graded||!selected.length;
+ byId('path').textContent=selected.length?'Obvod: '+selected.join(' → '):'Vyber prvý bod.';
+ [...choices.children].forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===option));b.disabled=graded});
+ [...byId('points').children].forEach(b=>{b.setAttribute('aria-pressed',String(selected.includes(b.textContent)));b.disabled=graded});
+ draw();
+}
+function selectPoint(label){
+ if(graded||mode!=='build'||selected.includes(label))return;
+ selected.push(label);sync();
+}
+function loadRound(){
+ selected=[];option=null;graded=false;correct=false;solution=false;camera={...initialView};
+ task=makeTask(cases[deck[round]],mode);
+ const choose=mode==='choose';
+ byId('prompt').textContent=choose?'Ktorý rez prechádza bodmi K, L a M?':'Zostroj obvod rezu rovinou KLM.';
+ byId('instruction').textContent=choose?'Vyber jeden z troch rezov. Svoj výber si môžeš prezrieť na veľkej kocke.':'Ťukaj na body v poradí po obvode. Posledný bod sa pri vyhodnotení spojí s prvým.';
+ byId('otherKey').hidden=choose;byId('choices').hidden=!choose;byId('build').hidden=choose;
+ byId('locations').open=false;byId('feedback').hidden=true;
+ byId('definitions').replaceChildren(...task.candidates.map(pt=>{const li=document.createElement('li');li.textContent=explainPosition(pt);return li}));
+ byId('choices').replaceChildren();byId('points').replaceChildren();
+ if(choose){
+  task.options.forEach((v,i)=>{
+   const b=document.createElement('button');b.className='choice';b.innerHTML='<svg aria-hidden="true" viewBox="0 0 400 320"></svg>Rez '+(i+1);
+   b.onclick=()=>{option=i;sync()};byId('choices').append(b);
+  });
+ }else{
+  task.candidates.forEach(pt=>{const b=document.createElement('button');b.textContent=pt.label;b.setAttribute('aria-label','Bod '+pt.label+', hrana '+pt.edge);b.onclick=()=>selectPoint(pt.label);byId('points').append(b)});
+ }
+ sync();
+}
+function start(nextMode){
+ mode=nextMode;round=0;score=0;
+ deck=mode==='choose'?[0,...shuffle([1,2,3,4,5])]:[1,...shuffle([2,3,4,5])];
+ byId('recognise').setAttribute('aria-pressed',String(mode==='choose'));
+ byId('construct').setAttribute('aria-pressed',String(mode==='build'));
+ byId('summary').hidden=true;byId('exercise').hidden=false;loadRound();
+}
+function evaluateAnswer(){
+ if(graded||byId('check').disabled)return;
+ const cycle=task.boundary.map(p=>p.label);
+ correct=mode==='choose'?task.options[option].correct:sameCycle(selected,cycle);
+ let reason='';
+ if(mode==='choose'){
+  const edgesUsed=task.boundary.map(pt=>pt.edge).join(', ');
+  reason=correct?'Rovina KLM pretína kocku na hranách '+edgesUsed+'.':'Zvolená rovina prechádza bodmi K a L. Bod M leží mimo nej. Porovnaj oba rezy po otočení kocky.';
+ }else if(correct){
+  reason='Každé dva susedné vrcholy spája úsečka v jednej stene kocky.';
+ }else{
+  const extra=selected.find(id=>!cycle.includes(id)),missing=cycle.filter(id=>!selected.includes(id));
+  if(extra)reason='Bod '+extra+' neleží v rovine KLM.';
+  else if(missing.length)reason='V obvode chýba '+(missing.length===1?'bod ':'viac bodov: ')+missing.join(', ')+'.';
+  else{
+   const i=selected.findIndex((id,j)=>{const a=cycle.indexOf(id),b=cycle.indexOf(selected[(j+1)%selected.length]);return Math.abs(a-b)!==1&&Math.abs(a-b)!==cycle.length-1});
+   reason='Úsečka '+selected[i]+selected[(i+1)%selected.length]+' prechádza vnútrom rezu. Po obvode spoj susedné vrcholy v jednej stene kocky.';
+  }
+ }
+ if(correct)score++;
+ graded=true;solution=true;
+ const box=byId('feedback'),title=document.createElement('strong'),detail=document.createElement('p');
+ box.className='feedback'+(correct?' good':'');title.textContent=correct?'Správne.':'Pozri si správny rez.';detail.textContent=reason;
+ box.replaceChildren(title,detail);box.hidden=false;sync();
+}
+byId('recognise').onclick=()=>{if(mode!=='choose')start('choose')};
+byId('construct').onclick=()=>{if(mode!=='build')start('build')};
+byId('undo').onclick=()=>{selected.pop();sync()};
+byId('compare').onclick=()=>{solution=!solution;sync()};
+byId('check').onclick=e=>{evaluateAnswer();if(graded)byId('next').focus({preventScroll:true})};
+byId('next').onclick=()=>{
+ if(!graded)return;
+ if(round+1<deck.length){round++;loadRound();window.scrollTo(0,0)}
+ else{byId('exercise').hidden=true;byId('summary').hidden=false;byId('result').textContent='Správne vyriešené úlohy: '+score+' z '+deck.length+'.';byId('again').focus()}
+};
+byId('again').onclick=()=>start(mode);
+const model=byId('model');let drag=null;
+function rotate(dx,dy){
+ camera.yaw+=dx;camera.pitch=Math.max(-1.35,Math.min(1.35,camera.pitch+dy));draw();
+}
+byId('resetView').onclick=()=>{camera={...initialView};draw()};
+model.addEventListener('keydown',e=>{
+ const delta={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}[e.key];
+ if(delta){e.preventDefault();rotate(...delta)}
+});
+model.addEventListener('pointerdown',e=>{
+ if(drag||e.button!==0)return;
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};model.setPointerCapture(e.pointerId);
+});
+model.addEventListener('pointermove',e=>{
+ if(drag?.id!==e.pointerId)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(!drag.moved&&Math.hypot(dx,dy)<5)return;
+ drag.moved=true;drag.x=e.clientX;drag.y=e.clientY;rotate(dx*.009,dy*.009);
+});
+model.addEventListener('pointerup',e=>{
+ if(drag?.id!==e.pointerId)return;
+ const tapped=!drag.moved;drag=null;
+ if(!tapped||mode!=='build'||graded)return;
+ const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(model.getScreenCTM().inverse());
+ const nearest=hotspots.map(obj=>({id:obj.label,d:Math.hypot(pt.x-obj.xy[0],pt.y-obj.xy[1])})).sort((a,b)=>a.d-b.d)[0];
+ if(nearest?.d<16/model.getScreenCTM().a)selectPoint(nearest.id);
+});
+model.addEventListener('lostpointercapture',()=>{drag=null});
+start('choose');
+</script></body></html>
