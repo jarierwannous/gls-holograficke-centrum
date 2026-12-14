@@ -196,6 +196,14 @@ dialog ul{padding-left:22px}#summary{text-align:center}
 #clockline{background:#6849e5;height:100%;transition:width .24s linear}
 #reaction{gap:10px;font-weight:bold;font-size:15px;overflow-wrap:anywhere}#inlineRanks{margin-top:22px}
 #inlineRanks.betweenRounds{margin:0 0 18px;padding:clamp(16px,2.4vw,28px);border-top:4px solid var(--violet)}
+#personalRound {
+ margin:12px 0 16px;padding:12px 14px;border:1px solid #d6cff4;border-radius:14px;background:#f4f1ff;color:#312652
+}
+#personalRound h3 {margin:0;font-size:17px}
+#personalVerdict {margin:2px 0 10px;font-size:14px}
+#personalRound dl {margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#personalRound dt {font-size:13px;color:#564e6b}
+#personalRound dd {margin:2px 0 0;font-size:clamp(16px,3vw,20px);font-weight:bold;font-variant-numeric:tabular-nums}
 #rankCaption{margin:4px 0 0;color:#595774}
 .betweenRounds .list{margin-top:14px;gap:5px}
 .betweenRounds .person{padding:5px 12px}
@@ -373,6 +381,15 @@ dialog ul{padding-left:22px}#summary{text-align:center}
  </div>
  <section class="card rankPanel" id="inlineRanks" aria-labelledby="rankTitle" hidden>
   <div class="space"><h2 id="rankTitle">Poradie</h2><span id="statusCount"></span></div>
+  <section id="personalRound" aria-labelledby="personalHeading" hidden>
+   <h3 id="personalHeading">Tvoj výsledok</h3>
+   <p id="personalVerdict"></p>
+   <dl>
+    <div><dt>Za kolo</dt><dd id="personalPoints"></dd></div>
+    <div><dt>Spolu</dt><dd id="personalTotal"></dd></div>
+    <div><dt>Umiestnenie</dt><dd id="personalPlace"></dd></div>
+   </dl>
+  </section>
   <p id="rankCaption" hidden>Prvých päť podľa celkového počtu bodov</p>
   <div id="rankRows" class="list"></div>
   <button type="button" class="primary" id="showPodium" hidden>Zobraziť pódium</button>
@@ -13792,6 +13809,25 @@ function rankedPlayers(rows){
   return {player,place};
  });
 }
+function showPersonalRound(state){
+ const card=$('personalRound');
+ card.hidden=true;
+ if(isHost||state.phase!=='reveal')return;
+ const standing=rankedPlayers(state.board).find(({player})=>player.name===room.name);
+ if(!standing)return;
+ const answer=state.mine;
+ let verdict='Bez odpovede';
+ if(answer){
+  if(answer.correct)verdict='Správna odpoveď';
+  else if(answer.points>0)verdict='Čiastočne správna odpoveď';
+  else verdict='Nesprávna odpoveď';
+ }
+ $('personalVerdict').textContent=verdict;
+ $('personalPoints').textContent='+'+(answer?.points??0)+' b.';
+ $('personalTotal').textContent=standing.player.score+' b.';
+ $('personalPlace').textContent=standing.place+'. z '+state.board.length;
+ card.hidden=false;
+}
 function renderPodium(rows){
  const podium=$('podium');
  podium.replaceChildren();
@@ -13910,6 +13946,7 @@ function accept(s){
    else $('stage').parentElement.after(panel);
    panel.classList.toggle('betweenRounds',betweenRounds);
    $('rankTitle').textContent=betweenRounds?'Poradie po '+s.round+'. kole':'Poradie';
+   showPersonalRound(s);
    $('rankCaption').hidden=!betweenRounds;
    $('statusCount').hidden=betweenRounds;
    $('showPodium').hidden=!(isHost&&betweenRounds&&s.round===s.total);
