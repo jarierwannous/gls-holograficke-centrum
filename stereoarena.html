@@ -178,6 +178,12 @@ dialog ul{padding-left:22px}#summary{text-align:center}
 .track{height:7px;border-radius:8px;background:#dfe1ed;overflow:hidden;margin-top:12px}
 #clockline{background:#6849e5;height:100%;transition:width .24s linear}
 #reaction{gap:10px;font-weight:bold;font-size:15px;overflow-wrap:anywhere}#inlineRanks{margin-top:22px}
+#inlineRanks.betweenRounds{margin:0 0 18px;padding:clamp(16px,2.4vw,28px);border-top:4px solid var(--violet)}
+#rankCaption{margin:4px 0 0;color:#595774}
+.betweenRounds .list{margin-top:14px;gap:5px}
+.betweenRounds .person{padding:5px 12px}
+.betweenRounds .figure{height:36px;width:36px;font-size:23px;border-radius:10px}
+.betweenRounds .person:first-child .pos{color:#75490e}
 #statusCount{font-size:15px;color:var(--muted)}
 .live #answers button:disabled{cursor:default}.live #quiz #confirm:disabled{color:#514e76}
 #timerOptions{gap:6px}#timerOptions button{flex:1;padding:8px 7px;white-space:nowrap}
@@ -348,7 +354,11 @@ dialog ul{padding-left:22px}#summary{text-align:center}
  <div class="actions"><button id="hintBtn" class="icon" data-ico="Lightbulb" aria-label="Pomôcka" title="Pomôcka"></button><button id="confirm" class="primary"></button></div>
  </section>
  </div>
- <div class="card rankPanel" id="inlineRanks" hidden><div class="space"><h2>Poradie</h2><span id="statusCount"></span></div><div id="rankRows" class="list"></div></div>
+ <section class="card rankPanel" id="inlineRanks" aria-labelledby="rankTitle" hidden>
+  <div class="space"><h2 id="rankTitle">Poradie</h2><span id="statusCount"></span></div>
+  <p id="rankCaption" hidden>Prvých päť podľa celkového počtu bodov</p>
+  <div id="rankRows" class="list"></div>
+ </section>
  <div id="bottom" class="base"><span id="taskType"></span><button class="flat" id="restart" data-ico="RefreshCw">Nový tréning</button></div>
 </main>
 <dialog id="config"><div class="subhead"><h2 id="configTitle">Nastavenia tréningu</h2><button class="icon flat" aria-label="Zavrieť" data-close data-ico="X"></button></div>
@@ -13846,10 +13856,20 @@ function accept(s){
   $('numPlayers').textContent=s.board.length;$('launch').disabled=!s.board.length;
   board('players',s.board)
  }else if(s.phase!=='finished'){
-  $('inlineRanks').hidden=!isHost&&s.phase==='active';
+  const betweenRounds=s.phase==='reveal';
+  const panel=$('inlineRanks');
+  if(change){
+   if(betweenRounds)$('gamebar').after(panel);
+   else $('stage').parentElement.after(panel);
+   panel.classList.toggle('betweenRounds',betweenRounds);
+   $('rankTitle').textContent=betweenRounds?'Poradie po '+s.round+'. kole':'Poradie';
+   $('rankCaption').hidden=!betweenRounds;
+   $('statusCount').hidden=betweenRounds;
+  }
+  panel.hidden=!isHost&&!betweenRounds;
   $('statusCount').textContent='Odovzdali '+s.board.filter(p=>p.submitted).length+' / '+s.board.length;
   $('topCount').hidden=!isHost;$('topCount').textContent=$('statusCount').textContent;
-  if(!$('inlineRanks').hidden)board('rankRows',s.board)
+  if(!panel.hidden)board('rankRows',betweenRounds?s.board.slice(0,5):s.board)
  }
  if(offline){offline=false;notice('Spojenie je obnovené.',true)}
 }
