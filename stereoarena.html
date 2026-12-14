@@ -155,7 +155,7 @@ dialog ul{padding-left:22px}#summary{text-align:center}
 .formCard .primary,.finalCard .primary,.joinPanel .primary{width:100%;margin-top:22px}
 #code{font-size:30px;text-align:center;letter-spacing:.25em;font-weight:700}
 .formCard h2,.rankPanel h2{font-size:25px}a{color:var(--violet)}
-#avatarBig,#podium{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:15px auto 0}
+#avatarBig{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:15px auto 0}
 .figure{display:inline-flex;align-items:center;justify-content:center;flex:none;width:50px;height:50px;border-radius:14px;background:#f2efff;color:#5f43cd;position:relative;overflow:hidden;font-size:28px;font-weight:bold}
 .figure img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#f2efff}
 .figure.large{width:116px;height:116px;border-radius:24px;font-size:54px}
@@ -166,6 +166,23 @@ dialog ul{padding-left:22px}#summary{text-align:center}
 .list{display:grid;gap:8px;margin:18px 0 0}.person{display:flex;align-items:center;gap:12px;min-width:0;background:#f8f8fd;border-radius:14px;padding:9px 14px;font-weight:bold}
 .person .pname{flex:1;overflow-wrap:anywhere;min-width:0}.person.me{background:#eee9ff;outline:1px solid #b1a0ff}.person .pos{color:#655c87;min-width:28px}.person .yes{color:#13836b;font-size:14px}.person .score{white-space:nowrap}
 #players{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+#podium {display:flex;align-items:flex-end;justify-content:center;gap:4px;margin:26px auto 24px;text-align:center}
+.podiumPlace {flex:1 1 0;max-width:230px;min-width:0}
+.podiumPlace[data-place="2"] {order:-1}
+.podiumPeople {display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:8px;margin:0 0 7px}
+.podiumPlayer {display:grid;justify-items:center;gap:4px;max-width:100%;font-size:clamp(14px,2.4vw,18px);line-height:1.15;overflow-wrap:anywhere}
+.podiumPlayer .figure {width:clamp(44px,9vw,76px);height:clamp(44px,9vw,76px);font-size:32px}
+.podiumStep {display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 2px 6px;box-sizing:border-box;border-radius:12px 12px 4px 4px}
+.podiumStep strong {font-size:clamp(24px,4vw,36px);line-height:1}
+.podiumStep span {font-weight:bold;font-size:clamp(12px,2vw,16px)}
+[data-place="1"] .podiumStep {height:112px;background:linear-gradient(#ffe8a2,#f2c65b);color:#58380b}
+[data-place="2"] .podiumStep {height:88px;background:linear-gradient(#e9edf7,#c5cee0);color:#35405a}
+[data-place="3"] .podiumStep {height:68px;background:linear-gradient(#f6dcc9,#e1b493);color:#563720}
+#showPodium {margin-top:14px}
+@media (prefers-reduced-motion:no-preference) {
+ .podiumPlace {animation:podiumRise .42s ease-out both}
+ @keyframes podiumRise {from {transform:translateY(12px);opacity:0} to {transform:none;opacity:1}}
+}
 .finalCard{max-width:700px;margin:auto}.finalCard h1{overflow-wrap:anywhere;margin-top:10px;font-size:32px}
 #alertBox,.problem{background:#ffefeb;color:#992d28;font-size:15px;padding:12px 16px;margin-top:14px;border-radius:12px;overflow-wrap:anywhere}
 #alertBox{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;width:min(500px,90%);box-shadow:0 6px 25px #35335322;text-align:center}
@@ -320,7 +337,7 @@ dialog ul{padding-left:22px}#summary{text-align:center}
  <div id="waiting"></div><button id="launch" data-ico="Play" class="primary">Spustiť súťaž</button></div>
  <div class="card rankPanel"><div class="space"><h2>V čakárni</h2><span class="badge" id="numPlayers"></span></div><div id="players" class="list"></div></div>
 </div></section>
-<section class="wrap pane" id="final" hidden><div class="card rankPanel finalCard"><div class="eyebrow" data-ico="Trophy">VÝSLEDKY SÚŤAŽE</div><h1 id="winner"></h1><div id="podium"></div><div class="list" id="finalList"></div><button id="endHome" class="primary" data-ico="House">Späť na úvod</button></div></section>
+<section class="wrap pane" id="final" hidden><div class="card rankPanel finalCard"><div class="eyebrow" data-ico="Trophy">VÝSLEDKY SÚŤAŽE</div><h1 id="winner"></h1><div id="podium" role="group" aria-label="Stupne víťazov"></div><h2>Celkové poradie</h2><div class="list" id="finalList"></div><button id="endHome" class="primary" data-ico="House">Späť na úvod</button></div></section>
 <dialog id="cameraBox" aria-labelledby="cameraTitle">
  <div class="subhead"><h2 id="cameraTitle">Naskenovať QR kód</h2><button class="icon flat" aria-label="Zavrieť" data-ico="X" data-close></button></div>
  <div id="viewfinder"><video id="camera" autoplay playsinline muted></video></div>
@@ -358,6 +375,7 @@ dialog ul{padding-left:22px}#summary{text-align:center}
   <div class="space"><h2 id="rankTitle">Poradie</h2><span id="statusCount"></span></div>
   <p id="rankCaption" hidden>Prvých päť podľa celkového počtu bodov</p>
   <div id="rankRows" class="list"></div>
+  <button type="button" class="primary" id="showPodium" hidden>Zobraziť pódium</button>
  </section>
  <div id="bottom" class="base"><span id="taskType"></span><button class="flat" id="restart" data-ico="RefreshCw">Nový tréning</button></div>
 </main>
@@ -13767,11 +13785,40 @@ function invite(){
  if(isHost&&inviteLink()){const qr=qrcode(0,'M');qr.addData(inviteLink());qr.make();$('qr').innerHTML=qr.createSvgTag({cellSize:6,margin:24,scalable:true})}
 }
 $('copy').onclick=async()=>{const link=inviteLink();try{await navigator.clipboard.writeText(link);notice('Odkaz na hru je skopírovaný.',true)}catch{prompt('Skopíruj tento odkaz',link)}};
+function rankedPlayers(rows){
+ let place=0;
+ return rows.map((player,index)=>{
+  if(index===0||rows[index-1].score!==player.score)place=index+1;
+  return {player,place};
+ });
+}
+function renderPodium(rows){
+ const podium=$('podium');
+ podium.replaceChildren();
+ let currentPlace=0,people;
+ for(const {player,place} of rankedPlayers(rows)){
+  if(place>3)break;
+  if(place!==currentPlace){
+   currentPlace=place;
+   const column=node('div','','podiumPlace');
+   column.dataset.place=String(place);
+   column.setAttribute('role','group');
+   column.setAttribute('aria-label',place+'. miesto');
+   people=node('div','','podiumPeople');
+   const step=node('div','','podiumStep');
+   step.append(node('strong',place+'.'),node('span',player.score+' b.'));
+   column.append(people,step);
+   podium.append(column);
+  }
+  const participant=node('div','','podiumPlayer');
+  participant.append(picture(player.avatar,place===1?'victory':'idle'),node('b',player.name));
+  people.append(participant);
+ }
+}
 function board(id,rows){
  const target=$(id),key=JSON.stringify([room.code,room.name,live.phase,rows]);if(target.dataset.key===key)return;target.dataset.key=key;
- target.replaceChildren();let rank=0;
- rows.forEach((p,i)=>{
-  if(!i||p.score!==rows[i-1].score)rank=i+1;
+ target.replaceChildren();
+ rankedPlayers(rows).forEach(({player:p,place:rank})=>{
   const line=node('div','','person'+(p.name===room.name?' me':''));
   if(id!=='players')line.append(node('span',rank+'.','pos'));
   line.append(picture(p.avatar,live.phase==='finished'&&rank===1?'victory':'idle'),node('span',p.name,'pname'));
@@ -13814,7 +13861,7 @@ function liveRound(){
  if(locked())$('answers').querySelectorAll('button').forEach(b=>b.disabled=true);
  if(isHost){
   if(task.type===1)$('answers').hidden=true;
-  btn.disabled=false;btn.textContent=end?(s.round===s.total?'Výsledky':'Ďalšie kolo'):'Ukončiť kolo'
+  btn.disabled=false;btn.textContent=end?(s.round===s.total?'Zobraziť pódium':'Ďalšie kolo'):'Ukončiť kolo'
  }else{
   $('reaction').hidden=false;
   const pose=end?(mine?.correct?'correct':'encourage'):mine?'waiting':'thinking';
@@ -13846,7 +13893,7 @@ function accept(s){
    expand(false);screen('final');
    const best=s.board.filter(p=>p.score===s.board[0].score);
    $('winner').textContent=best.length===1?'Víťazom je '+best[0].name:best.length?'Delené prvé miesto':'Súťaž sa skončila';
-   $('podium').replaceChildren(...best.slice(0,3).map(p=>picture(p.avatar,'victory',true)));
+   renderPodium(s.board);
    board('finalList',s.board);
    if(!isHost){storage.del(draftKey());if(lastPlayer()===room.code)storage.del('st-last-player')}
   }else liveRound();
@@ -13865,6 +13912,7 @@ function accept(s){
    $('rankTitle').textContent=betweenRounds?'Poradie po '+s.round+'. kole':'Poradie';
    $('rankCaption').hidden=!betweenRounds;
    $('statusCount').hidden=betweenRounds;
+   $('showPodium').hidden=!(isHost&&betweenRounds&&s.round===s.total);
   }
   panel.hidden=!isHost&&!betweenRounds;
   $('statusCount').textContent='Odovzdali '+s.board.filter(p=>p.submitted).length+' / '+s.board.length;
@@ -13926,6 +13974,9 @@ function liveConfirm(){
  if(locked()||!isReady())return;
  sendAction('submit',{round:live.round,answer:task.type===1?slots.map(o=>o.name):choice})
 }
+$('showPodium').onclick=()=>{
+ if(isHost&&live?.phase==='reveal'&&live.round===live.total)liveConfirm();
+};
 $('launch').onclick=()=>sendAction('next',{round:0});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&room&&!pending)schedule(0)});
 window.addEventListener('online',()=>{if(room&&!pending)schedule(0)});
