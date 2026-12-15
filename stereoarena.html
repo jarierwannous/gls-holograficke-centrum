@@ -12998,7 +12998,7 @@ function newTask(level,f,type,first=false,constrained=false){
 const cutBank = [[[12,0,5,17],[29,0,5],[12,0,8,20],[24,0,8,33],[29,0,8,32],[12,0,11,23],[24,0,11],[13,1,4,16],[28,1,4],[13,1,7,19],[25,1,7,34],[28,1,7,31],[13,1,10,22],[25,1,10],[14,2,3,15],[27,2,3],[14,2,6,18],[26,2,6,35],[27,2,6,30],[14,2,9,21],[26,2,9],[15,3,8,20],[32,3,8],[15,3,11,23],[27,3,11,24],[32,3,11,35],[16,4,7,19],[31,4,7],[16,4,10,22],[28,4,10,25],[31,4,10,34],[17,5,6,18],[30,5,6],[17,5,9,21],[29,5,9,26],[30,5,9,33],[11,6,18,23],[11,6,35],[10,7,19,22],[10,7,34],[9,8,20,21],[9,8,33],[17,12,27],[20,12,26,35],[20,12,27,30],[23,12,26],[16,13,28],[19,13,25,34],[19,13,28,31],[22,13,25],[15,14,29],[18,14,24,33],[18,14,29,32],[21,14,24],[20,15,30],[23,15,29,26],[23,15,30,33],[19,16,31],[22,16,28,25],[22,16,31,34],[18,17,32],[21,17,27,24],[21,17,32,35],[33,18,23],[34,19,22],[35,20,21],[33,24,27,30],[34,25,28,31],[35,26,29,32]],[[12,0,3,15],[27,0,3],[28,0,3],[29,0,3],[12,0,4,16],[27,0,4],[28,0,4],[29,0,4],[16,13,0,5],[15,14,0,5],[27,0,5],[28,0,5],[12,0,6,18],[35,24,0,6],[29,0,6,30],[12,0,7,19],[13,0,7,18],[34,24,0,7],[29,0,7,31],[13,0,8,19],[14,0,8,18],[25,0,8,34],[26,0,8,35],[27,0,8,30],[28,0,8,31],[12,0,9,21],[24,0,9],[25,0,9],[26,0,9],[12,0,10,22],[24,0,10],[25,0,10],[26,0,10],[13,0,11,22],[14,0,11,21],[25,0,11],[26,0,11],[13,1,3,15],[27,1,3],[28,1,3],[29,1,3],[12,1,4,17],[15,14,1,4],[27,1,4],[29,1,4],[13,1,5,17],[27,1,5],[28,1,5],[29,1,5],[12,1,6,19],[13,1,6,18],[35,25,1,6],[28,1,6,30],[12,1,7,20],[14,1,7,18],[24,1,7,33],[26,1,7,35],[27,1,7,30],[29,1,7,32],[13,1,8,20],[14,1,8,19],[25,1,8,33],[32,28,1,8],[13,1,9,21],[24,1,9],[25,1,9],[26,1,9],[23,12,1,10],[14,1,10,21],[24,1,10],[26,1,10],[13,1,11,23],[24,1,11],[25,1,11],[26,1,11],[12,2,3,17],[13,2,3,16],[28,2,3],[29,2,3],[14,2,4,16],[27,2,4],[28,2,4],[29,2,4],[14,2,5,17],[27,2,5],[28,2,5],[29,2,5],[12,2,6,20],[13,2,6,19],[24,2,6,33],[25,2,6,34],[28,2,6,31],[29,2,6,32],[13,2,7,20],[14,2,7,19],[26,2,7,34],[31,27,2,7],[14,2,8,20],[26,2,8,33],[32,27,2,8],[23,12,2,9],[22,13,2,9],[24,2,9],[25,2,9],[14,2,10,22],[24,2,10],[25,2,10],[26,2,10],[14,2,11,23],[24,2,11],[25,2,11],[26,2,11],[15,3,6,18],[30,3,6],[31,3,6],[32,3,6],[15,3,7,19],[30,3,7],[31,3,7],[32,3,7],[19,16,3,8],[18,17,3,8],[30,3,8],[31,3,8],[15,3,9,21],[26,27,3,9],[32,3,9,33],[15,3,10,22],[16,3,10,21],[25,27,3,10],[32,3,10,34],[16,3,11,22],[17,3,11,21],[28,3,11,25],[29,3,11,26],[30,3,11,33],[31,3,11,34],[16,4,6,18],[30,4,6],[31,4,6],[32,4,6],[15,4,7,20],[18,17,4,7],[30,4,7],[32,4,7],[16,4,8,20],[30,4,8],[31,4,8],[32,4,8],[15,4,9,22],[16,4,9,21],[26,28,4,9],[31,4,9,33],[15,4,10,23],[17,4,10,21],[27,4,10,24],[29,4,10,26],[30,4,10,33],[32,4,10,35],[11,4,16,23],[11,4,17,22],[24,11,4,28],[11,4,31,35],[15,5,6,20],[16,5,6,19],[31,5,6],[32,5,6],[17,5,7,19],[30,5,7],[31,5,7],[32,5,7],[17,5,8,20],[30,5,8],[31,5,8],[32,5,8],[15,5,9,23],[16,5,9,22],[27,5,9,24],[28,5,9,25],[31,5,9,34],[32,5,9,35],[10,5,16,23],[10,5,17,22],[25,10,5,29],[10,5,30,34],[11,5,17,23],[24,11,5,29],[11,5,30,35],[9,6,18,21],[9,6,33],[9,6,34],[9,6,35],[10,6,18,22],[10,6,33],[10,6,34],[10,6,35],[11,6,19,22],[11,6,20,21],[11,6,33],[11,6,34],[9,7,19,21],[9,7,33],[9,7,34],[9,7,35],[23,10,7,18],[10,7,20,21],[10,7,33],[10,7,35],[11,7,19,23],[11,7,33],[11,7,34],[11,7,35],[23,9,8,18],[22,9,8,19],[9,8,34],[9,8,35],[10,8,20,22],[10,8,33],[10,8,34],[10,8,35],[11,8,20,23],[11,8,33],[11,8,34],[11,8,35],[15,12,27],[15,12,28],[15,12,29],[16,12,27],[16,12,28],[16,12,29],[17,12,28],[17,12,29],[18,12,26,33],[32,18,12,27],[19,12,26,34],[31,19,12,27],[20,12,24,33],[20,12,25,34],[20,12,28,31],[20,12,29,32],[21,12,24],[21,12,25],[21,12,26],[22,12,24],[22,12,25],[22,12,26],[23,12,24],[23,12,25],[15,13,27],[15,13,28],[15,13,29],[16,13,27],[16,13,29],[17,13,27],[17,13,28],[17,13,29],[18,13,25,33],[32,18,13,28],[19,13,24,33],[19,13,26,35],[19,13,27,30],[19,13,29,32],[35,20,13,25],[20,13,28,30],[21,13,24],[21,13,25],[21,13,26],[22,13,24],[22,13,26],[23,13,24],[23,13,25],[23,13,26],[15,14,27],[15,14,28],[16,14,27],[16,14,28],[16,14,29],[17,14,27],[17,14,28],[17,14,29],[18,14,25,34],[18,14,26,35],[18,14,27,30],[18,14,28,31],[34,19,14,24],[19,14,29,31],[35,20,14,24],[20,14,29,30],[21,14,25],[21,14,26],[22,14,24],[22,14,25],[22,14,26],[23,14,24],[23,14,25],[23,14,26],[18,15,30],[18,15,31],[18,15,32],[19,15,30],[19,15,31],[19,15,32],[20,15,31],[20,15,32],[21,15,29,24],[35,21,15,30],[22,15,29,25],[34,22,15,30],[23,15,27,24],[23,15,28,25],[23,15,31,34],[23,15,32,35],[18,16,30],[18,16,31],[18,16,32],[19,16,30],[19,16,32],[20,16,30],[20,16,31],[20,16,32],[21,16,28,24],[35,21,16,31],[22,16,27,24],[22,16,29,26],[22,16,30,33],[22,16,32,35],[28,16,23,26],[33,31,16,23],[18,17,30],[18,17,31],[19,17,30],[19,17,31],[19,17,32],[20,17,30],[20,17,31],[20,17,32],[21,17,28,25],[21,17,29,26],[21,17,30,33],[21,17,31,34],[27,17,22,25],[34,32,17,22],[27,17,23,26],[33,32,17,23],[33,18,21],[34,18,21],[35,18,21],[33,18,22],[34,18,22],[35,18,22],[34,18,23],[35,18,23],[33,19,21],[34,19,21],[35,19,21],[33,19,22],[35,19,22],[33,19,23],[34,19,23],[35,19,23],[33,20,21],[34,20,21],[33,20,22],[34,20,22],[35,20,22],[33,20,23],[34,20,23],[35,20,23],[27,24,34,31],[27,24,35,32],[28,24,33,31],[28,24,34,32],[29,24,33,32],[34,25,27,30],[35,25,27,31],[33,25,28,30],[28,25,35,32],[29,25,33,31],[29,25,34,32],[35,26,27,30],[34,26,28,30],[35,26,28,31],[33,26,29,30],[34,26,29,31]],[[22,24,0,4,32,18],[23,25,0,5,31,18],[20,21,24,0,5,30],[16,14,0,6,31],[22,25,0,6,20],[14,0,10,34,20],[16,29,0,10,33,18],[15,29,0,11,35,20],[17,28,0,11,34,18],[23,25,1,3,17],[21,24,1,3,32,19],[22,25,1,4,31,19],[35,24,1,4,30],[23,26,1,5,30,19],[15,29,1,9,33,19],[16,28,1,10,34,19],[32,27,1,10,33],[15,28,1,11,21],[17,27,1,11,35,19],[23,26,2,3,32,18],[21,25,2,3,31,20],[12,2,4,31,18],[22,26,2,4,30,20],[22,12,2,8,34],[16,28,2,8,18],[15,28,2,9,34,20],[18,17,27,2,9,33],[16,27,2,10,35,20],[13,27,3,7,35,21],[23,12,27,3,8,33],[14,28,3,8,34,21],[13,28,3,9,23],[19,17,3,9,34],[12,27,4,6,35,22],[14,28,4,6,20],[13,28,4,7,34,22],[26,27,4,7,33],[14,29,4,8,33,22],[12,28,5,6,34,23],[14,29,5,6,35,21],[13,29,5,7,33,23],[15,5,7,34,21],[25,11,5,15,13],[11,5,31,19,21],[26,10,6,30,16,12],[25,11,6,31,17,12],[24,11,6,30,15,14],[26,9,7,30,15,13],[23,9,7,31,17],[25,10,7,31,16,13],[24,10,7,30,29],[24,11,7,32,17,13],[12,26,9,8,32,17],[25,9,8,31,15,14],[25,10,8,18,12],[24,10,8,32,16,14],[32,16,13,26,33],[35,22,13,29,30],[35,19,16,29,24],[27,32,19,22,26]]];
 const cutLetters='KLMNOPQRSTUVWX';
 const cutKinds=['Výber rezu','Zostavenie obvodu'];
-const cutLevels='Ľahká: jednoduché trojuholníky a štvoruholníky. Stredná: šikmé rezy a viac možností. Ťažká: päťuholníky a šesťuholníky. Pri zostavovaní umiestňuješ chýbajúce vrcholy na hrany sám.';
+const cutLevels='Ľahká: jednoduché trojuholníky a štvoruholníky. Stredná: nájdi chýbajúci vrchol alebo odhaľ geometrickú chybu v obrázku. Ťažká: päťuholníky a šesťuholníky. Pri zostavovaní umiestňuješ chýbajúce vrcholy na hrany sám.';
 const cutEdge=id=>edges[Math.floor(id/3)];
 const cutFraction=id=>['¼','½','¾'][id%3];
 function cutPosition(id){
@@ -13016,7 +13016,16 @@ function makeCut(boundary,level,kind){
  const ordered=shuffle(boundary),given=ordered.slice(0,3);
  const q={topic:'cuts',type:kind,f:0,level,marked:[...given]};
  let correct=boundary;
- if(kind===7){
+ if(level===1)q.singleVertex=true;
+ if(level===1&&kind===7){
+  const n=ordered[3],base=3*Math.floor(n/3);
+  const displaced=shuffle([base,base+1,base+2].filter(id=>id!==n))[0];
+  const bent=boundary.map(id=>id===n?displaced:id);
+  const [a,b,c,d]=boundary;
+  const crossed=[a,c,b,d];
+  q.polygons=shuffle([boundary,bent,crossed]);
+  correct=[q.polygons.indexOf(boundary)];
+ }else if(kind===7){
   const pool=shuffle(cutBank.flat()).filter(other=>other!==boundary);
   function likeness(other){
    const shared=given.filter(pt=>other.includes(pt)).length;
@@ -13025,7 +13034,7 @@ function makeCut(boundary,level,kind){
   const ranked=pool.map(poly=>({poly,rank:likeness(poly)})).sort((a,b)=>b.rank-a.rank);
   q.polygons=shuffle([boundary,...ranked.slice(0,level===2?3:2).map(row=>row.poly)]);
   correct=[q.polygons.indexOf(boundary)];
- }else if(level<2){
+ }else if(level===0){
   const extras=shuffle(edges.map((_,i)=>i).filter(i=>!boundary.some(pt=>Math.floor(pt/3)===i)))
    .slice(0,level===0?1:3).map(i=>3*i+Math.floor(Math.random()*3));
   q.marked.push(...shuffle([...ordered.slice(3),...extras]));
@@ -13034,7 +13043,7 @@ function makeCut(boundary,level,kind){
 }
 function buildCuts(cfg){
  const bags=new Map();
- for(const level of cfg.levels)bags.set(level,shuffle(cutBank[level]));
+ for(const level of cfg.levels)bags.set(level,shuffle(level===1?cutBank[level].filter(poly=>poly.length===4):cutBank[level]));
  const used=new Set(),tasks=[];
  let levelsLeft=[],kindsLeft=[];
  for(let i=0;i<cfg.count;i++){
@@ -13057,8 +13066,8 @@ function unpackCut(q,solution){
 }
 function cutModelPoints(){
  let ids=task.q.marked.slice();
- if(task.type===8&&task.c.level===2){
-  const extra=revealed&&showExample?task.correct:choice;
+ if((task.type===8&&task.c.level===2)||task.q.singleVertex){
+  const extra=cutPolygon();
   for(const id of extra||[])if(!ids.includes(id))ids.push(id);
  }
  task.ids=ids;task.c.P={...V};
@@ -13070,6 +13079,26 @@ function cutPolygon(){
  if(!selected)return [];
  return task.type===7?(task.q.polygons[selected[0]]||[]):selected;
 }
+function diagnoseCut(poly){
+ const truth=task.type===7?task.q.polygons[task.correct[0]]:task.correct;
+ if(!poly.length||cutCycle(poly,truth))return null;
+ const n=truth.find(id=>!task.q.marked.includes(id));
+ const wrong=poly.find(id=>!truth.includes(id));
+ const segments=poly.map((a,i)=>[a,poly[(i+1)%poly.length]]);
+ const onFace=([a,b])=>faces.find(f=>[...cutEdge(a),...cutEdge(b)].every(v=>f.includes(v)));
+ if(wrong!==undefined&&cutEdge(wrong)!==cutEdge(n))return {msg:'Vrchol N patrí na hranu '+cutEdge(n)+'.',lines:segments.filter(s=>s.includes(wrong))};
+ const diagonals=segments.filter(s=>!onFace(s));
+ if(diagonals.length)return {msg:'Zvýraznená spojnica vedie vnútrom kocky. Každá strana rezu musí ležať v jednej stene.',lines:diagonals};
+ for(let i=0;i<2;i++){
+  const a=segments[i],b=segments[i+2];
+  if(!b)continue;
+  const f=onFace(a),g=onFace(b);
+  if(!f||!g||[...f].some(v=>g.includes(v)))continue;
+  const dir=s=>sub(allCutPoints[s[1]],allCutPoints[s[0]]);
+  if(Math.hypot(...cross(dir(a),dir(b)))>1e-8)return {msg:'Vrchol N je na správnej hrane, ale v nesprávnej polohe. Zvýraznené strany na protiľahlých stenách musia byť rovnobežné.',lines:[a,b]};
+ }
+ return {msg:'Skontroluj polohu vrcholu N a poradie bodov po obvode.',lines:segments.filter(s=>s.includes(wrong))};
+}
 function traceCut(pr,shape,stroke,colored){
  const pts=cutPolygon().map(id=>pr(allCutPoints[id]));
  const solved=revealed&&(showExample||historyLog[index]?.ok);
@@ -13078,19 +13107,26 @@ function traceCut(pr,shape,stroke,colored){
  if(task.type===8)cutPolygon().forEach(id=>{const i=task.ids.indexOf(id);if(i>=0)colored[cutLetters[i]]=solved?2:1});
  if(pts.length<2)return;
  const closed=task.type===7||revealed;
- if(closed&&pts.length>=3){shape(pts,true);ctx.fillStyle=color+'45';ctx.fill()}
+ if(closed&&pts.length>=3&&(!task.q.singleVertex||solved)){shape(pts,true);ctx.fillStyle=color+'45';ctx.fill()}
  stroke(pts,color,3.8,[],closed);
+ if(task.q.singleVertex&&revealed&&!showExample&&task.correct){
+  const issue=diagnoseCut(cutPolygon());
+  for(const s of issue?.lines||[])stroke(s.map(id=>pr(allCutPoints[id])),'#bd3e18',5,[7,3]);
+ }
  if(!closed&&pts.length>=3)stroke([pts.at(-1),pts[0]],color,2,[4,5]);
 }
 function cutThumbnail(poly){
  const point=p=>{const [x,y,z]=sub(p,O);return [54+26*(.84*x+.54*y),49+26*(.24*x-.37*y-.90*z)].map(v=>v.toFixed(2)).join(',')};
  const wire=edges.map(e=>'<polyline points="'+[...e].map(i=>point(V[i])).join(' ')+'"/>').join('');
  const dots=task.q.marked.slice(0,3).map(id=>{const [x,y]=point(allCutPoints[id]).split(',');return '<circle cx="'+x+'" cy="'+y+'" r="2.6" fill="#40257e"/>'}).join('');
- return '<svg viewBox="0 0 108 98" aria-hidden="true"><g fill="none" stroke="#9d9abc">'+wire+'</g><polygon points="'+poly.map(id=>point(allCutPoints[id])).join(' ')+'" fill="#a28ae878" stroke="#6747bf" stroke-width="2"/>'+dots+'</svg>';
+ return '<svg viewBox="0 0 108 98" aria-hidden="true"><g fill="none" stroke="#9d9abc">'+wire+'</g><polygon points="'+poly.map(id=>point(allCutPoints[id])).join(' ')+'" fill="'+(task.q.singleVertex?'none':'#a28ae878')+'" stroke="#6747bf" stroke-width="2"/>'+dots+'</svg>';
 }
 let selectedCutEdge=0,selectedCutFraction=1;
 function addCutPoint(id){
  if(revealed||locked()||choice.includes(id))return;
+ if(task.q.singleVertex&&!task.q.marked.includes(id)&&choice.some(pt=>!task.q.marked.includes(pt))){
+  const i=choice.findIndex(pt=>!task.q.marked.includes(pt));choice[i]=id;refresh();return;
+ }
  if(choice.some(pt=>cutEdge(pt)===cutEdge(id)))return warn('Na tejto hrane už máš vrchol. Posledné kroky môžeš vrátiť.');
  choice.push(id);refresh();
 }
@@ -13101,7 +13137,7 @@ function renderCutAnswers(){
   panel.innerHTML='<div class="cutOptions">'+q.polygons.map((poly,i)=>'<button data-option="'+i+'" aria-pressed="'+choice.includes(i)+'" class="'+(choice.includes(i)?'selected':'')+'">'+cutThumbnail(poly)+'Rez '+(i+1)+'</button>').join('')+'</div>';
   for(const b of panel.querySelectorAll('button'))b.onclick=()=>choose(Number(b.dataset.option));
  }else{
-  const hard=q.level===2;
+  const hard=q.level===2||q.singleVertex;
   panel.innerHTML='<div class="cutPointButtons">'+q.marked.map((id,i)=>'<button aria-pressed="'+choice.includes(id)+'" data-pt="'+id+'" class="'+(choice.includes(id)?'selected':'')+'">'+cutLetters[i]+'</button>').join('')+'</div>';
   panel.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>addCutPoint(Number(b.dataset.pt)));
   if(hard&&!revealed){
@@ -13112,7 +13148,7 @@ function renderCutAnswers(){
    const from=edges[selectedCutEdge][0],lab=node('label','Od bodu '+from+' '),part=document.createElement('select');part.id='cutFraction';
    ['¼','½','¾'].forEach((f,i)=>part.add(new Option(f,i)));part.value=String(selectedCutFraction);
    part.onchange=()=>selectedCutFraction=Number(part.value);lab.append(part);controls.append(lab);
-   const put=node('button','Pridať bod');put.id='putCut';put.onclick=()=>addCutPoint(selectedCutEdge*3+selectedCutFraction);controls.append(put);panel.append(controls);
+   const put=node('button',q.singleVertex?'Umiestniť N':'Pridať bod');put.id='putCut';put.onclick=()=>addCutPoint(selectedCutEdge*3+selectedCutFraction);controls.append(put);panel.append(controls);
   }
   const path=node('p',choice.length?'Tvoj obvod: '+choice.map(id=>cutName(task,id)).join(' → '):'Vyber prvý bod.','cutPath');panel.append(path);
   if(!revealed){const undo=node('button','Späť o bod','flat');undo.disabled=!choice.length;undo.onclick=()=>{if(!locked()){choice.pop();refresh()}};panel.append(undo)}
@@ -13125,6 +13161,10 @@ function renderCutAnswers(){
 }
 function cutExplanation(){
  const boundary=task.type===7?task.q.polygons[task.correct[0]]:task.correct;
+ if(task.q.singleVertex&&choice.length){
+  const poly=task.type===7?task.q.polygons[choice[0]]:choice;
+  const issue=diagnoseCut(poly);if(issue)return issue.msg;
+ }
  const summary='Rovina KLM pretína kocku na hranách '+boundary.map(cutEdge).join(', ')+'.';
  if(task.type===7||!choice.length||cutCycle(choice,boundary))return summary;
  const extra=choice.find(id=>!boundary.includes(id));
@@ -13396,6 +13436,7 @@ function pairRules(t){
  return lines.join('')+(t.interior?'<span>'+extra+'</span>':'')
 }
 function ask(t){
+ if(t.q?.singleVertex)return t.type===7?['Ktorý obvod je skutočným rezom kocky?','Všetky tri možnosti obsahujú K, L a M. Vyber obrázok a preskúmaj ho na kocke.']:['Nájdi vrchol N a zostroj obvod rezu.','Spájaj body po obvode. Keď prídeš k N, vyber jeho hranu a polohu od označeného konca.'];
  if(t.cut)return t.type===7?['Ktorý rez prechádza bodmi K, L a M?','Zvoľ obrázok a preskúmaj vybraný rez na kocke.']:['Zostroj obvod rezu rovinou KLM.',t.c.level===2?'Zvoľ body K, L a M aj ďalšie vrcholy v poradí po obvode. Nový vrchol pridaj výberom hrany a zlomku jej dĺžky.':'Vyber body v poradí po obvode. Posledný bod sa pri odovzdaní spojí s prvým.'];
  const {a,b,type,f,r,claim,missing,wrong,c}=t,A=mark(a?.name||''),B=b?mark(b.name,1):'';
  const noun=f===2?'roviny':'priamky',plane=f!==0;
@@ -13463,7 +13504,7 @@ function fig(f,i){
  const paths=[['M5 23 14 5 M17 23 26 5','M5 5 26 23 M26 5 5 23','M3 19 27 9 M10 3 14 10 M17 17 21 25','M4 20 26 8'],['M2 19 10 11 30 11 22 19Z M9 5 26 5','M2 18 10 10 30 10 22 18Z M16 3 16 24','M2 19 10 9 30 9 22 19Z M7 14 25 14'],['M3 12 10 5 28 5 21 12Z M3 23 10 16 28 16 21 23Z','M2 18 10 10 30 10 22 18Z M12 4 20 8 20 24 12 20Z','M3 19 10 9 28 9 21 19Z']];
  return '<svg class="fig" aria-hidden="true" viewBox="0 0 32 28" fill="none" stroke="#7662da" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"><path d="'+paths[f][i]+'"/></svg>'
 }
-function isReady(){if(task.cut)return task.type===7?choice.length===1:choice.length>=3;return task.type===1?slots.every((o,i)=>allowedObject(task,o,i))&&!partial.length:choice.length>0}
+function isReady(){if(task.cut)return task.type===7?choice.length===1:(task.q.singleVertex?choice.length===4:choice.length>=3);return task.type===1?slots.every((o,i)=>allowedObject(task,o,i))&&!partial.length:choice.length>0}
 function renderAnswers(){
  if(task.cut)return renderCutAnswers();
  const {f,type,c,options,correct=[]}=task,ans=$('answers'),focus=document.activeElement?.id;
@@ -13526,7 +13567,7 @@ function tapCube(p){
   if(task.type===7)return;
   const point=hitPoint(p),idx=cutLetters.indexOf(point);
   if(point&&idx>=0&&idx<task.ids.length)return addCutPoint(task.ids[idx]);
-  if(task.c.level===2){
+  if(task.c.level===2||task.q.singleVertex){
    const nearest=edgeHits.filter(edge=>glass||!edge.back).sort((a,b)=>segDist(p,...a.pts)-segDist(p,...b.pts))[0];
    if(nearest&&segDist(p,...nearest.pts)<16){selectedCutEdge=nearest.i;renderCutAnswers()}
   }
@@ -13605,7 +13646,7 @@ function check(){
  }
  if(!isReady())return;
  const result=grade();historyLog.push(result);score+=result.points;streak=result.ok?streak+1:0;
- revealed=true;showExample=!result.ok;
+ revealed=true;showExample=!result.ok&&!task.q?.singleVertex;
  $('tip').hidden=$('hintBtn').hidden=$('message').hidden=true;
  $('confirm').innerHTML=(index===session.length-1?'Výsledky':'Ďalšia úloha')+ico('ArrowRight');
  renderAnswers();updateStats();showResult();
@@ -14076,7 +14117,7 @@ function liveRound(){
  session[index]=unpack(s.task,s.solution);historyLog=[];openRound();
  if(previous)cam=previous;
  if(!isHost)restoreAnswer();
- revealed=end;showExample=end&&!mine?.correct;
+ revealed=end;showExample=end&&!mine?.correct&&(!mine||!task.q?.singleVertex);
  $('roomTag').textContent='Hra '+room.code;$('roundTag').textContent='Kolo '+s.round+' / '+s.total;
  renderAnswers();
  const btn=$('confirm');
