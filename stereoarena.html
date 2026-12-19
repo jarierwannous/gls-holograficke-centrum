@@ -270,7 +270,7 @@ dialog ul{padding-left:22px}#summary{text-align:center}
 .cutPointButtons,.cutPlacement{display:flex;flex-wrap:wrap;gap:6px}.cutPointButtons button{min-width:44px;min-height:44px}
 .cutPlacement label,.cutAnswers details{font-size:15px}.cutPath{overflow-wrap:anywhere;font-weight:bold}.cutAnswers summary{cursor:pointer;padding:7px 0}
 </style><script src="./areny.js" data-arena="stereoarena" defer></script>
-<style>#lobbyIdentity{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));align-items:end;gap:12px;margin:16px 0;padding:14px;border:1px solid #9c93bb;border-radius:12px}#lobbyIdentity label{display:grid;gap:4px;text-align:left}#lobbyIdentity input,#lobbyIdentity select{max-width:100%;width:100%;min-height:44px;box-sizing:border-box;font:inherit}#lobbyIdentity [role=status]{grid-column:1/-1}#lobbyIdentity img{max-height:70px;object-fit:contain}</style></head>
+<style>#lobbyIdentity{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));align-items:end;gap:12px;margin:16px 0;padding:14px;border:1px solid #9c93bb;border-radius:12px}#lobbyIdentity label{display:grid;gap:4px;text-align:left}#lobbyIdentity input,#lobbyIdentity select{max-width:100%;width:100%;min-height:44px;box-sizing:border-box;font:inherit}#lobbyIdentity [role=status]{grid-column:1/-1}#lobbyIdentity img{max-height:70px;object-fit:contain}</style><style>.parallelGuide{border:1px solid #b6cec8;border-radius:12px;padding:10px 12px;background:#f2faf7}.parallelGuide summary{cursor:pointer;font-weight:700;min-height:32px}.guideRow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}.guideRow strong{min-width:64px}.guideRow button{min-width:44px;min-height:44px}.guideRow button[aria-pressed=true]{background:#146b60;color:white}.parallelGuide p{margin:8px 0}</style><style>#stage.cutPicking .stageBottom .hint{display:block;font-weight:650;line-height:1.15}</style><style>@media(min-width:821px){#stage.hard.cutPicking #legend{bottom:68px}}</style></head>
 <body>
 <svg style="display:none" aria-hidden="true"><symbol id="iBox" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol><symbol id="iCircleHelp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol><symbol id="iSlidersHorizontal" viewBox="0 0 24 24"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></symbol><symbol id="iStar" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol><symbol id="iFlame" viewBox="0 0 24 24"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></symbol><symbol id="iRotateCcw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="iMaximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol><symbol id="iMinimize" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></symbol><symbol id="iPlus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol><symbol id="iMinus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="iRotate3d" viewBox="0 0 24 24"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2"/><path d="m15.194 13.707 3.814 1.86-1.86 3.814"/><path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4"/></symbol><symbol id="iLayers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol><symbol id="iGraduationCap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol><symbol id="iX" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="iCheck" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="iArrowRight" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="iLightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol><symbol id="iUndo2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></symbol><symbol id="iTrophy" viewBox="0 0 24 24"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"/><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"/><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/></symbol><symbol id="iRefreshCw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol><symbol id="iChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="iMousePointer2" viewBox="0 0 24 24"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"/></symbol><symbol id="iEye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="iEyeOff" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol><symbol id="iMove3d" viewBox="0 0 24 24"><path d="M5 3v16h16"/><path d="m5 19 6-6"/><path d="m2 6 3-3 3 3"/><path d="m18 16 3 3-3 3"/></symbol><symbol id="iLock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="iLockOpen" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol><symbol id="iCheckCheck" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></symbol><symbol id="iTriangleAlert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="iCircleCheck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="iCircleX" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol><symbol id="iArrowLeft" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="iInfo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="iTarget" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="iPlay" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol><symbol id="iVolume2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol><symbol id="iVolumeX" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></symbol><symbol id="iTimer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></symbol><symbol id="iMonitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol><symbol id="iUsers" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol><symbol id="iHouse" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="iLogOut" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol><symbol id="iCopy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol><symbol id="iQrCode" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></symbol><symbol id="iDoorOpen" viewBox="0 0 24 24"><path d="M11 20H2"/><path d="M11 4.562v16.157a1 1 0 0 0 1.242.97L19 20V5.562a2 2 0 0 0-1.515-1.94l-4-1A2 2 0 0 0 11 4.561z"/><path d="M11 4H8a2 2 0 0 0-2 2v14"/><path d="M14 12h.01"/><path d="M22 20h-3"/></symbol><symbol id="iClock3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></symbol><symbol id="iTrash2" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol><symbol id="iSend" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol><symbol id="iArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="iKeyRound" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></symbol></svg>
 <header><div class="wrap head">
@@ -416,7 +416,7 @@ dialog ul{padding-left:22px}#summary{text-align:center}
 <p>Body E, F, G, H ležia nad A, B, C, D. V téme Vzájomná poloha je na ťažkej úrovni M stred hrany, N stred steny a S stred kocky. Presné umiestnenie nájdeš pod modelom.</p>
 <h3>Výber útvarov</h3><p>V úlohe Nájdi dvojicu vyber dva body priamky alebo tri body roviny, ktoré neležia na jednej priamke. Môžeš sa dotknúť aj priamo hrany alebo steny. Tlačidlá s názvami bodov sú rovnocenné s výberom v kocke.</p>
 <p>Na strednej úrovni má každý útvar svoj určený vrchol. Na ťažkej úrovni prechádzajú útvary dvoma rôznymi bodmi z trojice M, N, S. Priamka nesmie obsahovať hranu kocky a rovina nesmie obsahovať celú stenu. Bod nemusí byť priamo v názve útvaru. Napríklad priamka AG prechádza stredom S.</p>
-<h3>Rezy kocky</h3><p>Rovinu určujú tri body K, L a M. Pri skladaní obvodu začni v ľubovoľnom vrchole a postupuj po susedných stenách v jednom alebo druhom smere. Na ťažkej úrovni vyber hranu aj polohu bodu na nej.</p><h3>Skóre</h3><p>Za správnu odpoveď získaš 100 bodov. Pri hľadaní všetkých možností sa za každú nesprávnu voľbu odpočíta jedna správna. Minimum je nula. Pomôcka je bez straty bodov.</p>
+<h3>Rezy kocky</h3><p>Rovinu určujú tri body K, L a M. Pri skladaní obvodu začni v ľubovoľnom vrchole a postupuj po susedných stenách v jednom alebo druhom smere. Body vyberaj priamo na kocke. Chýbajúci vrchol pridáš ťuknutím na hranu a na jednu z troch značiek. Pri vhodnom rozložení bodov môžeš použiť pomocnú rovnobežku.</p><h3>Skóre</h3><p>Za správnu odpoveď získaš 100 bodov. Pri hľadaní všetkých možností sa za každú nesprávnu voľbu odpočíta jedna správna. Minimum je nula. Pomôcka je bez straty bodov.</p>
 <h3>Triedna súťaž</h3><p>Učiteľ sa prihlási účtom centra a založí hru. Žiaci použijú fotoaparát telefónu alebo tlačidlo Naskenovať QR kód. Môžu aj ručne zadať šesť číslic. Učiteľ môže v čakárni QR kód zväčšiť. Odpoveď sa dá odovzdať raz za kolo. Po návrate do rovnakého prehliadača použi tlačidlo Pokračovať v hre. Ďalšie kolo spúšťa učiteľ.</p><p class="small">Stereo aréna · Tréning a triedna súťaž</p></dialog>
 <dialog id="summary"><div class="award" data-ico="Trophy"></div><h2>Tréning dokončený</h2><div id="total"></div><div class="report" id="report"></div><button class="primary" id="more">Ďalší tréning</button><button id="again" data-ico="SlidersHorizontal">Zmeniť nastavenia</button></dialog>
 <script src="./config.js"></script>
@@ -13060,7 +13060,12 @@ function unpackCut(q,solution){
  const indices=(v,min,max)=>Array.isArray(v)&&v.length>=min&&v.length<=max&&new Set(v).size===v.length&&v.every(i=>Number.isInteger(i)&&i>=0&&i<36);
  if(![7,8].includes(q.type)||![0,1,2].includes(q.level)||!indices(q.marked,3,10)||
     (q.type===7&&(!Array.isArray(q.polygons)||q.polygons.length<2||q.polygons.length>4||!q.polygons.every(v=>indices(v,3,6)))))throw Error('Neplatné zadanie rezu.');
- const t={q,type:q.type,cut:true,c:{level:q.level,P:{...V},names:Object.keys(V)}};
+ const given=q.marked.slice(0,3).map(id=>allCutPoints[id]);
+ const canGuide=q.type===8&&q.level>0&&given.some((through,i)=>{
+  const a=given[(i+1)%3],b=given[(i+2)%3];
+  return a.some((v,axis)=>(v===0||v===2)&&b[axis]===v&&through[axis]===2-v);
+ });
+ const t={q,type:q.type,canGuide,cut:true,c:{level:q.level,P:{...V},names:Object.keys(V)}};
  if(solution)t.correct=solution.correct;
  return t;
 }
@@ -13099,7 +13104,74 @@ function diagnoseCut(poly){
  }
  return {msg:'Skontroluj polohu vrcholu N a poradie bodov po obvode.',lines:segments.filter(s=>s.includes(wrong))};
 }
+function guideCoords(pair,through){
+ const coords=id=>allCutPoints[task.q.marked['KLM'.indexOf(id)]];
+ const a=coords(pair[0]),b=coords(pair[1]),m=coords(through),v=sub(b,a);
+ let start=-Infinity,end=Infinity;
+ for(let i=0;i<3;i++){
+  if(Math.abs(v[i])<1e-8)continue;
+  const x=-m[i]/v[i],y=(2-m[i])/v[i];
+  start=Math.max(start,Math.min(x,y));end=Math.min(end,Math.max(x,y));
+ }
+ return {a,b,m,v,start,end};
+}
+function drawEdgeChoices(pr,stroke){
+ task.edgeChoices=[];
+ if(revealed||locked()||!Number.isInteger(task.pickEdge))return;
+ const edge=edgeHits.find(e=>e.i===task.pickEdge);
+ if(!edge||(!glass&&edge.back))return;
+ stroke(edge.pts,'#327282',3);
+ for(let offset=0;offset<3;offset++){
+  const id=edge.i*3+offset,p=pr(allCutPoints[id]);
+  task.edgeChoices.push({id,p});
+  ctx.beginPath();ctx.arc(p[0],p[1],5.5,0,2*Math.PI);
+  ctx.fillStyle='white';ctx.fill();ctx.strokeStyle='#236474';ctx.lineWidth=2;ctx.stroke();
+ }
+}
+function drawGuide(pr,stroke){
+ drawEdgeChoices(pr,stroke);
+ task.guideHits=[];const guide=task.guide;if(!guide?.pair)return;
+ const coord=id=>allCutPoints[task.q.marked['KLM'.indexOf(id)]];
+ stroke([...guide.pair].map(id=>pr(coord(id))),'#16796c',3);
+ if(!guide.through)return;
+ const {m,v,start,end}=guideCoords(guide.pair,guide.through);
+ const pt=t=>pr(add(m,mul(v,t)));
+ const pad=.22/Math.hypot(...v);
+ stroke([pt(start-pad),pt(end+pad)],'#bd570c',3,[7,4]);
+ for(const t of [start,end]){
+  const pos=add(m,mul(v,t));
+  const id=allCutPoints.findIndex(x=>Math.hypot(...sub(x,pos))<1e-7);
+  if(id<0||task.q.marked.includes(id))continue;
+  const p=pr(pos);task.guideHits.push({id,p});
+  ctx.beginPath();ctx.arc(p[0],p[1],6,0,2*Math.PI);ctx.fillStyle='white';ctx.fill();ctx.strokeStyle='#bd570c';ctx.lineWidth=2;ctx.stroke();
+ }
+}
+function guideControls(panel){
+ const g=task.guide??={pair:'',through:'',open:false};
+ const box=document.createElement('details');box.className='parallelGuide';box.open=g.open;
+ box.ontoggle=()=>{if(box.isConnected)g.open=box.open};
+ box.append(node('summary','Pomocné čiary'));
+ box.append(node('p','Vyber úsečku. Potom zvoľ bod, cez ktorý povedieš rovnobežku.'));
+ function buttons(label,values,key){
+  const row=node('div','','guideRow');row.append(node('strong',label));
+  for(const v of values){
+   const b=node('button',v);b.type='button';b.setAttribute('aria-pressed',String(g[key]===v));
+   b.disabled=!g.pair&&key==='through';
+   b.onclick=()=>{g[key]=v;g.open=true;if(key==='pair')g.through='';saveDraft();renderCutAnswers();draw()};
+   row.append(b);
+  }box.append(row);
+ }
+ buttons('Úsečka',['KL','KM','LM'],'pair');
+ buttons('Cez bod',['K','L','M'],'through');
+ if(g.pair){
+  const clear=node('button','Zmazať pomocné čiary');clear.onclick=()=>{task.guide={open:true};saveDraft();renderCutAnswers();draw()};box.append(clear);
+ }
+ if(g.through)box.append(node('p','Čiarkovaná priamka je rovnobežná s '+g.pair+' a prechádza bodom '+g.through+'. Ťuknutím na vyznačený priesečník ho pridáš do obvodu. Bod môžeš vybrať aj priamo na hrane.'));
+ panel.prepend(box);
+}
+
 function traceCut(pr,shape,stroke,colored){
+ if(task.type===8)drawGuide(pr,stroke);
  const pts=cutPolygon().map(id=>pr(allCutPoints[id]));
  const solved=revealed&&(showExample||historyLog[index]?.ok);
  const color=solved?'#087d69':'#703bd1';
@@ -13138,8 +13210,14 @@ function renderCutAnswers(){
   for(const b of panel.querySelectorAll('button'))b.onclick=()=>choose(Number(b.dataset.option));
  }else{
   const hard=q.level===2||q.singleVertex;
+  const manualOpen=task.manualPanel?.open===true;
   panel.innerHTML='<div class="cutPointButtons">'+q.marked.map((id,i)=>'<button aria-pressed="'+choice.includes(id)+'" data-pt="'+id+'" class="'+(choice.includes(id)?'selected':'')+'">'+cutLetters[i]+'</button>').join('')+'</div>';
   panel.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>addCutPoint(Number(b.dataset.pt)));
+  const manual=document.createElement('details');
+  manual.open=manualOpen;
+  manual.append(node('summary','Vybrať body zo zoznamu'),panel.firstElementChild);
+  panel.append(manual);
+  task.manualPanel=manual;
   if(hard&&!revealed){
    const controls=node('div','','cutPlacement');
    const label=node('label','Hrana '),select=document.createElement('select');select.id='cutEdge';
@@ -13148,15 +13226,21 @@ function renderCutAnswers(){
    const from=edges[selectedCutEdge][0],lab=node('label','Od bodu '+from+' '),part=document.createElement('select');part.id='cutFraction';
    ['¼','½','¾'].forEach((f,i)=>part.add(new Option(f,i)));part.value=String(selectedCutFraction);
    part.onchange=()=>selectedCutFraction=Number(part.value);lab.append(part);controls.append(lab);
-   const put=node('button',q.singleVertex?'Umiestniť N':'Pridať bod');put.id='putCut';put.onclick=()=>addCutPoint(selectedCutEdge*3+selectedCutFraction);controls.append(put);panel.append(controls);
+   const put=node('button',q.singleVertex?'Umiestniť N':'Pridať bod');put.id='putCut';put.onclick=()=>addCutPoint(selectedCutEdge*3+selectedCutFraction);controls.append(put);manual.append(controls);
   }
   const path=node('p',choice.length?'Tvoj obvod: '+choice.map(id=>cutName(task,id)).join(' → '):'Vyber prvý bod.','cutPath');panel.append(path);
   if(!revealed){const undo=node('button','Späť o bod','flat');undo.disabled=!choice.length;undo.onclick=()=>{if(!locked()){choice.pop();refresh()}};panel.append(undo)}
  }
+ if(task.canGuide&&!revealed&&!locked())guideControls(panel);
  const info=document.createElement('details'),title=node('summary','Poloha vyznačených bodov');info.open=task.detailsOpen===true;
  info.append(title,node('p',q.marked.map((id,i)=>cutLetters[i]+' na '+cutEdge(id)+' ('+cutFraction(id)+' od '+cutEdge(id)[0]+')').join(' · ')));
  info.ontoggle=()=>{if(info.isConnected)task.detailsOpen=info.open};panel.append(info);
  for(const b of panel.querySelectorAll('button,select'))if(revealed||locked())b.disabled=true;
+ if(task.type===8){
+  const hint=document.querySelector('.stageBottom .hint');
+  if(!revealed&&!locked())hint.textContent=Number.isInteger(task.pickEdge)?'Ťukni na značku na hrane':'Ťukaj na body priamo na kocke';
+  else hint.textContent=config.rotate?'Ťahaním otáčaj kocku':'Otáčanie je uzamknuté';
+ }
  $('confirm').disabled=!revealed&&!isReady();
 }
 function cutExplanation(){
@@ -13436,6 +13520,10 @@ function pairRules(t){
  return lines.join('')+(t.interior?'<span>'+extra+'</span>':'')
 }
 function ask(t){
+ if(t.cut&&t.type===8){
+  if(t.q.level===0)return ['Zostroj obvod rezu rovinou KLM.','Ťukaj na vyznačené body priamo na kocke v poradí po obvode rezu.'];
+  return [t.q.singleVertex?'Nájdi vrchol N a zostroj obvod rezu.':'Zostroj obvod rezu rovinou KLM.','Ťukaj na body v poradí po obvode. Pre nový vrchol ťukni na hranu a potom na jednu z troch značiek.'+(t.canGuide?' Môžeš použiť aj pomocnú rovnobežku.':'')];
+ }
  if(t.q?.singleVertex)return t.type===7?['Ktorý obvod je skutočným rezom kocky?','Všetky tri možnosti obsahujú K, L a M. Vyber obrázok a preskúmaj ho na kocke.']:['Nájdi vrchol N a zostroj obvod rezu.','Spájaj body po obvode. Keď prídeš k N, vyber jeho hranu a polohu od označeného konca.'];
  if(t.cut)return t.type===7?['Ktorý rez prechádza bodmi K, L a M?','Zvoľ obrázok a preskúmaj vybraný rez na kocke.']:['Zostroj obvod rezu rovinou KLM.',t.c.level===2?'Zvoľ body K, L a M aj ďalšie vrcholy v poradí po obvode. Nový vrchol pridaj výberom hrany a zlomku jej dĺžky.':'Vyber body v poradí po obvode. Posledný bod sa pri odovzdaní spojí s prvým.'];
  const {a,b,type,f,r,claim,missing,wrong,c}=t,A=mark(a?.name||''),B=b?mark(b.name,1):'';
@@ -13456,6 +13544,7 @@ function ask(t){
  }
 }
 function hintText(){
+ if(task.canGuide)return 'Dve protiľahlé steny pretína rovina rezu v rovnobežných priamkach. Vyber dva body na jednej stene a cez bod na protiľahlej stene veď rovnobežku.';
  if(task.cut)return 'Každá strana rezu leží v jednej stene kocky. Začni dvoma bodmi v spoločnej stene a pokračuj na susednej stene.';
  const {f,type}=task;
  if(type===1&&task.second)return 'Každý útvar môžeš začať jeho zadaným bodom. Na priamku stačí ešte jeden bod, na rovinu ďalšie dva. Vyber ich tak, aby neležali na jednej priamke. Záleží na polohe útvaru, preto sa uzná aj iný správny zápis.';
@@ -13488,7 +13577,7 @@ function openRound(){
  const [title,desc]=ask(task);$('question').innerHTML=title;const rules=type===1&&!!task.second;
  $('instruction').classList.toggle('rules',rules);
  if(rules)$('instruction').innerHTML=desc;else $('instruction').textContent=desc;$('instruction').hidden=!desc;
- $('stage').classList.toggle('hard',c.level===2);$('legend').innerHTML=task.cut?'<span>K, L, M · body určujúce rovinu</span>':c.level===2?'<span>M · stred '+c.m+' &nbsp; N · stred '+c.f+' &nbsp; S · stred kocky</span>':'';
+ $('stage').classList.toggle('cutPicking',task.cut&&type===8);$('stage').classList.toggle('hard',c.level===2);$('legend').innerHTML=task.cut?'<span>K, L, M · body určujúce rovinu</span>':c.level===2?'<span>M · stred '+c.m+' &nbsp; N · stred '+c.f+' &nbsp; S · stred kocky</span>':'';
  $('taskType').textContent=task.cut?cutKinds[type-7]:types[type];$('stage').classList.toggle('picking',[1,3,4,5,6].includes(type));
  $('quiz').classList.toggle('short',type===0&&f!==1);
  document.querySelector('.hint').innerHTML=ico(config.rotate?'Rotate3d':'Lock')+(config.rotate?'Ťahaním otáčaj kocku':'Otáčanie je uzamknuté');
@@ -13565,11 +13654,20 @@ function tapCube(p){
  if(revealed||locked())return;
  if(task.cut){
   if(task.type===7)return;
+  if(task.type===8){
+   const targets=[...(task.edgeChoices||[]),...(task.guideHits||[])];
+   for(const [i,id] of task.q.marked.entries()){
+    const letter=cutLetters[i];
+    if(labels[letter])targets.push({id,p:points[letter]},{id,p:labels[letter]});
+   }
+   const best=targets.map(t=>({id:t.id,d:distanceTo(t.p,p)})).sort((a,b)=>a.d-b.d)[0];
+   if(best&&best.d<=17){task.pickEdge=null;addCutPoint(best.id);draw();return}
+  }
   const point=hitPoint(p),idx=cutLetters.indexOf(point);
   if(point&&idx>=0&&idx<task.ids.length)return addCutPoint(task.ids[idx]);
   if(task.c.level===2||task.q.singleVertex){
    const nearest=edgeHits.filter(edge=>glass||!edge.back).sort((a,b)=>segDist(p,...a.pts)-segDist(p,...b.pts))[0];
-   if(nearest&&segDist(p,...nearest.pts)<16){selectedCutEdge=nearest.i;renderCutAnswers()}
+   if(nearest&&segDist(p,...nearest.pts)<16){selectedCutEdge=nearest.i;task.pickEdge=nearest.i;renderCutAnswers();draw()}
   }
   return;
  }
@@ -14154,11 +14252,14 @@ function locked(){
 function draftKey(){return 'st-draft-'+room.token}
 function saveDraft(){
  if(!room||locked())return;
- storage.set(draftKey(),{round:live.round,choice,slots:slots.map(o=>o?.name||null),partial,activeSlot})
+ storage.set(draftKey(),{round:live.round,choice,slots:slots.map(o=>o?.name||null),partial,activeSlot,guide:task.canGuide?task.guide:undefined})
 }
 function restoreAnswer(){
  const saved=storage.get(draftKey()),ans=live.mine?.answer;
  if(!ans&&(live.phase!=='active'||saved?.round!==live.round))return;
+ if(task.canGuide&&saved?.round===live.round&&['KL','KM','LM'].includes(saved.guide?.pair)){
+  task.guide={pair:saved.guide.pair,through:['K','L','M'].includes(saved.guide.through)?saved.guide.through:'',open:saved.guide.open===true};
+ }
  if(task.type===1){
   const valid=n=>task.c.names.includes(n);
   slots=(ans||saved.slots).map(n=>n&&[...n].every(valid)?obj(task.c.P,n):null);
