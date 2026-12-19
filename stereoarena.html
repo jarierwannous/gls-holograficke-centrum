@@ -416,7 +416,7 @@ dialog ul{padding-left:22px}#summary{text-align:center}
 <p>Body E, F, G, H ležia nad A, B, C, D. V téme Vzájomná poloha je na ťažkej úrovni M stred hrany, N stred steny a S stred kocky. Presné umiestnenie nájdeš pod modelom.</p>
 <h3>Výber útvarov</h3><p>V úlohe Nájdi dvojicu vyber dva body priamky alebo tri body roviny, ktoré neležia na jednej priamke. Môžeš sa dotknúť aj priamo hrany alebo steny. Tlačidlá s názvami bodov sú rovnocenné s výberom v kocke.</p>
 <p>Na strednej úrovni má každý útvar svoj určený vrchol. Na ťažkej úrovni prechádzajú útvary dvoma rôznymi bodmi z trojice M, N, S. Priamka nesmie obsahovať hranu kocky a rovina nesmie obsahovať celú stenu. Bod nemusí byť priamo v názve útvaru. Napríklad priamka AG prechádza stredom S.</p>
-<h3>Rezy kocky</h3><p>Rovinu určujú tri body K, L a M. Pri skladaní obvodu začni v ľubovoľnom vrchole a postupuj po susedných stenách v jednom alebo druhom smere. Body vyberaj priamo na kocke. Chýbajúci vrchol pridáš ťuknutím na hranu a na jednu z troch značiek. Pri vhodnom rozložení bodov môžeš použiť pomocnú rovnobežku.</p><h3>Skóre</h3><p>Za správnu odpoveď získaš 100 bodov. Pri hľadaní všetkých možností sa za každú nesprávnu voľbu odpočíta jedna správna. Minimum je nula. Pomôcka je bez straty bodov.</p>
+<h3>Rezy kocky</h3><p>Rovinu určujú tri body K, L a M. Pri skladaní obvodu začni v ľubovoľnom vrchole a postupuj po susedných stenách v jednom alebo druhom smere. Body vyberaj priamo na kocke. Chýbajúci vrchol pridáš ťuknutím na hranu a na jednu z troch značiek. Pri vhodnom rozložení bodov môžeš použiť pomocnú rovnobežku.</p><h3>Oprav chybný rez</h3><p>V ľahkých úlohách oprav polohu vrcholu. V stredných oprav dve spojnice. V ťažkých nájdi chýbajúci vrchol. V súťaži sa rozpracované opravy a obvody ukladajú po každej zmene. Pri skončení kola sa hodnotí posledná uložená verzia.</p><h3>Skóre</h3><p>Za správnu odpoveď získaš 100 bodov. Pri hľadaní všetkých možností sa za každú nesprávnu voľbu odpočíta jedna správna. Minimum je nula. Pomôcka je bez straty bodov.</p>
 <h3>Triedna súťaž</h3><p>Učiteľ sa prihlási účtom centra a založí hru. Žiaci použijú fotoaparát telefónu alebo tlačidlo Naskenovať QR kód. Môžu aj ručne zadať šesť číslic. Učiteľ môže v čakárni QR kód zväčšiť. Odpoveď sa dá odovzdať raz za kolo. Po návrate do rovnakého prehliadača použi tlačidlo Pokračovať v hre. Ďalšie kolo spúšťa učiteľ.</p><p class="small">Stereo aréna · Tréning a triedna súťaž</p></dialog>
 <dialog id="summary"><div class="award" data-ico="Trophy"></div><h2>Tréning dokončený</h2><div id="total"></div><div class="report" id="report"></div><button class="primary" id="more">Ďalší tréning</button><button id="again" data-ico="SlidersHorizontal">Zmeniť nastavenia</button></dialog>
 <script src="./config.js"></script>
@@ -12997,7 +12997,7 @@ function newTask(level,f,type,first=false,constrained=false){
 // Knižnica obsahuje všetky nedegenerované rezy s vrcholmi v týchto bodoch.
 const cutBank = [[[12,0,5,17],[29,0,5],[12,0,8,20],[24,0,8,33],[29,0,8,32],[12,0,11,23],[24,0,11],[13,1,4,16],[28,1,4],[13,1,7,19],[25,1,7,34],[28,1,7,31],[13,1,10,22],[25,1,10],[14,2,3,15],[27,2,3],[14,2,6,18],[26,2,6,35],[27,2,6,30],[14,2,9,21],[26,2,9],[15,3,8,20],[32,3,8],[15,3,11,23],[27,3,11,24],[32,3,11,35],[16,4,7,19],[31,4,7],[16,4,10,22],[28,4,10,25],[31,4,10,34],[17,5,6,18],[30,5,6],[17,5,9,21],[29,5,9,26],[30,5,9,33],[11,6,18,23],[11,6,35],[10,7,19,22],[10,7,34],[9,8,20,21],[9,8,33],[17,12,27],[20,12,26,35],[20,12,27,30],[23,12,26],[16,13,28],[19,13,25,34],[19,13,28,31],[22,13,25],[15,14,29],[18,14,24,33],[18,14,29,32],[21,14,24],[20,15,30],[23,15,29,26],[23,15,30,33],[19,16,31],[22,16,28,25],[22,16,31,34],[18,17,32],[21,17,27,24],[21,17,32,35],[33,18,23],[34,19,22],[35,20,21],[33,24,27,30],[34,25,28,31],[35,26,29,32]],[[12,0,3,15],[27,0,3],[28,0,3],[29,0,3],[12,0,4,16],[27,0,4],[28,0,4],[29,0,4],[16,13,0,5],[15,14,0,5],[27,0,5],[28,0,5],[12,0,6,18],[35,24,0,6],[29,0,6,30],[12,0,7,19],[13,0,7,18],[34,24,0,7],[29,0,7,31],[13,0,8,19],[14,0,8,18],[25,0,8,34],[26,0,8,35],[27,0,8,30],[28,0,8,31],[12,0,9,21],[24,0,9],[25,0,9],[26,0,9],[12,0,10,22],[24,0,10],[25,0,10],[26,0,10],[13,0,11,22],[14,0,11,21],[25,0,11],[26,0,11],[13,1,3,15],[27,1,3],[28,1,3],[29,1,3],[12,1,4,17],[15,14,1,4],[27,1,4],[29,1,4],[13,1,5,17],[27,1,5],[28,1,5],[29,1,5],[12,1,6,19],[13,1,6,18],[35,25,1,6],[28,1,6,30],[12,1,7,20],[14,1,7,18],[24,1,7,33],[26,1,7,35],[27,1,7,30],[29,1,7,32],[13,1,8,20],[14,1,8,19],[25,1,8,33],[32,28,1,8],[13,1,9,21],[24,1,9],[25,1,9],[26,1,9],[23,12,1,10],[14,1,10,21],[24,1,10],[26,1,10],[13,1,11,23],[24,1,11],[25,1,11],[26,1,11],[12,2,3,17],[13,2,3,16],[28,2,3],[29,2,3],[14,2,4,16],[27,2,4],[28,2,4],[29,2,4],[14,2,5,17],[27,2,5],[28,2,5],[29,2,5],[12,2,6,20],[13,2,6,19],[24,2,6,33],[25,2,6,34],[28,2,6,31],[29,2,6,32],[13,2,7,20],[14,2,7,19],[26,2,7,34],[31,27,2,7],[14,2,8,20],[26,2,8,33],[32,27,2,8],[23,12,2,9],[22,13,2,9],[24,2,9],[25,2,9],[14,2,10,22],[24,2,10],[25,2,10],[26,2,10],[14,2,11,23],[24,2,11],[25,2,11],[26,2,11],[15,3,6,18],[30,3,6],[31,3,6],[32,3,6],[15,3,7,19],[30,3,7],[31,3,7],[32,3,7],[19,16,3,8],[18,17,3,8],[30,3,8],[31,3,8],[15,3,9,21],[26,27,3,9],[32,3,9,33],[15,3,10,22],[16,3,10,21],[25,27,3,10],[32,3,10,34],[16,3,11,22],[17,3,11,21],[28,3,11,25],[29,3,11,26],[30,3,11,33],[31,3,11,34],[16,4,6,18],[30,4,6],[31,4,6],[32,4,6],[15,4,7,20],[18,17,4,7],[30,4,7],[32,4,7],[16,4,8,20],[30,4,8],[31,4,8],[32,4,8],[15,4,9,22],[16,4,9,21],[26,28,4,9],[31,4,9,33],[15,4,10,23],[17,4,10,21],[27,4,10,24],[29,4,10,26],[30,4,10,33],[32,4,10,35],[11,4,16,23],[11,4,17,22],[24,11,4,28],[11,4,31,35],[15,5,6,20],[16,5,6,19],[31,5,6],[32,5,6],[17,5,7,19],[30,5,7],[31,5,7],[32,5,7],[17,5,8,20],[30,5,8],[31,5,8],[32,5,8],[15,5,9,23],[16,5,9,22],[27,5,9,24],[28,5,9,25],[31,5,9,34],[32,5,9,35],[10,5,16,23],[10,5,17,22],[25,10,5,29],[10,5,30,34],[11,5,17,23],[24,11,5,29],[11,5,30,35],[9,6,18,21],[9,6,33],[9,6,34],[9,6,35],[10,6,18,22],[10,6,33],[10,6,34],[10,6,35],[11,6,19,22],[11,6,20,21],[11,6,33],[11,6,34],[9,7,19,21],[9,7,33],[9,7,34],[9,7,35],[23,10,7,18],[10,7,20,21],[10,7,33],[10,7,35],[11,7,19,23],[11,7,33],[11,7,34],[11,7,35],[23,9,8,18],[22,9,8,19],[9,8,34],[9,8,35],[10,8,20,22],[10,8,33],[10,8,34],[10,8,35],[11,8,20,23],[11,8,33],[11,8,34],[11,8,35],[15,12,27],[15,12,28],[15,12,29],[16,12,27],[16,12,28],[16,12,29],[17,12,28],[17,12,29],[18,12,26,33],[32,18,12,27],[19,12,26,34],[31,19,12,27],[20,12,24,33],[20,12,25,34],[20,12,28,31],[20,12,29,32],[21,12,24],[21,12,25],[21,12,26],[22,12,24],[22,12,25],[22,12,26],[23,12,24],[23,12,25],[15,13,27],[15,13,28],[15,13,29],[16,13,27],[16,13,29],[17,13,27],[17,13,28],[17,13,29],[18,13,25,33],[32,18,13,28],[19,13,24,33],[19,13,26,35],[19,13,27,30],[19,13,29,32],[35,20,13,25],[20,13,28,30],[21,13,24],[21,13,25],[21,13,26],[22,13,24],[22,13,26],[23,13,24],[23,13,25],[23,13,26],[15,14,27],[15,14,28],[16,14,27],[16,14,28],[16,14,29],[17,14,27],[17,14,28],[17,14,29],[18,14,25,34],[18,14,26,35],[18,14,27,30],[18,14,28,31],[34,19,14,24],[19,14,29,31],[35,20,14,24],[20,14,29,30],[21,14,25],[21,14,26],[22,14,24],[22,14,25],[22,14,26],[23,14,24],[23,14,25],[23,14,26],[18,15,30],[18,15,31],[18,15,32],[19,15,30],[19,15,31],[19,15,32],[20,15,31],[20,15,32],[21,15,29,24],[35,21,15,30],[22,15,29,25],[34,22,15,30],[23,15,27,24],[23,15,28,25],[23,15,31,34],[23,15,32,35],[18,16,30],[18,16,31],[18,16,32],[19,16,30],[19,16,32],[20,16,30],[20,16,31],[20,16,32],[21,16,28,24],[35,21,16,31],[22,16,27,24],[22,16,29,26],[22,16,30,33],[22,16,32,35],[28,16,23,26],[33,31,16,23],[18,17,30],[18,17,31],[19,17,30],[19,17,31],[19,17,32],[20,17,30],[20,17,31],[20,17,32],[21,17,28,25],[21,17,29,26],[21,17,30,33],[21,17,31,34],[27,17,22,25],[34,32,17,22],[27,17,23,26],[33,32,17,23],[33,18,21],[34,18,21],[35,18,21],[33,18,22],[34,18,22],[35,18,22],[34,18,23],[35,18,23],[33,19,21],[34,19,21],[35,19,21],[33,19,22],[35,19,22],[33,19,23],[34,19,23],[35,19,23],[33,20,21],[34,20,21],[33,20,22],[34,20,22],[35,20,22],[33,20,23],[34,20,23],[35,20,23],[27,24,34,31],[27,24,35,32],[28,24,33,31],[28,24,34,32],[29,24,33,32],[34,25,27,30],[35,25,27,31],[33,25,28,30],[28,25,35,32],[29,25,33,31],[29,25,34,32],[35,26,27,30],[34,26,28,30],[35,26,28,31],[33,26,29,30],[34,26,29,31]],[[22,24,0,4,32,18],[23,25,0,5,31,18],[20,21,24,0,5,30],[16,14,0,6,31],[22,25,0,6,20],[14,0,10,34,20],[16,29,0,10,33,18],[15,29,0,11,35,20],[17,28,0,11,34,18],[23,25,1,3,17],[21,24,1,3,32,19],[22,25,1,4,31,19],[35,24,1,4,30],[23,26,1,5,30,19],[15,29,1,9,33,19],[16,28,1,10,34,19],[32,27,1,10,33],[15,28,1,11,21],[17,27,1,11,35,19],[23,26,2,3,32,18],[21,25,2,3,31,20],[12,2,4,31,18],[22,26,2,4,30,20],[22,12,2,8,34],[16,28,2,8,18],[15,28,2,9,34,20],[18,17,27,2,9,33],[16,27,2,10,35,20],[13,27,3,7,35,21],[23,12,27,3,8,33],[14,28,3,8,34,21],[13,28,3,9,23],[19,17,3,9,34],[12,27,4,6,35,22],[14,28,4,6,20],[13,28,4,7,34,22],[26,27,4,7,33],[14,29,4,8,33,22],[12,28,5,6,34,23],[14,29,5,6,35,21],[13,29,5,7,33,23],[15,5,7,34,21],[25,11,5,15,13],[11,5,31,19,21],[26,10,6,30,16,12],[25,11,6,31,17,12],[24,11,6,30,15,14],[26,9,7,30,15,13],[23,9,7,31,17],[25,10,7,31,16,13],[24,10,7,30,29],[24,11,7,32,17,13],[12,26,9,8,32,17],[25,9,8,31,15,14],[25,10,8,18,12],[24,10,8,32,16,14],[32,16,13,26,33],[35,22,13,29,30],[35,19,16,29,24],[27,32,19,22,26]]];
 const cutLetters='KLMNOPQRSTUVWX';
-const cutKinds=['Výber rezu','Zostavenie obvodu'];
+const cutKinds=['Výber rezu','Zostavenie obvodu','Oprav chybný rez'];
 const cutLevels='Ľahká: jednoduché trojuholníky a štvoruholníky. Stredná: nájdi chýbajúci vrchol alebo odhaľ geometrickú chybu v obrázku. Ťažká: päťuholníky a šesťuholníky. Pri zostavovaní umiestňuješ chýbajúce vrcholy na hrany sám.';
 const cutEdge=id=>edges[Math.floor(id/3)];
 const cutFraction=id=>['¼','½','¾'][id%3];
@@ -13012,7 +13012,143 @@ function cutCycle(answer,boundary){
  const start=boundary.indexOf(answer[0]),n=boundary.length;
  return start>=0&&[1,-1].some(step=>answer.every((pt,i)=>pt===boundary[(start+step*i+n)%n]));
 }
+function makeRepair(poly,level){
+ const turn=Math.floor(Math.random()*poly.length);
+ const truth=poly.slice(turn).concat(poly.slice(0,turn)),initial=truth.slice();
+ let marked=truth.slice(0,3);
+ if(level===0){
+  const unused=shuffle(edges.map((_,i)=>i).filter(i=>!truth.some(id=>Math.floor(id/3)===i)));
+  initial[3]=3*unused[0]+Math.floor(Math.random()*3);
+ }else if(level===1){
+  [initial[1],initial[2]]=[initial[2],initial[1]];
+ }else{initial.splice(3,1)}
+ // The position of an incorrect side must not be predictable from the first label.
+ const shift=Math.floor(Math.random()*initial.length);
+ return unpackCut({topic:'cuts',type:8,f:0,level,marked:shuffle(marked),repair:initial.slice(shift).concat(initial.slice(0,shift))},{correct:truth});
+}
+function sideOf(poly,i){return [poly[i],poly[(i+1)%poly.length]]}
+function hasSide(poly,a,b){
+ return poly.some((v,i)=>{const w=poly[(i+1)%poly.length];return v===a&&w===b||v===b&&w===a});
+}
+function repairFacts(t){
+ const poly=t.q.repair,truth=t.correct;
+ return {missing:truth.find(v=>!poly.includes(v)),bad:poly.map((a,i)=>hasSide(truth,...sideOf(poly,i))?-1:i).filter(i=>i>=0)};
+}
+function cutCredit(t,ans){
+ const truth=t.correct,n=truth.length;
+ if(t.q.repair){
+  const {bad,missing}=repairFacts(t),level=t.q.level;
+  if(level===1){const hits=new Set(ans.filter(i=>bad.includes(i))).size;return hits===2?100:hits===1?40:0}
+  const offset=level===2?1:0;
+  const edge=ans[offset]===Math.floor(missing/3);
+  return (offset&&bad.includes(ans[0])?30:0)+(edge?(offset?30:40):0)+(edge&&ans[offset+1]===missing?(offset?40:60):0);
+ }
+ const vertices=ans.filter(v=>truth.includes(v)).length;
+ const count=ans.length===n?ans.length:Math.max(0,ans.length-1);
+ let links=0;
+ for(let i=0;i<count;i++)if(hasSide(truth,...sideOf(ans,i)))links++;
+ return Math.min(100,Math.round((40*Math.max(0,2*vertices-ans.length)+60*Math.max(0,2*links-count))/n));
+}
+function repairStep(){
+ const level=task.q.level;
+ if(level===1)return choice.length<2?'side':'done';
+ if(level===2&&!choice.length)return 'side';
+ return ['edge','point','done'][choice.length-(level===2?1:0)];
+}
+function repairShape(){
+ if(revealed&&showExample&&task.correct)return task.correct;
+ const poly=task.q.repair.slice(),level=task.q.level;
+ if(repairStep()!=='done')return poly;
+ if(level===0)poly[poly.findIndex(id=>!task.q.marked.includes(id))]=choice[1];
+ else if(level===2)poly.splice(choice[0]+1,0,choice[2]);
+ else{
+  const [a,b]=choice.slice().sort((x,y)=>x-y);
+  poly.splice(a+1,b-a,...poly.slice(a+1,b+1).reverse());
+ }
+ return poly;
+}
+function repairLabel(id){
+ const i=task.q.marked.indexOf(id);
+ return i<0?cutEdge(id)+' '+cutFraction(id):cutLetters[i];
+}
+function sideName(i){return sideOf(task.q.repair,i).map(repairLabel).join(' – ')}
+function editRepair(v){
+ if(locked()||revealed||repairStep()==='done')return;
+ if(task.q.level===1&&choice.length){
+  const gap=Math.abs(choice[0]-v);
+  if(gap<=1||gap===task.q.repair.length-1)return warn('Vyber inú spojnicu bez spoločného koncového bodu.');
+ }
+ choice.push(v);refresh();
+}
+function repairPrompt(){
+ const stage=repairStep();
+ if(stage==='side')return task.q.level===2?'Ťukni na spojnicu, v ktorej chýba vrchol.':choice.length?'Ťukni na druhú chybnú spojnicu.':'Ťukni na prvú chybnú spojnicu.';
+ if(stage==='edge')return 'Ťukni na hranu, na ktorú patrí vrchol.';
+ if(stage==='point')return 'Ťukni na jednu z troch značiek na hrane.';
+ return 'Skontroluj opravený obvod.';
+}
+function drawRepair(pr,shape,stroke,colored){
+ const poly=repairShape(),q=task.q,solution=revealed&&(showExample||historyLog[index]?.ok);
+ task.repairLines=[];
+ if(solution){
+  const facts=repairFacts(task);
+  const added=task.correct.map((_,i)=>sideOf(task.correct,i)).find(([a,b])=>!hasSide(q.repair,a,b));
+  const face=added&&faces.find(f=>added.every(id=>[...cutEdge(id)].every(v=>f.includes(v))));
+  if(face){shape([...face].map(c=>pr(V[c])),true);ctx.fillStyle='#34a88938';ctx.fill()}
+ }
+ poly.forEach((v,i)=>{
+  const ends=sideOf(poly,i).map(id=>pr(allCutPoints[id]));
+  const selected=!solution&&repairStep()!=='done'&&q.level>0&&(q.level===1?choice.includes(i):choice[0]===i);
+  stroke(ends,solution?'#087d69':selected?'#bf5008':'#6742b4',selected?6:3.5);
+  task.repairLines.push(ends);
+ });
+ const wrong=q.level===0&&repairStep()!=='done'&&!solution?poly.find(id=>!q.marked.includes(id)):undefined;
+ if(wrong!==undefined){const p=pr(allCutPoints[wrong]);ctx.beginPath();ctx.arc(p[0],p[1],12,0,Math.PI*2);ctx.strokeStyle='#c95408';ctx.lineWidth=3;ctx.stroke()}
+ q.marked.forEach((_,i)=>colored[cutLetters[i]]=0);
+ task.pickEdge=!revealed&&repairStep()==='point'?choice.at(-1):null;
+ drawEdgeChoices(pr,stroke);
+}
+function tapRepair(p){
+ const stage=repairStep();
+ if(stage==='point'){
+  const opt=task.edgeChoices?.slice().sort((a,b)=>distanceTo(p,a.p)-distanceTo(p,b.p))[0];
+  if(opt&&distanceTo(p,opt.p)<19)editRepair(opt.id);
+ }else if(stage==='edge'||stage==='side'){
+  const lines=stage==='edge'?edgeHits.filter(e=>glass||!e.back).map(e=>[e.i,e.pts]):(task.repairLines||[]).map((seg,i)=>[i,seg]);
+  const nearest=lines.map(([id,seg])=>[id,segDist(p,...seg)]).sort((a,b)=>a[1]-b[1])[0];
+  if(nearest&&nearest[1]<17)editRepair(nearest[0]);
+ }
+}
+function repairAnswers(){
+ const panel=$('answers'),step=repairStep(),active=!revealed&&!locked();
+ panel.replaceChildren();panel.hidden=false;panel.className='cutAnswers';
+ document.querySelector('.stageBottom .hint').textContent=active?repairPrompt():'Ťahaním otáčaj kocku';
+ if(active){
+  panel.append(node('p',[
+   'Bodovanie: správna hrana 40, presná poloha ďalších 60 bodov.',
+   'Bodovanie: jedna chybná spojnica 40 bodov, obe spolu 100.',
+   'Bodovanie: chybná spojnica 30, správna hrana 30 a presná poloha 40 bodov.'
+  ][task.q.level],'small'));
+  if(step!=='done'){
+   const details=document.createElement('details');details.append(node('summary','Vybrať zo zoznamu'));
+   const row=node('div','','cutPointButtons');
+   const options=step==='side'?task.q.repair.map((_,i)=>[i,sideName(i)]):step==='edge'?edges.map((name,i)=>[i,name]):[0,1,2].map(i=>[3*choice.at(-1)+i,['¼','½','¾'][i]+' od '+edges[choice.at(-1)][0]]);
+   for(const [id,title] of options){const b=node('button',title);b.onclick=()=>editRepair(id);row.append(b)}
+   details.append(row);panel.append(details);
+  }
+  if(choice.length){const undo=node('button','Späť o krok','flat');undo.onclick=()=>{if(!locked()){choice.pop();refresh()}};panel.append(undo)}
+  if(room)panel.append(node('small',task.syncText||'Postup sa ukladá po každom kroku.','repairSave'));
+ }
+ $('confirm').disabled=!revealed&&!isReady();
+}
+function explainRepair(){
+ const facts=repairFacts(task);
+ if(task.q.level===1)return 'Spojnice '+facts.bad.map(sideName).join(' a ')+' vedú vnútrom kocky. Po oprave každá strana rezu leží v jednej stene.';
+ return (task.q.level===2?'Do spojnice '+sideName(facts.bad[0])+' patrí ďalší vrchol. ':'')+'Vrchol má ležať na hrane '+cutEdge(facts.missing)+' vo vzdialenosti '+cutFraction(facts.missing)+' jej dĺžky od '+cutEdge(facts.missing)[0]+'.';
+}
+
 function makeCut(boundary,level,kind){
+ if(kind===9)return makeRepair(boundary,level);
  const ordered=shuffle(boundary),given=ordered.slice(0,3);
  const q={topic:'cuts',type:kind,f:0,level,marked:[...given]};
  let correct=boundary;
@@ -13058,6 +13194,7 @@ function buildCuts(cfg){
 }
 function unpackCut(q,solution){
  const indices=(v,min,max)=>Array.isArray(v)&&v.length>=min&&v.length<=max&&new Set(v).size===v.length&&v.every(i=>Number.isInteger(i)&&i>=0&&i<36);
+ if(q.repair&&!indices(q.repair,3,6))throw Error('Neplatný obvod na opravu.');
  if(![7,8].includes(q.type)||![0,1,2].includes(q.level)||!indices(q.marked,3,10)||
     (q.type===7&&(!Array.isArray(q.polygons)||q.polygons.length<2||q.polygons.length>4||!q.polygons.every(v=>indices(v,3,6)))))throw Error('Neplatné zadanie rezu.');
  const given=q.marked.slice(0,3).map(id=>allCutPoints[id]);
@@ -13071,7 +13208,8 @@ function unpackCut(q,solution){
 }
 function cutModelPoints(){
  let ids=task.q.marked.slice();
- if((task.type===8&&task.c.level===2)||task.q.singleVertex){
+ if(task.q.repair){for(const id of repairShape())if(!ids.includes(id))ids.push(id)}
+ else if((task.type===8&&task.c.level===2)||task.q.singleVertex){
   const extra=cutPolygon();
   for(const id of extra||[])if(!ids.includes(id))ids.push(id);
  }
@@ -13171,6 +13309,7 @@ function guideControls(panel){
 }
 
 function traceCut(pr,shape,stroke,colored){
+ if(task.q.repair)return drawRepair(pr,shape,stroke,colored);
  if(task.type===8)drawGuide(pr,stroke);
  const pts=cutPolygon().map(id=>pr(allCutPoints[id]));
  const solved=revealed&&(showExample||historyLog[index]?.ok);
@@ -13203,6 +13342,7 @@ function addCutPoint(id){
  choice.push(id);refresh();
 }
 function renderCutAnswers(){
+ if(task.q.repair)return repairAnswers();
  const panel=$('answers'),q=task.q;
  panel.hidden=false;panel.className='cutAnswers';
  if(task.type===7){
@@ -13237,6 +13377,7 @@ function renderCutAnswers(){
  info.ontoggle=()=>{if(info.isConnected)task.detailsOpen=info.open};panel.append(info);
  for(const b of panel.querySelectorAll('button,select'))if(revealed||locked())b.disabled=true;
  if(task.type===8){
+  if(room&&!isHost&&!revealed&&!locked())panel.append(node('small',task.syncText||'Postup sa ukladá po každom kroku.','repairSave'));
   const hint=document.querySelector('.stageBottom .hint');
   if(!revealed&&!locked())hint.textContent=Number.isInteger(task.pickEdge)?'Ťukni na značku na hrane':'Ťukaj na body priamo na kocke';
   else hint.textContent=config.rotate?'Ťahaním otáčaj kocku':'Otáčanie je uzamknuté';
@@ -13244,6 +13385,7 @@ function renderCutAnswers(){
  $('confirm').disabled=!revealed&&!isReady();
 }
 function cutExplanation(){
+ if(task.q.repair)return explainRepair();
  const boundary=task.type===7?task.q.polygons[task.correct[0]]:task.correct;
  if(task.q.singleVertex&&choice.length){
   const poly=task.type===7?task.q.polygons[choice[0]]:choice;
@@ -13520,6 +13662,11 @@ function pairRules(t){
  return lines.join('')+(t.interior?'<span>'+extra+'</span>':'')
 }
 function ask(t){
+ if(t.q?.repair)return ['Oprav chybný rez.',[
+ 'Oranžovo označený vrchol je na nesprávnej hrane. Umiestni ho na správnu hranu a vyber jeho presnú polohu.',
+ 'Vrcholy sú správne. Označ dve chybné spojnice a kocka ukáže nové spojenie.',
+ 'V obvode chýba jeden vrchol. Vyber chybnú spojnicu, potom hranu a presnú polohu vrcholu.'
+ ][t.q.level]];
  if(t.cut&&t.type===8){
   if(t.q.level===0)return ['Zostroj obvod rezu rovinou KLM.','Ťukaj na vyznačené body priamo na kocke v poradí po obvode rezu.'];
   return [t.q.singleVertex?'Nájdi vrchol N a zostroj obvod rezu.':'Zostroj obvod rezu rovinou KLM.','Ťukaj na body v poradí po obvode. Pre nový vrchol ťukni na hranu a potom na jednu z troch značiek.'+(t.canGuide?' Môžeš použiť aj pomocnú rovnobežku.':'')];
@@ -13544,6 +13691,7 @@ function ask(t){
  }
 }
 function hintText(){
+ if(task.q?.repair)return "Sleduj každú spojnicu. Jej oba konce musia ležať v tej istej stene a všetky vrcholy v rovine KLM.";
  if(task.canGuide)return 'Dve protiľahlé steny pretína rovina rezu v rovnobežných priamkach. Vyber dva body na jednej stene a cez bod na protiľahlej stene veď rovnobežku.';
  if(task.cut)return 'Každá strana rezu leží v jednej stene kocky. Začni dvoma bodmi v spoločnej stene a pokračuj na susednej stene.';
  const {f,type}=task;
@@ -13578,7 +13726,7 @@ function openRound(){
  $('instruction').classList.toggle('rules',rules);
  if(rules)$('instruction').innerHTML=desc;else $('instruction').textContent=desc;$('instruction').hidden=!desc;
  $('stage').classList.toggle('cutPicking',task.cut&&type===8);$('stage').classList.toggle('hard',c.level===2);$('legend').innerHTML=task.cut?'<span>K, L, M · body určujúce rovinu</span>':c.level===2?'<span>M · stred '+c.m+' &nbsp; N · stred '+c.f+' &nbsp; S · stred kocky</span>':'';
- $('taskType').textContent=task.cut?cutKinds[type-7]:types[type];$('stage').classList.toggle('picking',[1,3,4,5,6].includes(type));
+ $('taskType').textContent=task.cut?cutKinds[task.q.repair?2:type-7]:types[type];$('stage').classList.toggle('picking',[1,3,4,5,6].includes(type));
  $('quiz').classList.toggle('short',type===0&&f!==1);
  document.querySelector('.hint').innerHTML=ico(config.rotate?'Rotate3d':'Lock')+(config.rotate?'Ťahaním otáčaj kocku':'Otáčanie je uzamknuté');
  $('confirm').innerHTML=room?'Odovzdať '+ico('Send'):'Skontrolovať '+ico('ArrowRight');
@@ -13593,7 +13741,7 @@ function fig(f,i){
  const paths=[['M5 23 14 5 M17 23 26 5','M5 5 26 23 M26 5 5 23','M3 19 27 9 M10 3 14 10 M17 17 21 25','M4 20 26 8'],['M2 19 10 11 30 11 22 19Z M9 5 26 5','M2 18 10 10 30 10 22 18Z M16 3 16 24','M2 19 10 9 30 9 22 19Z M7 14 25 14'],['M3 12 10 5 28 5 21 12Z M3 23 10 16 28 16 21 23Z','M2 18 10 10 30 10 22 18Z M12 4 20 8 20 24 12 20Z','M3 19 10 9 28 9 21 19Z']];
  return '<svg class="fig" aria-hidden="true" viewBox="0 0 32 28" fill="none" stroke="#7662da" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"><path d="'+paths[f][i]+'"/></svg>'
 }
-function isReady(){if(task.cut)return task.type===7?choice.length===1:(task.q.singleVertex?choice.length===4:choice.length>=3);return task.type===1?slots.every((o,i)=>allowedObject(task,o,i))&&!partial.length:choice.length>0}
+function isReady(){if(task.q?.repair)return choice.length>0;if(task.cut)return task.type===7?choice.length===1:(task.q.singleVertex?choice.length===4:choice.length>=3);return task.type===1?slots.every((o,i)=>allowedObject(task,o,i))&&!partial.length:choice.length>0}
 function renderAnswers(){
  if(task.cut)return renderCutAnswers();
  const {f,type,c,options,correct=[]}=task,ans=$('answers'),focus=document.activeElement?.id;
@@ -13652,6 +13800,7 @@ function addPoint(n){
 }
 function tapCube(p){
  if(revealed||locked())return;
+ if(task.q?.repair)return tapRepair(p);
  if(task.cut){
   if(task.type===7)return;
   if(task.type===8){
@@ -13726,6 +13875,7 @@ function showResult(){
  draw();demonstrate();repaint()
 }
 function grade(){
+ if(task.cut&&task.type===8){const points=cutCredit(task,choice);return {ok:points===100,points}}
  if(task.cut){
   const ok=task.type===7?task.correct.includes(choice[0]):cutCycle(choice,task.correct);
   return {ok,points:ok?100:0};
@@ -13752,7 +13902,7 @@ function check(){
 }
 function finish(){
  $('total').innerHTML='<p><b>'+score+' z '+(session.length*100)+' bodov</b> · Správne '+historyLog.filter(r=>r.ok).length+' z '+session.length+'</p>';
- $('report').innerHTML=historyLog.map((r,i)=>'<div class="row"><span style="color:'+(r.ok?'#147960':'#c04653')+'">'+ico(r.ok?'CircleCheck':'CircleX')+'</span>'+(session[i].cut?cutKinds[session[i].type-7]:types[session[i].type])+'<b>'+r.points+'</b></div>').join('');
+ $('report').innerHTML=historyLog.map((r,i)=>'<div class="row"><span style="color:'+(r.ok?'#147960':'#c04653')+'">'+ico(r.ok?'CircleCheck':'CircleX')+'</span>'+(session[i].cut?(session[i].q?.repair?cutKinds[2]:cutKinds[session[i].type-7]):types[session[i].type])+'<b>'+r.points+'</b></div>').join('');
  $('summary').showModal()
 }
 function startSession(init=false){
@@ -13982,7 +14132,7 @@ async function rpc(action,data={},seat=room){
  const headers={'Content-Type':'application/json',apikey:cfg.key};
  if(host)headers.Authorization='Bearer '+teacher.access_token;
  else if(!cfg.key.startsWith('sb_publishable_'))headers.Authorization='Bearer '+cfg.key;
- const response=await fetch(cfg.url+'/rest/v1/rpc/stereo_api',{method:'POST',headers,body:JSON.stringify({p_action:action,p_code:seat?.code||'',p_token:seat?.token||null,p_data:data}),signal:AbortSignal.timeout(12000)});
+ const response=await fetch(cfg.url+'/rest/v1/rpc/stereo_api',{method:'POST',keepalive:action==='cut_progress',headers,body:JSON.stringify({p_action:action,p_code:seat?.code||'',p_token:seat?.token||null,p_data:data}),signal:AbortSignal.timeout(12000)});
  const res=await response.json();
  if(!response.ok)throw Error(res.message||'Súťaž je dočasne nedostupná.');
  return res
@@ -14250,9 +14400,47 @@ function locked(){
  return !!room&&(isHost||!live||live.phase!=='active'||!!live.mine||pending||Date.now()+skewMs>=Date.parse(live.deadline))
 }
 function draftKey(){return 'st-draft-'+room.token}
+let cutWrite=null,writingCut=false,retryCut;
+function syncLabel(text){
+ if(!task)return;
+ task.syncText=text;
+ const label=$('answers').querySelector('.repairSave');if(label)label.textContent=text;
+}
+function queueCutDraft(snapshot){
+ if(!room||isHost||!task.cut||task.type!==8||locked())return;
+ cutWrite={seat:room,round:live.round,revision:snapshot.revision,answer:snapshot.choice.slice()};
+ syncLabel('Ukladám postup…');flushCutDraft();
+}
+async function flushCutDraft(){
+ if(writingCut||!cutWrite)return;
+ const item=cutWrite;
+ if(item.seat!==room||live?.phase!=='active'||live.round!==item.round||live.mine){cutWrite=null;return}
+ cutWrite=null;writingCut=true;clearTimeout(retryCut);
+ let retry=false;
+ try{
+  const result=await rpc('cut_progress',{round:item.round,revision:item.revision,answer:item.answer},item.seat);
+  if(!cutWrite&&room===item.seat&&live.round===item.round&&live.phase==='active')syncLabel(result.saved?'Postup uložený.':'Ukladanie kola sa skončilo.');
+ }catch{
+  if(!cutWrite&&room===item.seat&&live?.phase==='active'&&live.round===item.round){cutWrite=item;retry=true;syncLabel('Postup je v zariadení. Čakám na spojenie.')}
+ }finally{
+  writingCut=false;
+  if(retry)retryCut=setTimeout(flushCutDraft,900);else if(cutWrite)flushCutDraft();
+ }
+}
+function flushLeavingCut(){
+ const item=cutWrite;
+ if(item&&room===item.seat&&live?.phase==='active'&&live.round===item.round&&!live.mine){
+  rpc('cut_progress',{round:item.round,revision:item.revision,answer:item.answer},item.seat).catch(()=>{});
+ }
+}
+window.addEventListener('pagehide',flushLeavingCut);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flushLeavingCut()});
+
 function saveDraft(){
  if(!room||locked())return;
- storage.set(draftKey(),{round:live.round,choice,slots:slots.map(o=>o?.name||null),partial,activeSlot,guide:task.canGuide?task.guide:undefined})
+ const old=storage.get(draftKey());
+ const snapshot={round:live.round,choice,slots:slots.map(o=>o?.name||null),partial,activeSlot,guide:task.canGuide?task.guide:undefined,revision:Math.max(Date.now(),(old?.revision||0)+1)};
+ storage.set(draftKey(),snapshot);queueCutDraft(snapshot);
 }
 function restoreAnswer(){
  const saved=storage.get(draftKey()),ans=live.mine?.answer;
@@ -14273,7 +14461,11 @@ function liveRound(){
  config.rotate=s.task.rotate===true;session=Array(s.total).fill(null);index=s.round-1;
  session[index]=unpack(s.task,s.solution);historyLog=[];openRound();
  if(previous)cam=previous;
- if(!isHost)restoreAnswer();
+ if(!isHost){
+  restoreAnswer();
+  const saved=storage.get(draftKey());
+  if(!mine&&s.phase==='active'&&saved?.round===s.round&&saved.revision)queueCutDraft(saved);
+ }
  revealed=end;showExample=end&&!mine?.correct&&(!mine||!task.q?.singleVertex);
  $('roomTag').textContent='Hra '+room.code;$('roundTag').textContent='Kolo '+s.round+' / '+s.total;
  renderAnswers();
