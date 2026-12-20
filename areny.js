@@ -7,7 +7,9 @@
     {id:'silovaarena', title:'Silová aréna', topic:'Sily a pohyb', color:'#08776e', bg:'#e1f6f1',
      icon:'M6 18 18 6m-7 0h7v7M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z'},
     {id:'stereoarena', title:'Stereo aréna', topic:'Priamky a roviny', color:'#4b4aca', bg:'#e9edff',
-     icon:'m12 2 9 5v10l-9 5-9-5V7Zm9 5-9 5-9-5m9 5v10'}
+     icon:'m12 2 9 5v10l-9 5-9-5V7Zm9 5-9 5-9-5m9 5v10'},
+    {id:'pohybovaarena', title:'Pohybová aréna', topic:'Pohyb a grafy', color:'#6040d5', bg:'#eeeaff',
+     icon:'M3 3v18h18M5 17Q12 -7 21 17M12 5v2'}
   ];
   const active = arenas.find(a => a.id === document.currentScript.dataset.arena);
   const home = document.getElementById('home');
