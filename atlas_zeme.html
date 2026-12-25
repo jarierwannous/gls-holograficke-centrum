@@ -139,8 +139,8 @@ function globeRenderer(g){
  }
  shader(g.VERTEX_SHADER,`
  attribute vec3 pos;attribute vec2 uv;
- uniform mat4 projection,view;uniform vec3 origin;uniform float radius,angle,kind;
- varying vec2 coord;varying float light;
+ uniform mat4 projection,view;uniform vec3 origin;uniform float radius,angle;uniform mediump float kind;
+ varying mediump vec2 coord;varying mediump float light;
  mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
  void main(){
  vec3 q=pos;
@@ -156,7 +156,7 @@ function globeRenderer(g){
  shader(g.FRAGMENT_SHADER,`
  precision mediump float;
  uniform sampler2D earth;uniform float kind;
- varying vec2 coord;varying float light;
+ varying mediump vec2 coord;varying mediump float light;
  void main(){vec3 col=kind<.5?texture2D(earth,coord).rgb*light:
  kind<1.5?vec3(1.,.79,.31):kind<2.5?vec3(.11,.29,.34):vec3(.30,1.,.83);
  gl_FragColor=vec4(col,1.);}`)
@@ -253,7 +253,7 @@ $('#cam').onclick=async()=>{
  if(fixed||hit)for(const eye of pose.views){const b=layer.getViewport(eye);g.viewport(b.x,b.y,b.width,b.height);render(eye,fixed||hit,r,angle,!!fixed)}
  }
  session.requestAnimationFrame(frame)
- }catch(e){console.warn(e);if(session)await session.end().catch(()=>{});cleanup();alert('AR sa nepodarilo spustiť. Otvor stránku priamo cez HTTPS v Chrome na mobile s ARCore a povoľ prístup ku kamere a priestoru. ('+e.name+')')}
+ }catch(e){console.warn(e);if(session)await session.end().catch(()=>{});cleanup();alert(e.name==='NotAllowedError'?'Prehliadač zamietol prístup k AR. Skontroluj povolenia stránky.':'Spustenie AR zlyhalo. '+e.name+' – '+String(e.message).replaceAll('\0','').slice(0,350))}
 }
 let tasks=[['Zapni obratníky. V ktorých zemepisných šírkach ležia?','Približne 23,44° severne a južne od rovníka.'],['Odmeraj vzdialenosť po rovníku cez 90° dĺžky. Čo očakávaš?','Štvrtinu obvodu Zeme, približne 10 008 km.'],['Ktoré dve úmoria nájdeš na Slovensku?','Úmorie Čierneho a Baltského mora.'],['Ktorými svetadielmi prechádza rovník po súši?','Južnou Amerikou, Afrikou a Áziou (Indonézia).'],['Ako súvisí poloha polárnych kruhov so sklonom osi?','90° − 23,44° = 66,56° na oboch pologuliach.']],idx=0;
 function task(){$('#task').textContent=tasks[idx][0];$('#result').textContent=''}task();$('#answer').onclick=()=>$('#result').textContent=tasks[idx][1];$('#next').onclick=()=>{idx=(idx+1)%tasks.length;task()};
