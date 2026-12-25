@@ -17,7 +17,7 @@
 <div class=row><button id=measure>Vzdialenosť</button><button id=reset>Obnoviť</button></div>
 <p><small>Ťahaním otáčaj glóbus. Kolieskom alebo dvoma prstami zmeň mierku. Ťuknutím vyber územie. Súradnice patria stredu pohľadu.</small></p>
 <div class=box><b>Skús to na mape</b><p id=task></p><p id=result></p><div class=row><button id=answer>Odpoveď</button><button id=next>Ďalšia</button></div></div>
-<details><summary>Mapové dáta a aktualizácia hraníc</summary><button id=update>Overiť hranice online</button><p><a target="_blank" href="https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson">Otvoriť zdroj GeoJSON</a></p><small>Ak priame načítanie zlyhá, ulož zdroj a načítaj ho tu.</small><input type=file style="width:100%" id=upload aria-label="Načítať hranice Natural Earth" accept=".json,.geojson"><p id=status></p><small>Slovensko • tieňovaný terén z AWS Terrain Tiles (Mapzen Terrarium, úroveň 8). Váh, Hron, Nitra a Hornád sú zakreslené schematicky. Natural Earth 1 : 50 mil. a 1 : 10 mil. • štáty a územia, mestá, rieky a jazerá. Zjednodušené hranice spravidla podľa faktickej kontroly. Sporné územia môžu byť zobrazené odlišne od medzinárodne uznaných hraníc. Aktualizácia načíta poslednú dostupnú mapu štátov z vetvy master na toto otvorenie. Ostatné údaje sú statické.<br><br>Profily • archív CIA World Factbook cez factbook.json, výber údajov v pôvodnom jazyku. Historické odhady a názvy sa môžu líšiť od dnešných. Plocha zahŕňa vnútrozemské vody podľa zdroja. Zdroje sú zoznamom za krajinu, bez polohy ložísk.<br><br>Textúry • <a href="https://github.com/turban/webgl-earth" target=_blank>WebGL Earth / turban</a>, 4096 × 2048. Reliéf je orientačný, bez výškovej stupnice. Zem modelujeme ako guľu s polomerom 6 371 km. Pri veľkom zoome sú podklady hrubé. AR • Otvor cez HTTPS na mobile s WebXR. Zameraj vodorovnú plochu, počkaj na kruh a zvoľ Položiť sem. V AR sa používa satelitná mapa.</small></details>
+<details><summary>Mapové dáta a aktualizácia hraníc</summary><button id=update>Overiť hranice online</button><p><a target="_blank" href="https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson">Otvoriť zdroj GeoJSON</a></p><small>Ak priame načítanie zlyhá, ulož zdroj a načítaj ho tu.</small><input type=file style="width:100%" id=upload aria-label="Načítať hranice Natural Earth" accept=".json,.geojson"><p id=status></p><small>Slovensko • tieňovaný terén z AWS Terrain Tiles (Mapzen Terrarium, úroveň 8). Váh, Hron, Nitra a Hornád sú zakreslené schematicky. Natural Earth 1 : 50 mil. a 1 : 10 mil. • štáty a územia, mestá, rieky a jazerá. Zjednodušené hranice spravidla podľa faktickej kontroly. Sporné územia môžu byť zobrazené odlišne od medzinárodne uznaných hraníc. Aktualizácia načíta poslednú dostupnú mapu štátov z vetvy master na toto otvorenie. Ostatné údaje sú statické.<br><br>Profily • archív CIA World Factbook cez factbook.json, výber údajov v pôvodnom jazyku. Historické odhady a názvy sa môžu líšiť od dnešných. Plocha zahŕňa vnútrozemské vody podľa zdroja. Zdroje sú zoznamom za krajinu, bez polohy ložísk.<br><br>Textúry • <a href="https://github.com/turban/webgl-earth" target=_blank>WebGL Earth / turban</a>, 4096 × 2048. Reliéf je orientačný, bez výškovej stupnice. Zem modelujeme ako guľu s polomerom 6 371 km. Pri veľkom zoome sú podklady hrubé. AR • Otvor cez HTTPS na mobile s WebXR. Zameraj vodorovnú plochu, počkaj na kruh a zvoľ Položiť sem. V AR otvor Vrstvy. Po skrytí ovládania ho obnovíš ťuknutím na obrazovku.</small></details>
 </aside></main>
 <script>/* Copyright 2010-2026 Mike Bostock
 
@@ -130,7 +130,51 @@ function view(i){mode=i;document.querySelectorAll('nav button').forEach((b,j)=>b
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>view(i));view(0);
 $('#reset').onclick=()=>{opts.forEach((_,i)=>set(i,!i));world();view(0);};
 $('#full').onclick=()=>{document.body.classList.toggle('full');window.scrollTo(0,0);resize()};
-function globeRenderer(g){
+function atlasSurface(s){
+ const a=document.createElement('canvas');a.width=4096;a.height=2048
+ const b=a.getContext('2d'),proj=d3.geoEquirectangular().scale(2048/Math.PI).translate([2048,1024]).precision(.35),path=d3.geoPath(proj,b)
+ const l=s.layers,f=s.country
+ if(s.mode===2){b.fillStyle='#153f61';b.fillRect(0,0,4096,2048)}
+ else if(s.mode===0)b.putImageData(new ImageData(tex[0],4096,2048),0,0)
+ else{
+ if(!s.relief){
+ const im=b.createImageData(4096,2048),d=im.data,t=tex[0],m=tex[1],colors=[[15,66,100],[74,148,101],[160,182,106],[218,190,126],[175,122,85],[240,236,215]]
+ for(let i=0,j=0;i<m.length;i++,j+=4){
+ const e=m[i],k=t[j+2]>t[j]*1.35&&t[j+2]>t[j+1]*1.12?0:e<34?1:e<46?2:e<68?3:e<118?4:5,h=k?Math.max(.56,Math.min(1.38,1+((m[i+1]||0)-(m[i-1]||0)+(m[i+4096]||0)-(m[i-4096]||0))*.022)):1
+ d[j]=colors[k][0]*h;d[j+1]=colors[k][1]*h;d[j+2]=colors[k][2]*h;d[j+3]=255
+ }
+ s.relief=im
+ }
+ b.putImageData(s.relief,0,0)
+ }
+ function ink(obj,color,width,fill){
+ b.beginPath();path(obj)
+ if(fill){b.fillStyle=fill;b.fill()}
+ if(color){b.strokeStyle=color;b.lineWidth=width;b.stroke()}
+ }
+ b.lineJoin='round'
+ if(l[0]||s.mode===2)for(const x of F)ink(x,l[0]?(s.mode===2?'#17324b':'#ffffffbc'):null,1.6,s.mode===2?['#c6af78','#72bcad','#bb8e8a','#8caedf','#a2c685','#b69acc','#e2a36f'][(x.properties.MAPCOLOR7+7)%7]:null)
+ if(l[2])for(const [,g] of W)ink(g,'#34caff',1.8,g.type.includes('Polygon')?'#249cdf':null)
+ if(f&&l[10]){b.beginPath();b.rect(0,0,4096,2048);path(f);b.fillStyle='#04121fd6';b.fill('evenodd')}
+ grid.forEach((group,i)=>{if(l[i+4])for(const g of group)ink(g,['#ddffff88','#ddffff88','#ffcc49','#77faff','#ff6868'][i],i<2?1.4:3)})
+ if(f)ink(f,'#ffec80',3,'#ffcc4044')
+ const boxes=[]
+ function mark(pos,name,color,dot='',size=21){
+ const [x,y]=proj(pos)
+ b.font='bold '+size+'px system-ui';b.strokeStyle='#061322';b.lineWidth=4;b.fillStyle=color;b.textBaseline='middle'
+ if(dot){b.strokeText(dot,x-6,y);b.fillText(dot,x-6,y)}
+ let u=x+10,v=u+b.measureText(name).width
+ if(v>4096||boxes.some(([a,b,c])=>Math.abs(y-c)<26&&u<b+6&&v>a-6))return
+ boxes.push([u,v,y]);b.strokeText(name,u,y);b.fillText(name,u,y)
+ }
+ if(f)mark(f.mid,f.n,'#ffec80','●',27)
+ if(l[3])for(const [n,x,y] of peaks)if(!f||!l[10]||d3.geoContains(f,[x,y]))mark([x,y],n,'#ffdb85','▲')
+ if(l[12])for(const [n,x,y] of [['Alpy',10,46.6],['Karpaty',23,47.5],['Pyreneje',1,42.7],['Ural',59,60],['Kaukaz',44,42.8],['Himaláje',84,28],['Altaj',89,49],['Atlas',-5,32],['Andy',-70,-22],['Skalnaté vrchy',-113,47],['Apalačské vrchy',-81,37],['Veľké predelové vrchy',149,-27],['Drakensberg',29,-29],['Škandinávske vrchy',15,66],['Ťanšan',80,42],['Zagros',49,32]])if(!f||!l[10]||d3.geoContains(f,[x,y]))mark([x,y],n,'#fff0bb','',23)
+ if(l[1])for(const [k,n,cap,p,pos] of C)if(f?k===id(f):cap||p>8000000)mark(pos,n,cap?'#ffe689':'white',cap?'★':'•',18)
+ if(l[11]&&!(f&&l[10]))for(const x of F)if(x!==f)mark(x.mid,x.n,'white')
+ return a
+}
+function globeRenderer(g,s){
  const p=g.createProgram()
  function shader(type,src){
   const s=g.createShader(type);g.shaderSource(s,src);g.compileShader(s)
@@ -139,14 +183,14 @@ function globeRenderer(g){
  }
  shader(g.VERTEX_SHADER,`
  attribute vec3 pos;attribute vec2 uv;
- uniform mat4 projection,view;uniform vec3 origin;uniform float radius,angle;uniform mediump float kind;
+ uniform mat4 projection,view;uniform vec3 origin;uniform float radius,angle,incline,yaw;uniform mediump float kind;
  varying mediump vec2 coord;varying mediump float light;
  mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
  void main(){
  vec3 q=pos;
  if(kind<1.5){
  q.xz=rot(-angle)*q.xz;
- q.xy=rot(0.40910518)*q.xy;
+ q.xy=rot(incline)*q.xy;q.xz=rot(-yaw)*q.xz;
  light=.78+.28*dot(q,normalize(vec3(-.4,.85,.35)));
  q.y+=1.08;
  }else light=1.;
@@ -173,15 +217,20 @@ function globeRenderer(g){
  }
  function point(u,v,r,y){let a=(u-.5)*2*Math.PI;return [r*Math.sin(a),y,r*Math.cos(a),u,v]}
  const ball=strip(80,(u,v)=>point(u,v,Math.sin(v*Math.PI),Math.cos(v*Math.PI))),
- axis=strip(1,(u,v)=>point(u,v,.018,(v-.5)*2.28)),
+ axis=strip(1,(u,v)=>point(u,v,.018,(v-.5)*2.12)),
  baseRing=strip(3,(u,v)=>point(u,v,[.45,.45,.32,0][v*3],[.001,.045,.08,.08][v*3])),
  target=strip(1,(u,v)=>point(u,v,.44+.06*v,.012))
  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array(verts),g.STATIC_DRAW)
  for(let [key,n,off] of [['pos',3,0],['uv',2,12]]){
  let a=g.getAttribLocation(p,key);g.enableVertexAttribArray(a);g.vertexAttribPointer(a,n,g.FLOAT,false,20,off)}
  g.bindTexture(g.TEXTURE_2D,g.createTexture())
- g.texImage2D(g.TEXTURE_2D,0,g.RGBA,4096,2048,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array(tex[0].buffer))
- g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);g.generateMipmap(g.TEXTURE_2D)
+ const inc=loc('incline'),yaw=loc('yaw')
+ g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE)
+ function refreshSurface(){
+ const image=atlasSurface(s)
+ g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,image)
+ g.generateMipmap(g.TEXTURE_2D);image.width=1;s.layerDirty=false
+ }
  g.enable(g.DEPTH_TEST)
  const uniforms=['projection','view','origin','radius','angle','kind'].map(loc)
  return (eye,xyz,r,a,placed)=>{
@@ -189,17 +238,47 @@ function globeRenderer(g){
  g.uniformMatrix4fv(uniforms[1],false,eye.transform.inverse.matrix)
  g.uniform3fv(uniforms[2],xyz);g.uniform1f(uniforms[3],r);g.uniform1f(uniforms[4],a)
  function part(k,range){g.uniform1f(uniforms[5],k);g.drawArrays(g.TRIANGLE_STRIP,...range)}
- if(placed){part(0,ball);part(1,axis);part(2,baseRing)}else part(3,target)
+ if(placed){if(s.layerDirty)refreshSurface();g.uniform1f(inc,s.tilted?23.44*rad:0);g.uniform1f(yaw,s.yaw);part(0,ball);if(s.axis)part(1,axis);part(2,baseRing)}else part(3,target)
  }
 }
 $('#cam').onclick=async()=>{
  if(!isSecureContext||!navigator.xr)return alert('AR potrebuje stránku otvorenú cez HTTPS a mobil s podporou WebXR. Skús Chrome v Androide s ARCore.')
- if(!tex[0])return say('Mapa sa ešte načítava. Skús znova o chvíľu.')
+ if(!tex[0]||!tex[1])return say('Mapa sa ešte načítava. Skús znova o chvíľu.')
  stop()
  const ui=document.createElement('div')
  ui.style='position:fixed;inset:0;touch-action:none;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:5vh 8px;background:transparent'
  ui.innerHTML='<div class=row style="justify-content:center"><span class=tag>Os 23,44°</span><button>Ukončiť AR</button></div><div style="text-align:center"><div class=tag style="white-space:normal;margin-bottom:8px">Zameraj stôl a pomaly pohybuj mobilom.</div><button disabled>Položiť sem</button><div hidden><button>Spustiť rotáciu</button> <button>Presunúť</button> <button>−</button> <button>+</button></div></div>'
  let [quit,place,spin,moveHere,minus,plus]=ui.querySelectorAll('button'),hint=ui.querySelectorAll('.tag')[1],panel=spin.parentNode
+ const s={mode,layerDirty:true,layers:opts.map((_,i)=>L(i)),country:sel,axis:true,tilted:true,speed:15,focus:true,yaw:0}
+ ui.style.touchAction='none';ui.style.fontSize='15px';ui.style.padding='12px 6px'
+ const top=quit.parentNode,bottom=panel.parentNode,menu=document.createElement('div')
+ top.style.width='min(100%,440px)';top.firstChild.remove()
+ top.insertAdjacentHTML('afterbegin','<button id=settings class=primary>Vrstvy</button><button id=hideUI>Skryť</button>')
+ menu.style='position:absolute;top:66px;right:8px;max-height:calc(100% - 78px);width:min(360px,calc(100% - 16px));overflow:auto;overscroll-behavior:contain;background:#081d30f7;border:1px solid #426178;border-radius:18px;padding:14px;touch-action:pan-y'
+ ui.append(menu);menu.hidden=true
+ menu.innerHTML='<div class=row>'+['Satelitná','Fyzická','Politická'].map((n,i)=>'<button style="padding:5px" data-map="'+i+'">'+n+'</button>').join('')+'</div><h3>Krajina</h3><details style="margin:0"><summary id=chosen></summary><div id=places style="max-height:190px;overflow:auto"></div></details><button id=face style="width:100%">Natočiť ku mne</button><h3>Mapa</h3><div style="display:grid;grid-template-columns:1fr 1fr">'+[...opts,'Pohoria'].map((n,i)=>i===9?'':'<label><input type=checkbox data-layer="'+i+'">'+(['Hranice','Mestá','Vodstvo','Vrcholy','Rovnobežky','Poludníky','Obratníky','Polárne kružnice','Rovník a 0°','','Iba krajina','Názvy štátov','Pohoria'][i])+'</label>').join('')+'</div><h3>Zemská os</h3><label><input id=axisShow type=checkbox checked>Zobraziť os</label><label><input id=axisTilt type=checkbox checked>Sklon 23,44°</label><label>Rotácia <output id=rate>15°/s</output><input id=speed type=range style="flex:1;width:90px;padding:0;touch-action:none" min=1 max=60 value=15></label><button class=primary id=done style="width:100%">Hotovo</button>'
+ const q=x=>ui.querySelector(x)
+ function openMenu(on){menu.hidden=!on;bottom.hidden=on;q('#settings').textContent=on?'Zavrieť':'Vrstvy'}
+ q('#settings').onclick=()=>openMenu(menu.hidden);q('#done').onclick=()=>openMenu(false)
+ q('#hideUI').onclick=()=>{openMenu(false);top.style.display='none';bottom.hidden=true}
+ let tap
+ ui.addEventListener('pointerdown',e=>{tap=[e.clientX,e.clientY]})
+ ui.addEventListener('pointerup',e=>{if(tap&&top.style.display==='none'&&Math.hypot(e.clientX-tap[0],e.clientY-tap[1])<8){top.style.display='flex';bottom.hidden=false}})
+ function maps(){for(const b of menu.querySelectorAll('[data-map]')){b.classList.toggle('on',+b.dataset.map===s.mode);b.onclick=()=>{s.mode=+b.dataset.map;s.layerDirty=true;maps()}}}
+ maps()
+ function focusPlace(){s.focus=true;toggle(false);q('#chosen').textContent=s.country?.n||'Celá Zem';q('#face').disabled=!s.country;menu.querySelector('[data-layer="10"]').disabled=!s.country}
+ for(const f of [null,...F]){
+ const b=document.createElement('button');b.style='width:100%;text-align:left';b.textContent=f?.n||'Celá Zem'
+ b.onclick=()=>{s.country=f;s.layerDirty=true;focusPlace();q('details').open=false;openMenu(false)}
+ q('#places').append(b)
+ }
+ q('#chosen').textContent=s.country?.n||'Celá Zem';q('#face').disabled=!s.country
+ q('#face').onclick=()=>{focusPlace();openMenu(false)}
+ for(const box of menu.querySelectorAll('[data-layer]')){
+ const i=+box.dataset.layer;box.checked=s.layers[i];box.disabled=i===10&&!s.country;box.onchange=()=>{s.layers[i]=box.checked;s.layerDirty=true}}
+ q('#axisShow').onchange=e=>s.axis=e.target.checked
+ q('#axisTilt').onchange=e=>{s.tilted=e.target.checked;if(s.country)focusPlace()}
+ q('#speed').oninput=e=>{s.speed=+e.target.value;q('#rate').textContent=s.speed+'°/s'}
  let session,source,hit,fixed,anchor,angle=-lon*rad,r=.15,auto=false,last=0,dragX,busy=false
  function cleanup(){ui.remove();$('#cam').disabled=false;anchor?.delete();anchor=null}
  $('#cam').disabled=true
@@ -214,11 +293,11 @@ $('#cam').onclick=async()=>{
  session.updateRenderState({baseLayer:layer})
  const space=await session.requestReferenceSpace('local')
  source=await session.requestHitTestSource({space:await session.requestReferenceSpace('viewer')})
- const render=globeRenderer(g)
+ const render=globeRenderer(g,s)
  function toggle(on){auto=on;spin.textContent=on?'Zastaviť':'Spustiť rotáciu'}
  spin.onclick=()=>toggle(!auto)
  minus.onclick=()=>r=Math.max(.05,r/1.2);plus.onclick=()=>r=Math.min(.75,r*1.2)
- ui.onpointerdown=e=>{if(!fixed||e.target.closest('button'))return;ui.setPointerCapture(e.pointerId);dragX=e.clientX;toggle(false)}
+ ui.onpointerdown=e=>{if(!fixed||e.target!==ui)return;ui.setPointerCapture(e.pointerId);dragX=e.clientX;toggle(false)}
  ui.onpointermove=e=>{if(dragX!=null){angle+=(e.clientX-dragX)*.012;dragX=e.clientX}}
  ui.onpointerup=ui.onpointercancel=()=>dragX=null
  moveHere.onclick=()=>{anchor?.delete();anchor=null;fixed=null;panel.hidden=true;place.hidden=false;place.disabled=true;toggle(false)}
@@ -234,7 +313,7 @@ $('#cam').onclick=async()=>{
  let m=result.getPose(space)?.transform.matrix
  if(m&&m[5]>.97){hit=m.slice(12,15)
  if(busy){
- fixed=hit;panel.hidden=false;place.hidden=true
+ fixed=hit;s.focus=true;panel.hidden=false;place.hidden=true
  const key=fixed
  if(result.createAnchor&&session.enabledFeatures?.includes('anchors'))try{result.createAnchor().then(a=>{if(key===fixed&&ui.isConnected)anchor=a;else a.delete()}).catch(()=>{})}catch{}
  }
@@ -248,7 +327,20 @@ $('#cam').onclick=async()=>{
  if(m)fixed.set(m.subarray(12,15))
  hint.textContent='Otáčaj prstom · Ø '+Math.round(r*200)+' cm'
  }
- if(auto)angle+=Math.min(80,t-last)*.00026
+ if(fixed&&s.focus){
+ const camera=pose.views[0].transform.matrix||pose.views[0].transform.inverse.matrix
+ const dx=camera[12]-fixed[0],dz=camera[14]-fixed[2],dy=camera[13]-fixed[1]-1.08*r
+ const [x,y]=s.country?.mid||[lon,lat],tilt=s.tilted?23.44*rad:0
+ const facing=Math.atan2(dx,dz),elevation=Math.atan2(dy,Math.hypot(dx,dz))
+ if(s.country&&Math.abs(y*rad-elevation)>tilt/2){
+ const turn=y*rad>elevation?-Math.PI/2:Math.PI/2
+ s.yaw=facing-turn;angle=turn-x*rad
+ }else{
+ s.yaw=facing-Math.atan2(-Math.sin(tilt)*Math.sin(y*rad),Math.cos(y*rad));angle=-x*rad
+ }
+ s.focus=false
+ }
+ if(auto)angle+=Math.min(80,t-last)*s.speed*rad/1000
  last=t
  if(fixed||hit)for(const eye of pose.views){const b=layer.getViewport(eye);g.viewport(b.x,b.y,b.width,b.height);render(eye,fixed||hit,r,angle,!!fixed)}
  }
