@@ -174,6 +174,57 @@ function atlasSurface(s){
  if(l[11]&&!(f&&l[10]))for(const x of F)if(x!==f)mark(x.mid,x.n,'white')
  return a
 }
+function pickAR(cam,u,v){
+ const {m,p,base,r,yaw,angle,tilt}=cam
+ const a=(2*u-1+p[8])/p[0],b=(1-2*v+p[9])/p[5],len=Math.hypot(a,b,1)
+ const d=[0,1,2].map(i=>(a*m[i]+b*m[i+4]-m[i+8])/len)
+ const o=base.map((x,i)=>m[12+i]-x-(i===1?1.08*r:0))
+ const dot=o.reduce((t,x,i)=>t+x*d[i],0),disc=dot*dot+r*r-o.reduce((t,x)=>t+x*x,0)
+ if(disc<0||dot>=0)return
+ let [x,y,z]=Array.from(o,(x,i)=>(x-(dot+Math.sqrt(disc))*d[i])/r)
+ const rotate=(a,b,t)=>[a*Math.cos(t)-b*Math.sin(t),a*Math.sin(t)+b*Math.cos(t)]
+ ;[x,z]=rotate(x,z,yaw);[x,y]=rotate(x,y,-tilt);[x,z]=rotate(x,z,angle)
+ const pos=[Math.atan2(x,z)/rad,Math.asin(Math.max(-1,Math.min(1,y)))/rad]
+ return F.find(f=>d3.geoContains(f,pos))
+}
+function countryMap(s){
+ const a=document.createElement('canvas'),N=a.width=a.height=1024,b=a.getContext('2d'),f=s.country,l=s.layers
+ const proj=d3.geoAzimuthalEqualArea().rotate([-f.mid[0],-f.mid[1]]).precision(.4).fitExtent([[75,75],[949,949]],f.core).clipExtent([[0,0],[N,N]])
+ const path=d3.geoPath(proj,b)
+ function ink(g,color,width,fill){b.beginPath();path(g);if(fill){b.fillStyle=fill;b.fill()}if(color){b.strokeStyle=color;b.lineWidth=width;b.stroke()}}
+ b.fillStyle='#153f61';b.fillRect(0,0,N,N)
+ if(s.mode!==2){
+ const im=b.createImageData(N,N),d=im.data,t=s.mode===1?s.relief.data:tex[0]
+ for(let j=0,k=0;j<N;j++)for(let i=0;i<N;i++,k+=4){
+ const [x,y]=proj.invert([i,j])
+ let src=t,idx=4*(Math.min(2047,Math.max(0,Math.floor((90-y)*2048/180)))*4096+(Math.floor((180+x)*4096/360)&4095))
+ if(detail&&id(f)==='SVK'&&s.mode===1){
+ const dx=Math.floor((x+180)*65536/360)-138*256,dy=Math.floor(32768-Math.atanh(Math.sin(y*rad))*32768/Math.PI)-86*256
+ if(dx>=0&&dx<1792&&dy>=0&&dy<1536){src=detail;idx=4*(dy*1792+dx)}
+ }
+ d[k]=src[idx];d[k+1]=src[idx+1];d[k+2]=src[idx+2];d[k+3]=255
+ }
+ b.putImageData(im,0,0)
+ }
+ if(l[0]||s.mode===2)for(const x of F)ink(x,l[0]?'#e7f2ff':null,1.7,s.mode===2?'#627f88':null)
+ ink(f,null,0,s.mode===2?'#66bcaa':'#ffffff09')
+ if(l[2])for(const [,g] of W)ink(g,'#37caff',3,g.type.includes('Polygon')?'#249cdf':null)
+ grid.forEach((group,i)=>{if(l[i+4])for(const g of group)ink(g,['#ddffff88','#ddffff88','#ffcc49','#77faff','#ff6868'][i],2)})
+ b.beginPath();b.rect(0,0,N,N);path(f);b.fillStyle=l[10]?'#031524dd':'#03152472';b.fill('evenodd')
+ ink(f,'#102234',9);ink(f,'#ffde72',5)
+ const used=[]
+ function label(pos,n,c){
+ const [x,y]=proj(pos);if(x<0||x>N||y<0||y>N)return
+ b.fillStyle=c;b.strokeStyle='#07172b';b.lineWidth=5;b.beginPath();b.arc(x,y,6,0,7);b.stroke();b.fill()
+ b.font='bold 27px system-ui';let w=b.measureText(n).width,u=Math.min(N-w-8,x+9)
+ if(used.some(([a,v,h])=>Math.abs(v-y)<34&&u<a+h&&u+w>a))return
+ used.push([u,y,w]);b.strokeText(n,u,y-8);b.fillText(n,u,y-8)
+ }
+ for(const [k,n,cap,p,pos] of C)if(k===id(f)&&(cap||l[1]))label(pos,n,cap?'#ffe689':'white')
+ if(l[3])for(const [n,x,y] of peaks)if(d3.geoContains(f,[x,y]))label([x,y],n,'#ffcf77')
+ b.strokeStyle='#8de8d4';b.lineWidth=9;b.strokeRect(0,0,N,N)
+ return a
+}
 function globeRenderer(g,s){
  const p=g.createProgram()
  function shader(type,src){
@@ -188,6 +239,7 @@ function globeRenderer(g,s){
  mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
  void main(){
  vec3 q=pos;
+ if(kind>3.5){q.yz=rot(-.36)*q.yz;q.xz=rot(-yaw)*q.xz;q.y+=1.08;}
  if(kind<1.5){
  q.xz=rot(-angle)*q.xz;
  q.xy=rot(incline)*q.xy;q.xz=rot(-yaw)*q.xz;
@@ -201,7 +253,7 @@ function globeRenderer(g,s){
  precision mediump float;
  uniform sampler2D earth;uniform float kind;
  varying mediump vec2 coord;varying mediump float light;
- void main(){vec3 col=kind<.5?texture2D(earth,coord).rgb*light:
+ void main(){vec3 col=(kind<.5||kind>3.5)?texture2D(earth,coord).rgb*light:
  kind<1.5?vec3(1.,.79,.31):kind<2.5?vec3(.11,.29,.34):vec3(.30,1.,.83);
  gl_FragColor=vec4(col,1.);}`)
  g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p))
@@ -216,7 +268,7 @@ function globeRenderer(g,s){
  return [first,verts.length/5-first]
  }
  function point(u,v,r,y){let a=(u-.5)*2*Math.PI;return [r*Math.sin(a),y,r*Math.cos(a),u,v]}
- const ball=strip(80,(u,v)=>point(u,v,Math.sin(v*Math.PI),Math.cos(v*Math.PI))),
+ const card=strip(1,(u,v)=>[2*u-1,1-2*v,0,u,v]),ball=strip(80,(u,v)=>point(u,v,Math.sin(v*Math.PI),Math.cos(v*Math.PI))),
  axis=strip(1,(u,v)=>point(u,v,.018,(v-.5)*2.12)),
  baseRing=strip(3,(u,v)=>point(u,v,[.45,.45,.32,0][v*3],[.001,.045,.08,.08][v*3])),
  target=strip(1,(u,v)=>point(u,v,.44+.06*v,.012))
@@ -227,7 +279,8 @@ function globeRenderer(g,s){
  const inc=loc('incline'),yaw=loc('yaw')
  g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE)
  function refreshSurface(){
- const image=atlasSurface(s)
+ if(s.zoom&&s.mode===1&&!s.relief){const tmp=atlasSurface(s);tmp.width=1}
+ const image=s.zoom?countryMap(s):atlasSurface(s)
  g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,image)
  g.generateMipmap(g.TEXTURE_2D);image.width=1;s.layerDirty=false
  }
@@ -238,7 +291,7 @@ function globeRenderer(g,s){
  g.uniformMatrix4fv(uniforms[1],false,eye.transform.inverse.matrix)
  g.uniform3fv(uniforms[2],xyz);g.uniform1f(uniforms[3],r);g.uniform1f(uniforms[4],a)
  function part(k,range){g.uniform1f(uniforms[5],k);g.drawArrays(g.TRIANGLE_STRIP,...range)}
- if(placed){if(s.layerDirty)refreshSurface();g.uniform1f(inc,s.tilted?23.44*rad:0);g.uniform1f(yaw,s.yaw);part(0,ball);if(s.axis)part(1,axis);part(2,baseRing)}else part(3,target)
+ if(placed){if(s.layerDirty)refreshSurface();g.uniform1f(inc,s.tilted?23.44*rad:0);g.uniform1f(yaw,s.yaw);if(s.zoom)part(4,card);else{part(0,ball);if(s.axis)part(1,axis);}part(2,baseRing)}else part(3,target)
  }
 }
 $('#cam').onclick=async()=>{
@@ -256,7 +309,7 @@ $('#cam').onclick=async()=>{
  top.insertAdjacentHTML('afterbegin','<button id=settings class=primary>Vrstvy</button><button id=hideUI>Skryť</button>')
  menu.style='position:absolute;top:66px;right:8px;max-height:calc(100% - 78px);width:min(360px,calc(100% - 16px));overflow:auto;overscroll-behavior:contain;background:#081d30f7;border:1px solid #426178;border-radius:18px;padding:14px;touch-action:pan-y'
  ui.append(menu);menu.hidden=true
- menu.innerHTML='<div class=row>'+['Satelitná','Fyzická','Politická'].map((n,i)=>'<button style="padding:5px" data-map="'+i+'">'+n+'</button>').join('')+'</div><h3>Krajina</h3><details style="margin:0"><summary id=chosen></summary><div id=places style="max-height:190px;overflow:auto"></div></details><button id=face style="width:100%">Natočiť ku mne</button><h3>Mapa</h3><div style="display:grid;grid-template-columns:1fr 1fr">'+[...opts,'Pohoria'].map((n,i)=>i===9?'':'<label><input type=checkbox data-layer="'+i+'">'+(['Hranice','Mestá','Vodstvo','Vrcholy','Rovnobežky','Poludníky','Obratníky','Polárne kružnice','Rovník a 0°','','Iba krajina','Názvy štátov','Pohoria'][i])+'</label>').join('')+'</div><h3>Zemská os</h3><label><input id=axisShow type=checkbox checked>Zobraziť os</label><label><input id=axisTilt type=checkbox checked>Sklon 23,44°</label><label>Rotácia <output id=rate>15°/s</output><input id=speed type=range style="flex:1;width:90px;padding:0;touch-action:none" min=1 max=60 value=15></label><button class=primary id=done style="width:100%">Hotovo</button>'
+ menu.innerHTML='<div class=row>'+['Satelitná','Fyzická','Politická'].map((n,i)=>'<button style="padding:5px" data-map="'+i+'">'+n+'</button>').join('')+'</div><h3>Krajina</h3><details style="margin:0"><summary id=chosen></summary><div id=places style="max-height:190px;overflow:auto"></div></details><button id=face style="width:100%">Detail krajiny</button><h3>Mapa</h3><div style="display:grid;grid-template-columns:1fr 1fr">'+[...opts,'Pohoria'].map((n,i)=>i===9?'':'<label><input type=checkbox data-layer="'+i+'">'+(['Hranice','Mestá','Vodstvo','Vrcholy','Rovnobežky','Poludníky','Obratníky','Polárne kružnice','Rovník a 0°','','Iba krajina','Názvy štátov','Pohoria'][i])+'</label>').join('')+'</div><h3>Zemská os</h3><label><input id=axisShow type=checkbox checked>Zobraziť os</label><label><input id=axisTilt type=checkbox checked>Sklon 23,44°</label><label>Rotácia <output id=rate>15°/s</output><input id=speed type=range style="flex:1;width:90px;padding:0;touch-action:none" min=1 max=60 value=15></label><button class=primary id=done style="width:100%">Hotovo</button>'
  const q=x=>ui.querySelector(x)
  function openMenu(on){menu.hidden=!on;bottom.hidden=on;q('#settings').textContent=on?'Zavrieť':'Vrstvy'}
  q('#settings').onclick=()=>openMenu(menu.hidden);q('#done').onclick=()=>openMenu(false)
@@ -266,14 +319,23 @@ $('#cam').onclick=async()=>{
  ui.addEventListener('pointerup',e=>{if(tap&&top.style.display==='none'&&Math.hypot(e.clientX-tap[0],e.clientY-tap[1])<8){top.style.display='flex';bottom.hidden=false}})
  function maps(){for(const b of menu.querySelectorAll('[data-map]')){b.classList.toggle('on',+b.dataset.map===s.mode);b.onclick=()=>{s.mode=+b.dataset.map;s.layerDirty=true;maps()}}}
  maps()
+ let camera,lastR,notice=0
+ const back=document.createElement('button');back.textContent='Späť na glóbus';back.className='primary';back.hidden=true;panel.append(back)
+ function zoomCountry(f){
+ if(!fixed||!f)return
+ if(!s.zoom)lastR=r
+ s.country=f;s.zoom=true;s.layerDirty=true;focusPlace();openMenu(false)
+ back.hidden=false;spin.hidden=true;r=Math.max(.18,Math.min(.4,lastR*1.25))
+ }
+ back.onclick=()=>{s.zoom=false;s.country=null;s.layerDirty=true;focusPlace();r=lastR;back.hidden=true;spin.hidden=false}
  function focusPlace(){s.focus=true;toggle(false);q('#chosen').textContent=s.country?.n||'Celá Zem';q('#face').disabled=!s.country;menu.querySelector('[data-layer="10"]').disabled=!s.country}
  for(const f of [null,...F]){
  const b=document.createElement('button');b.style='width:100%;text-align:left';b.textContent=f?.n||'Celá Zem'
- b.onclick=()=>{s.country=f;s.layerDirty=true;focusPlace();q('details').open=false;openMenu(false)}
+ b.onclick=()=>{if(s.zoom&&!f)back.click();if(f&&fixed){q('details').open=false;zoomCountry(f);return}s.country=f;s.layerDirty=true;focusPlace();q('details').open=false;openMenu(false)}
  q('#places').append(b)
  }
  q('#chosen').textContent=s.country?.n||'Celá Zem';q('#face').disabled=!s.country
- q('#face').onclick=()=>{focusPlace();openMenu(false)}
+ q('#face').onclick=()=>{if(fixed)zoomCountry(s.country);else{focusPlace();openMenu(false)}}
  for(const box of menu.querySelectorAll('[data-layer]')){
  const i=+box.dataset.layer;box.checked=s.layers[i];box.disabled=i===10&&!s.country;box.onchange=()=>{s.layers[i]=box.checked;s.layerDirty=true}}
  q('#axisShow').onchange=e=>s.axis=e.target.checked
@@ -297,9 +359,16 @@ $('#cam').onclick=async()=>{
  function toggle(on){auto=on;spin.textContent=on?'Zastaviť':'Spustiť rotáciu'}
  spin.onclick=()=>toggle(!auto)
  minus.onclick=()=>r=Math.max(.05,r/1.2);plus.onclick=()=>r=Math.min(.75,r*1.2)
- ui.onpointerdown=e=>{if(!fixed||e.target!==ui)return;ui.setPointerCapture(e.pointerId);dragX=e.clientX;toggle(false)}
- ui.onpointermove=e=>{if(dragX!=null){angle+=(e.clientX-dragX)*.012;dragX=e.clientX}}
- ui.onpointerup=ui.onpointercancel=()=>dragX=null
+ ui.onpointerdown=e=>{if(!fixed||e.target!==ui||!menu.hidden)return;ui.setPointerCapture(e.pointerId);dragX=e.clientX;toggle(false)}
+ ui.onpointermove=e=>{if(dragX!=null){if(s.zoom)s.yaw+=(e.clientX-dragX)*.012;else angle+=(e.clientX-dragX)*.012;dragX=e.clientX}}
+ ui.onpointercancel=()=>{dragX=null;tap=null}
+ ui.onpointerup=e=>{
+ const clicked=dragX!=null&&tap&&Math.hypot(e.clientX-tap[0],e.clientY-tap[1])<9
+ dragX=null
+ if(!clicked||!camera||s.zoom||top.style.display==='none')return
+ const box=ui.getBoundingClientRect(),f=pickAR(camera,(e.clientX-box.left)/box.width,(e.clientY-box.top)/box.height)
+ if(f)zoomCountry(f);else notice=performance.now()+1400
+ }
  moveHere.onclick=()=>{anchor?.delete();anchor=null;fixed=null;panel.hidden=true;place.hidden=false;place.disabled=true;toggle(false)}
  place.onclick=()=>{busy=true}
  function frame(t,f){
@@ -332,13 +401,18 @@ $('#cam').onclick=async()=>{
  const dx=camera[12]-fixed[0],dz=camera[14]-fixed[2],dy=camera[13]-fixed[1]-1.08*r
  const [x,y]=s.country?.mid||[lon,lat],tilt=s.tilted?23.44*rad:0
  const facing=Math.atan2(dx,dz),elevation=Math.atan2(dy,Math.hypot(dx,dz))
- if(s.country&&Math.abs(y*rad-elevation)>tilt/2){
+ if(s.zoom)s.yaw=facing;else if(s.country&&Math.abs(y*rad-elevation)>tilt/2){
  const turn=y*rad>elevation?-Math.PI/2:Math.PI/2
  s.yaw=facing-turn;angle=turn-x*rad
  }else{
  s.yaw=facing-Math.atan2(-Math.sin(tilt)*Math.sin(y*rad),Math.cos(y*rad));angle=-x*rad
  }
  s.focus=false
+ }
+ if(fixed){
+ const eye=pose.views[0]
+ if(eye.transform.matrix)camera={m:eye.transform.matrix,p:eye.projectionMatrix,base:Array.from(fixed),r,yaw:s.yaw,angle,tilt:s.tilted?23.44*rad:0}
+ hint.textContent=s.zoom?s.country.n+' · Detail · '+Math.round(r*200)+' cm':performance.now()<notice?'Ťukni na pevninu': 'Ťukni na krajinu · Ø '+Math.round(r*200)+' cm'
  }
  if(auto)angle+=Math.min(80,t-last)*s.speed*rad/1000
  last=t
